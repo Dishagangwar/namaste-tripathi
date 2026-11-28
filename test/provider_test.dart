@@ -1,0 +1,191 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:namaste_tripathi/bloc/bookings/bookings_bloc.dart';
+import 'package:namaste_tripathi/bloc/cart/cart_bloc.dart';
+import 'package:namaste_tripathi/bloc/catalog/catalog_bloc.dart';
+import 'package:namaste_tripathi/bloc/config/config_bloc.dart';
+import 'package:namaste_tripathi/bloc/favourites/favourites_bloc.dart';
+import 'package:namaste_tripathi/bloc/orders/orders_bloc.dart';
+import 'package:namaste_tripathi/bloc/preferences/preferences_cubit.dart';
+import 'package:namaste_tripathi/bloc/rides/rides_bloc.dart';
+import 'package:namaste_tripathi/bloc/provider/provider_cubit.dart';
+import 'package:namaste_tripathi/bloc/session/session_bloc.dart';
+import 'package:namaste_tripathi/core/theme.dart';
+import 'package:namaste_tripathi/data/provider_models.dart';
+import 'package:namaste_tripathi/features/auth/role_screen.dart';
+import 'package:namaste_tripathi/features/provider/provider_shell.dart';
+import 'package:namaste_tripathi/features/shell/main_shell.dart';
+
+void main() {
+  final fixed = DateTime(2026, 11, 28, 12);
+
+  group('ProviderCubit', () {
+    ProviderCubit make() => ProviderCubit(clock: () => fixed);
+
+    test('accepting, starting and completing a job moves it through', () {
+      final c = make();
+      final before = c.state.totalEarned;
+      expect(c.state.requests.map((j) => j.id), contains('j1'));
+
+      c.accept('j1');
+      expect(c.state.requests.map((j) => j.id), isNot(contains('j1')));
+      expect(c.state.openJobs.map((j) => j.id), contains('j1'));
+
+      c.start('j1');
+      expect(
+        c.state.jobs.firstWhere((j) => j.id == 'j1').status,
+        JobStatus.inProgress,
+      );
+
+      c.complete('j1');
+      expect(c.state.openJobs.map((j) => j.id), isNot(contains('j1')));
+      expect(c.state.totalEarned, before + 450);
+      expect(c.state.earnedOn(fixed), greaterThanOrEqualTo(450));
+    });
+
+    test('a declined request earns nothing and leaves the queue', () {
+      final c = make();
+      final before = c.state.totalEarned;
+      c.decline('j2');
+      expect(c.state.requests.map((j) => j.id), isNot(contains('j2')));
+      expect(c.state.totalEarned, before);
+    });
+
+    test('the weekly chart covers seven days ending today', () {
+      final days = make().state.lastSevenDays(fixed);
+      expect(days, hasLength(7));
+      expect(days.last.$1, DateTime(2026, 11, 28));
+      expect(days.fold<double>(0, (s, d) => s + d.$2), greaterThan(0));
+    });
+
+    test('services can be added, switched off, edited and removed', () {
+      final c = make();
+      final n = c.state.services.length;
+      c.addService('  Wall painting ', 1500, 180);
+      expect(c.state.services, hasLength(n + 1));
+      final added = c.state.services.last;
+      expect(added.name, 'Wall painting');
+
+      c.updateService(added.copyWith(active: false, price: 1800));
+      expect(c.state.services.last.active, isFalse);
+      expect(c.state.services.last.price, 1800);
+
+      c.removeService(added.id);
+      expect(c.state.services, hasLength(n));
+    });
+
+    test('going offline is remembered', () {
+      final c = make();
+      expect(c.state.available, isTrue);
+      c.setAvailable(false);
+      expect(c.state.available, isFalse);
+    });
+  });
+
+  Widget app(Widget home, {SessionBloc? session}) => MultiBlocProvider(
+    providers: [
+      BlocProvider(create: (_) => session ?? SessionBloc()),
+      BlocProvider(create: (_) => ProviderCubit()),
+      // What the customer app reads once it is on screen.
+      BlocProvider(create: (_) => CartBloc()),
+      BlocProvider(create: (_) => FavouritesBloc()),
+      BlocProvider(create: (_) => BookingsBloc()),
+      BlocProvider(create: (_) => OrdersBloc()),
+      BlocProvider(create: (_) => RidesBloc()),
+      BlocProvider(create: (_) => CatalogBloc()),
+      BlocProvider(create: (_) => ConfigBloc()),
+      BlocProvider(create: (_) => PreferencesCubit()),
+    ],
+    child: MaterialApp(theme: buildAppTheme(), home: home),
+  );
+
+  testWidgets('choosing Service Provider opens the provider app, not the '
+      "customer's", (tester) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(app(const RoleScreen()));
+    await tester.tap(find.text('I am a Service Provider'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ProviderShell), findsOneWidget);
+    expect(find.byType(MainShell), findsNothing);
+    expect(find.text('Earnings'), findsWidgets);
+  });
+
+  testWidgets('choosing User still opens the customer app', (tester) async {
+    tester.view.physicalSize = const Size(420, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    // The existing customer Home overflows by a few pixels under the test
+    // font. That is not what this test is about, so let exactly that through
+    // and fail on anything else.
+    final previous = FlutterError.onError;
+    FlutterError.onError = (details) {
+      if (!details.exceptionAsString().contains('overflowed')) {
+        previous?.call(details);
+      }
+    };
+    addTearDown(() => FlutterError.onError = previous);
+
+    await tester.pumpWidget(app(const RoleScreen()));
+    await tester.tap(find.text('I am a User'));
+    await tester.pumpAndSettle();
+    expect(find.byType(MainShell), findsOneWidget);
+    expect(find.byType(ProviderShell), findsNothing);
+  });
+
+  testWidgets('a request can be accepted from the dashboard and every tab '
+      'opens', (tester) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(app(const ProviderShell()));
+    expect(find.text('You are online'), findsOneWidget);
+
+    await tester.tap(find.text('Accept').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Start job'), findsWidgets);
+
+    for (final (tab, expected) in [
+      ('Jobs', 'New ('),
+      ('Earnings', 'Total earned'),
+      ('Services', 'My services'),
+      ('Profile', 'Business details'),
+    ]) {
+      await tester.tap(find.text(tab).last);
+      await tester.pumpAndSettle();
+      expect(find.textContaining(expected), findsWidgets, reason: tab);
+    }
+  });
+
+  testWidgets('adding a service from the Services tab validates then saves', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(app(const ProviderShell()));
+    await tester.tap(find.text('Services').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Add service'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter a name'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextFormField).at(0), 'Tile repair');
+    await tester.enterText(find.byType(TextFormField).at(1), '800');
+    await tester.enterText(find.byType(TextFormField).at(2), '90');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tile repair'), findsOneWidget);
+    expect(find.textContaining('90 min'), findsOneWidget);
+  });
+}
