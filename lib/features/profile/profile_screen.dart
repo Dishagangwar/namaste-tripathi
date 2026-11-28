@@ -8,6 +8,7 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../bloc/catalog/catalog_bloc.dart';
 import '../auth/onboarding_screen.dart';
+import '../provider/provider_shell.dart';
 import 'appearance_screen.dart';
 import 'edit_profile_screen.dart';
 import 'help_centre_screen.dart';
@@ -169,6 +170,22 @@ class ProfileScreen extends StatelessWidget {
             ),
             const SizedBox(height: 18),
           ],
+          OutlinedButton.icon(
+            onPressed: () {
+              context
+                  .read<SessionBloc>()
+                  .add(const SessionRoleSelected(JoinRole.provider));
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute(builder: (_) => const ProviderShell()),
+                (_) => false,
+              );
+            },
+            icon: const Icon(Icons.storefront_rounded),
+            label: const Text('Switch to provider mode'),
+            style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(52)),
+          ),
+          const SizedBox(height: 12),
           OutlinedButton(
             // Ends the Supabase session before unwinding to onboarding, so
             // the next person on this device starts clean.
