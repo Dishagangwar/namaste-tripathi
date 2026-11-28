@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../bloc/session/session_bloc.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import '../provider/provider_shell.dart';
 import '../shell/main_shell.dart';
 
 class RoleScreen extends StatelessWidget {
@@ -12,7 +13,12 @@ class RoleScreen extends StatelessWidget {
   void _choose(BuildContext context, JoinRole role) {
     context.read<SessionBloc>().add(SessionRoleSelected(role));
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(builder: (_) => const MainShell()),
+      MaterialPageRoute(
+        // Customers and providers get different apps, not different labels.
+        builder: (_) => role == JoinRole.provider
+            ? const ProviderShell()
+            : const MainShell(),
+      ),
       (_) => false,
     );
   }

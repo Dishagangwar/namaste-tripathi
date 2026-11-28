@@ -10,6 +10,7 @@ import 'bloc/config/config_bloc.dart';
 import 'bloc/favourites/favourites_bloc.dart';
 import 'bloc/orders/orders_bloc.dart';
 import 'bloc/preferences/preferences_cubit.dart';
+import 'bloc/provider/provider_cubit.dart';
 import 'bloc/rides/rides_bloc.dart';
 import 'bloc/session/session_bloc.dart';
 import 'core/theme.dart';
@@ -57,6 +58,7 @@ class NamasteTripathiApp extends StatelessWidget {
         BlocProvider(create: (_) => BookingsBloc()),
         BlocProvider(create: (_) => OrdersBloc()),
         BlocProvider(create: (_) => RidesBloc()),
+        BlocProvider(create: (_) => ProviderCubit()),
         BlocProvider(
           lazy: false,
           create: (_) => PreferencesCubit()..load(),
