@@ -31,7 +31,7 @@ class LanguageScreen extends StatelessWidget {
               ],
             ),
           ),
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
             child: Text(
               'Your choice is saved. Screens will switch language as '

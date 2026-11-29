@@ -78,7 +78,7 @@ class LegalScreen extends StatelessWidget {
                     fontSize: 16, fontWeight: FontWeight.w700)),
             const SizedBox(height: 6),
             Text(body,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 14, height: 1.5, color: AppColors.muted)),
             const SizedBox(height: 20),
           ],

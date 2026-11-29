@@ -38,7 +38,7 @@ class SavedAddressesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Saved addresses')),
       body: addresses.isEmpty
-          ? const Center(
+          ? Center(
               child: Padding(
                 padding: EdgeInsets.all(32),
                 child: Text(
@@ -81,7 +81,7 @@ class SavedAddressesScreen extends StatelessWidget {
                                     fontWeight: FontWeight.w700)),
                             const SizedBox(height: 2),
                             Text(a.address,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontSize: 12.5, color: AppColors.muted)),
                           ],
                         ),

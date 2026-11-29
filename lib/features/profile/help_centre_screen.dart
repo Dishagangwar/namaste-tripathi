@@ -50,7 +50,7 @@ class HelpCentreScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(4, 4, 4, 10),
             child: Text('FREQUENTLY ASKED',
                 style: TextStyle(
@@ -75,7 +75,7 @@ class HelpCentreScreen extends StatelessWidget {
                     expandedCrossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(a,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 13.5, color: AppColors.muted)),
                     ],
                   ),
@@ -83,7 +83,7 @@ class HelpCentreScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 22),
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(4, 0, 4, 10),
             child: Text('STILL NEED HELP?',
                 style: TextStyle(
@@ -97,7 +97,7 @@ class HelpCentreScreen extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.mail_outline_rounded,
+                  leading: Icon(Icons.mail_outline_rounded,
                       color: AppColors.primary),
                   title: const Text(kSupportEmail),
                   subtitle: const Text('Tap to copy'),
@@ -105,7 +105,7 @@ class HelpCentreScreen extends StatelessWidget {
                 ),
                 const Divider(indent: 56, height: 1),
                 ListTile(
-                  leading: const Icon(Icons.phone_outlined,
+                  leading: Icon(Icons.phone_outlined,
                       color: AppColors.primary),
                   title: const Text(kSupportPhone),
                   subtitle: const Text('Tap to copy'),

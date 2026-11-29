@@ -34,7 +34,7 @@ class PaymentMethodsScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
           if (payments.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
               child: Text('No saved payment methods yet.',
                   textAlign: TextAlign.center,
@@ -60,7 +60,7 @@ class PaymentMethodsScreen extends StatelessWidget {
                                 fontSize: 15, fontWeight: FontWeight.w700)),
                         const SizedBox(height: 2),
                         Text(p.detail,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 13, color: AppColors.muted)),
                       ],
                     ),
@@ -149,7 +149,7 @@ class _AddPaymentSheetState extends State<_AddPaymentSheet> {
                         fontSize: 18, fontWeight: FontWeight.w700)),
                 if (_isCard) ...[
                   const SizedBox(height: 4),
-                  const Text('Only the last 4 digits are kept on this device.',
+                  Text('Only the last 4 digits are kept on this device.',
                       style:
                           TextStyle(fontSize: 12.5, color: AppColors.muted)),
                 ],
