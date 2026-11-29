@@ -94,6 +94,65 @@ class AppLanguage extends Equatable {
   List<Object?> get props => [code];
 }
 
+/// Personal details kept on this device alongside the name and address,
+/// which belong to the signed-in account.
+class ProfileDetails extends Equatable {
+  const ProfileDetails({
+    this.photoPath,
+    this.email = '',
+    this.altPhone = '',
+    this.birthDate,
+    this.gender = '',
+  });
+
+  /// A copy of the chosen picture inside the app's own storage.
+  final String? photoPath;
+  final String email;
+  final String altPhone;
+  final DateTime? birthDate;
+
+  /// One of [kGenders], or empty when not set.
+  final String gender;
+
+  static const kGenders = ['Male', 'Female', 'Other', 'Prefer not to say'];
+
+  ProfileDetails copyWith({
+    String? photoPath,
+    bool clearPhoto = false,
+    String? email,
+    String? altPhone,
+    DateTime? birthDate,
+    bool clearBirthDate = false,
+    String? gender,
+  }) =>
+      ProfileDetails(
+        photoPath: clearPhoto ? null : (photoPath ?? this.photoPath),
+        email: email ?? this.email,
+        altPhone: altPhone ?? this.altPhone,
+        birthDate: clearBirthDate ? null : (birthDate ?? this.birthDate),
+        gender: gender ?? this.gender,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'photoPath': photoPath,
+        'email': email,
+        'altPhone': altPhone,
+        'birthDate': birthDate?.toIso8601String(),
+        'gender': gender,
+      };
+
+  factory ProfileDetails.fromJson(Map<String, dynamic> j) => ProfileDetails(
+        photoPath: j['photoPath'] as String?,
+        email: j['email'] as String? ?? '',
+        altPhone: j['altPhone'] as String? ?? '',
+        birthDate: DateTime.tryParse(j['birthDate'] as String? ?? ''),
+        gender: j['gender'] as String? ?? '',
+      );
+
+  @override
+  List<Object?> get props => [photoPath, email, altPhone, birthDate, gender];
+}
+
 class PreferencesState extends Equatable {
   const PreferencesState({
     this.addresses = const [],
@@ -103,6 +162,9 @@ class PreferencesState extends Equatable {
     this.offers = false,
     this.language = 'en',
     this.textSize = TextSize.normal,
+    this.colorTheme = 'amber',
+    this.boldText = false,
+    this.profile = const ProfileDetails(),
   });
 
   final List<SavedAddress> addresses;
@@ -113,6 +175,11 @@ class PreferencesState extends Equatable {
   final String language;
   final TextSize textSize;
 
+  /// An [AppPalette] id.
+  final String colorTheme;
+  final bool boldText;
+  final ProfileDetails profile;
+
   PreferencesState copyWith({
     List<SavedAddress>? addresses,
     List<SavedPayment>? payments,
@@ -121,6 +188,9 @@ class PreferencesState extends Equatable {
     bool? offers,
     String? language,
     TextSize? textSize,
+    String? colorTheme,
+    bool? boldText,
+    ProfileDetails? profile,
   }) =>
       PreferencesState(
         addresses: addresses ?? this.addresses,
@@ -130,6 +200,9 @@ class PreferencesState extends Equatable {
         offers: offers ?? this.offers,
         language: language ?? this.language,
         textSize: textSize ?? this.textSize,
+        colorTheme: colorTheme ?? this.colorTheme,
+        boldText: boldText ?? this.boldText,
+        profile: profile ?? this.profile,
       );
 
   @override
@@ -141,6 +214,9 @@ class PreferencesState extends Equatable {
         offers,
         language,
         textSize,
+        colorTheme,
+        boldText,
+        profile,
       ];
 }
 
@@ -180,6 +256,12 @@ class PreferencesCubit extends Cubit<PreferencesState> {
         textSize: TextSize.values.firstWhere(
             (t) => t.name == j['textSize'],
             orElse: () => TextSize.normal),
+        colorTheme: j['colorTheme'] as String? ?? 'amber',
+        boldText: j['boldText'] as bool? ?? false,
+        profile: j['profile'] is Map
+            ? ProfileDetails.fromJson(
+                Map<String, dynamic>.from(j['profile'] as Map))
+            : const ProfileDetails(),
       ));
     } catch (e) {
       debugPrint('Preferences: could not load — $e');
@@ -201,6 +283,9 @@ class PreferencesCubit extends Cubit<PreferencesState> {
           'offers': s.offers,
           'language': s.language,
           'textSize': s.textSize.name,
+          'colorTheme': s.colorTheme,
+          'boldText': s.boldText,
+          'profile': s.profile.toJson(),
         }),
       );
     } catch (e) {
@@ -268,4 +353,22 @@ class PreferencesCubit extends Cubit<PreferencesState> {
   void setOffers(bool v) => _set(state.copyWith(offers: v));
   void setLanguage(String code) => _set(state.copyWith(language: code));
   void setTextSize(TextSize size) => _set(state.copyWith(textSize: size));
+  void setColorTheme(String id) => _set(state.copyWith(colorTheme: id));
+  void setBoldText(bool v) => _set(state.copyWith(boldText: v));
+
+  /// Puts every Appearance option back to how the app first looked.
+  void resetAppearance() => _set(state.copyWith(
+        colorTheme: 'amber',
+        boldText: false,
+        textSize: TextSize.normal,
+      ));
+
+  void setProfile(ProfileDetails details) =>
+      _set(state.copyWith(profile: details));
+
+  void setPhoto(String? path) => _set(state.copyWith(
+        profile: path == null
+            ? state.profile.copyWith(clearPhoto: true)
+            : state.profile.copyWith(photoPath: path),
+      ));
 }
