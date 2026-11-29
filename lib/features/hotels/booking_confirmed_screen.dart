@@ -53,7 +53,7 @@ class BookingConfirmedScreen extends StatelessWidget {
             Text(
               'We have sent the confirmation to $guestName.',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 14, color: AppColors.muted),
+              style: TextStyle(fontSize: 14, color: AppColors.muted),
             ),
             const SizedBox(height: 28),
             AppCard(
@@ -78,7 +78,7 @@ class BookingConfirmedScreen extends StatelessWidget {
                         const SizedBox(height: 6),
                         Text(
                           booking.subtitle,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 13, color: AppColors.muted),
                         ),
                         const SizedBox(height: 16),
@@ -96,7 +96,7 @@ class BookingConfirmedScreen extends StatelessWidget {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
+                                Text(
                                   'REFERENCE',
                                   style: TextStyle(
                                     fontSize: 9.5,
@@ -116,7 +116,7 @@ class BookingConfirmedScreen extends StatelessWidget {
                             ),
                             Text(
                               rupees(total, decimals: true),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.primary,

@@ -95,12 +95,12 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
             AppCard(
-              color: const Color(0xFFFAF4E2),
+              color: AppColors.tintSoft,
               padding: const EdgeInsets.all(18),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Row(
+                  Row(
                     children: [
                       Icon(Icons.person_outline_rounded,
                           size: 20, color: AppColors.primary),
@@ -154,7 +154,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Text(
+                            Text(
                               'PREMIUM SELECTION',
                               style: TextStyle(
                                 fontSize: 9.5,
@@ -209,7 +209,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                     ],
                   ),
                   const SizedBox(height: 20),
-                  const Text(
+                  Text(
                     'ROOM TYPE',
                     style: TextStyle(
                       fontSize: 9.5,
@@ -233,7 +233,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                             r,
                             bg: _room == r
                                 ? AppColors.primary
-                                : const Color(0xFFF9F3E3),
+                                : AppColors.tintSoft,
                             fg: _room == r ? Colors.white : AppColors.muted,
                           ),
                         ),
@@ -261,7 +261,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                               fontSize: 17, fontWeight: FontWeight.w700)),
                       Text(
                         rupees(widget.total, decimals: true),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 21,
                           fontWeight: FontWeight.w800,
                           color: AppColors.primary,
@@ -290,7 +290,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               ),
             ),
             const SizedBox(height: 14),
-            const Center(
+            Center(
               child: Text(
                 'By clicking the button above, you agree to our Terms of '
                 'Service and Cancellation Policy.',
@@ -326,7 +326,7 @@ class _Field extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w600,
               color: AppColors.muted),
@@ -356,7 +356,7 @@ class _Fact extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 9.5,
             letterSpacing: 0.8,
             fontWeight: FontWeight.w600,
@@ -391,7 +391,7 @@ class _Stepper extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 9.5,
             letterSpacing: 0.8,
             fontWeight: FontWeight.w600,
@@ -468,7 +468,7 @@ class _Line extends StatelessWidget {
       children: [
         Flexible(
           child: Text(label,
-              style: const TextStyle(fontSize: 13.5, color: AppColors.muted)),
+              style: TextStyle(fontSize: 13.5, color: AppColors.muted)),
         ),
         Text(value,
             style: TextStyle(

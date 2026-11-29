@@ -35,7 +35,7 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
       lastDate: DateTime(2027),
       builder: (context, child) => Theme(
         data: Theme.of(context).copyWith(
-          colorScheme: const ColorScheme.light(primary: AppColors.primary),
+          colorScheme: ColorScheme.light(primary: AppColors.primary),
         ),
         child: child!,
       ),
@@ -161,7 +161,7 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
               Expanded(
                 child: Text(
                   h.tagline,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 19,
                     fontWeight: FontWeight.w700,
                     color: AppColors.primary,
@@ -175,12 +175,12 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
           Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
-              color: const Color(0xFFFAF4E2),
+              color: AppColors.tintSoft,
               borderRadius: BorderRadius.circular(AppRadius.card),
             ),
             child: Text(
               h.description,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 14, color: AppColors.muted, height: 1.65),
             ),
           ),
@@ -204,7 +204,7 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text(
+                      Text(
                         'LOCATION',
                         style: TextStyle(
                           fontSize: 9.5,
@@ -238,7 +238,7 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'Starting at',
                             style: TextStyle(
                                 fontSize: 12.5, color: AppColors.muted),
@@ -254,7 +254,7 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                                     fontSize: 30,
                                     fontWeight: FontWeight.w800),
                               ),
-                              const Text(
+                              Text(
                                 ' / night',
                                 style: TextStyle(
                                     fontSize: 14, color: AppColors.muted),
@@ -319,7 +319,7 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                             fontSize: 18, fontWeight: FontWeight.w700)),
                     Text(
                       rupees(_total),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
                         color: AppColors.primary,
@@ -333,7 +333,7 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                   child: const Text('Book Now'),
                 ),
                 const SizedBox(height: 12),
-                const Center(
+                Center(
                   child: Text(
                     'NO HIDDEN BOOKING FEES',
                     style: TextStyle(
@@ -378,7 +378,7 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                     const SizedBox(height: 2),
                     Text(
                       '${_short(_stay.start)} - ${_short(_stay.end)}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         letterSpacing: 0.5,
                         fontWeight: FontWeight.w600,
@@ -431,7 +431,7 @@ class _DateBox extends StatelessWidget {
         children: [
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 9.5,
               letterSpacing: 0.8,
               fontWeight: FontWeight.w600,

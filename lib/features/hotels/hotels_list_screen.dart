@@ -43,7 +43,7 @@ class _HotelsListScreenState extends State<HotelsListScreen> {
             trailing: IconButton(
               onPressed: () =>
                   showAppSnack(context, 'Map view is not wired up yet.'),
-              icon: const Icon(Icons.map_outlined, color: AppColors.primary),
+              icon: Icon(Icons.map_outlined, color: AppColors.primary),
             ),
           ),
           Padding(
@@ -127,13 +127,13 @@ class HotelCard extends StatelessWidget {
                       children: [
                         Text(
                           rupees(hotel.pricePerNight),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 19,
                             fontWeight: FontWeight.w800,
                             color: AppColors.primary,
                           ),
                         ),
-                        const Text(
+                        Text(
                           'per night',
                           style: TextStyle(
                               fontSize: 11, color: AppColors.muted),
@@ -154,7 +154,7 @@ class HotelCard extends StatelessWidget {
                   children: [
                     for (final a in hotel.amenities)
                       Pill(a,
-                          bg: const Color(0xFFF9F3E3),
+                          bg: AppColors.tintSoft,
                           fg: AppColors.muted,
                           bold: false),
                   ],
