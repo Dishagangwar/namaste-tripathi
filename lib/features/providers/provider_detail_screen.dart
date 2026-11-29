@@ -30,7 +30,7 @@ class ProviderDetailScreen extends StatelessWidget {
                         const SizedBox(height: 12),
                         Text(
                           pro.about,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 13.5,
                               color: AppColors.muted,
                               height: 1.7),
@@ -59,7 +59,7 @@ class ProviderDetailScreen extends StatelessWidget {
                             for (final e in pro.expertise)
                               Container(
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFFAF4E2),
+                                  color: AppColors.tintSoft,
                                   borderRadius: BorderRadius.circular(14),
                                 ),
                                 child: Column(
@@ -145,7 +145,7 @@ class ProviderDetailScreen extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 pro.operatingArea,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontSize: 13.5,
                                     color: AppColors.muted,
                                     height: 1.55),
@@ -182,11 +182,11 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF7A4F00), Color(0xFFA87C0A)],
+          colors: [AppColors.gradientStart, AppColors.gradientEnd],
         ),
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(26)),
       ),
@@ -332,7 +332,7 @@ class _ReviewTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFFCF8EC),
+        color: AppColors.tintSoft,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -345,7 +345,7 @@ class _ReviewTile extends StatelessWidget {
                 backgroundColor: AppColors.tintSurface,
                 child: Text(
                   review.name.characters.first,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.primary,
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
@@ -366,7 +366,7 @@ class _ReviewTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       review.when,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 11.5, color: AppColors.faint),
                     ),
                   ],
@@ -378,7 +378,7 @@ class _ReviewTile extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             review.body,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 13, color: AppColors.muted, height: 1.6),
           ),
         ],
@@ -396,13 +396,13 @@ class _ContactCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: const Color(0xFFFDF5DD),
+        color: AppColors.tintSoft,
         borderRadius: BorderRadius.circular(AppRadius.card),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'Contact information',
             style: TextStyle(
                 fontSize: 17,
@@ -425,7 +425,7 @@ class _ContactCard extends StatelessWidget {
               label: 'OFFICE LOCATION',
               value: pro.office),
           const SizedBox(height: 18),
-          const Text(
+          Text(
             'This profile is for informational purposes only. To engage this '
             "provider's services, please contact them through their official "
             'professional channels or dedicated platforms.',
@@ -470,7 +470,7 @@ class _ContactRow extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 9.5,
                   letterSpacing: 0.8,
                   fontWeight: FontWeight.w600,
@@ -480,7 +480,7 @@ class _ContactRow extends StatelessWidget {
               const SizedBox(height: 3),
               Text(
                 value,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.primary,

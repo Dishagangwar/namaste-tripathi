@@ -53,7 +53,7 @@ class _ProvidersListScreenState extends State<ProvidersListScreen> {
           const SizedBox(height: 8),
           Expanded(
             child: results.isEmpty
-                ? const Center(
+                ? Center(
                     child: Text('No professionals here yet.',
                         style: TextStyle(color: AppColors.muted)),
                   )
