@@ -49,7 +49,7 @@ class _RealEstateShellState extends State<RealEstateShell> {
           if (showcase != null)
             ScheduleVisitScreen(property: showcase, embedded: true)
           else
-            const Center(
+            Center(
               child: Text('No listings yet.',
                   style: TextStyle(color: AppColors.muted)),
             ),
@@ -227,7 +227,7 @@ class PropertyCard extends StatelessWidget {
                           property.forRent
                               ? '${rupees(property.monthlyRent)}/mo'
                               : rupees(property.price),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
                             color: AppColors.primary,
@@ -235,7 +235,7 @@ class PropertyCard extends StatelessWidget {
                         ),
                         Text(
                           property.forRent ? 'PER MONTH' : 'ESTIMATED PRICE',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 8.5,
                             letterSpacing: 0.6,
                             fontWeight: FontWeight.w600,
@@ -295,7 +295,7 @@ class _FavouritesTab extends StatelessWidget {
       bottom: false,
       child: Column(
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 12),
             child: Text(
               'Favourites',
@@ -308,7 +308,7 @@ class _FavouritesTab extends StatelessWidget {
           ),
           Expanded(
             child: saved.isEmpty
-                ? const Center(
+                ? Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -384,7 +384,7 @@ class _FavouriteCard extends StatelessWidget {
                     color: Colors.white,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.favorite_rounded,
+                  child: Icon(Icons.favorite_rounded,
                       size: 20, color: AppColors.primary),
                 ),
               ),
@@ -429,10 +429,10 @@ class _FavouriteCard extends StatelessWidget {
                         width: 50,
                         height: 46,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF8F2E0),
+                          color: AppColors.tintSoft,
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        child: const Icon(Icons.delete_outline_rounded,
+                        child: Icon(Icons.delete_outline_rounded,
                             size: 21, color: AppColors.muted),
                       ),
                     ),
@@ -474,7 +474,7 @@ class _ReProfileTab extends StatelessWidget {
                   backgroundColor: AppColors.tintSurface,
                   child: Text(
                     session.name.characters.first,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
                       color: AppColors.primary,
@@ -493,7 +493,7 @@ class _ReProfileTab extends StatelessWidget {
                       const SizedBox(height: 3),
                       Text(
                         '${favs.propertyIds.length} saved • 1 visit booked',
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 13, color: AppColors.muted),
                       ),
                     ],
@@ -524,7 +524,7 @@ class _ReProfileTab extends StatelessWidget {
                           style: const TextStyle(
                               fontSize: 14.5, fontWeight: FontWeight.w600)),
                     ),
-                    const Icon(Icons.chevron_right_rounded,
+                    Icon(Icons.chevron_right_rounded,
                         color: AppColors.faint),
                   ],
                 ),

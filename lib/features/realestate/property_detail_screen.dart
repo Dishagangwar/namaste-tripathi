@@ -34,7 +34,7 @@ class PropertyDetailScreen extends StatelessWidget {
                     shape: BoxShape.circle,
                     boxShadow: kSoftShadow,
                   ),
-                  child: const Icon(Icons.arrow_back_rounded,
+                  child: Icon(Icons.arrow_back_rounded,
                       size: 21, color: AppColors.text),
                 ),
               ),
@@ -97,13 +97,13 @@ class PropertyDetailScreen extends StatelessWidget {
                             property.forRent
                                 ? '${rupees(property.monthlyRent)}/mo'
                                 : rupees(property.price),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 21,
                               fontWeight: FontWeight.w800,
                               color: AppColors.primary,
                             ),
                           ),
-                          const Text(
+                          Text(
                             'ESTIMATED PRICE',
                             style: TextStyle(
                               fontSize: 8.5,
@@ -151,7 +151,7 @@ class PropertyDetailScreen extends StatelessWidget {
                   const SizedBox(height: 10),
                   Text(
                     property.description,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 14, color: AppColors.muted, height: 1.7),
                   ),
                   const SizedBox(height: 22),
@@ -211,7 +211,7 @@ class _Stat extends StatelessWidget {
                 const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
         const SizedBox(height: 2),
         Text(label,
-            style: const TextStyle(fontSize: 11.5, color: AppColors.muted)),
+            style: TextStyle(fontSize: 11.5, color: AppColors.muted)),
       ],
     );
   }

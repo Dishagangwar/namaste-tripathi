@@ -76,7 +76,7 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                   )
                 else
                   const SizedBox(width: 40),
-                const Expanded(
+                Expanded(
                   child: Center(
                     child: Text(
                       'Schedule Visit',
@@ -97,7 +97,7 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
               children: [
                 AppCard(
-                  color: const Color(0xFFFBF6E6),
+                  color: AppColors.tintSoft,
                   padding: const EdgeInsets.all(12),
                   child: Row(
                     children: [
@@ -152,7 +152,7 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                     ),
                     Text(
                       '${_monthNames[_month.month - 1]} ${_month.year}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppColors.primaryLight,
@@ -180,7 +180,7 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                 for (final entry in _slots.entries) ...[
                   Text(
                     entry.key,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10.5,
                       letterSpacing: 0.8,
                       fontWeight: FontWeight.w600,
@@ -202,7 +202,7 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                             decoration: BoxDecoration(
                               color: _slot == s
                                   ? AppColors.primary
-                                  : const Color(0xFFF8F2E0),
+                                  : AppColors.tintSoft,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
@@ -224,10 +224,10 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFAF4E2),
+                    color: AppColors.tintSoft,
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: const Row(
+                  child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Icon(Icons.info_outline_rounded,
@@ -299,7 +299,7 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
         icon: Container(
           width: 58,
           height: 58,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.primary,
             shape: BoxShape.circle,
           ),
@@ -312,7 +312,7 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
         content: Text(
           '${widget.property.name}\n$when',
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
               fontSize: 13.5, color: AppColors.muted, height: 1.6),
         ),
         actions: [
@@ -391,7 +391,7 @@ class _Calendar extends StatelessWidget {
                 child: Center(
                   child: Text(
                     l,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
                       letterSpacing: 0.4,
                       fontWeight: FontWeight.w600,
