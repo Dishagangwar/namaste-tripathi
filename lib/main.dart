@@ -78,22 +78,80 @@ class NamasteTripathiApp extends StatelessWidget {
           create: (_) => ConfigBloc()..add(const ConfigRequested()),
         ),
       ],
+      child: const _ThemedApp(),
+    );
+  }
+}
+
+/// The [MaterialApp], themed from what the user chose under Profile >
+/// Appearance: colour theme, text size and bold text.
+class _ThemedApp extends StatelessWidget {
+  const _ThemedApp();
+
+  @override
+  Widget build(BuildContext context) {
+    final prefs = context.watch<PreferencesCubit>().state;
+
+    // The palette is global (see AppPalette), so it is set before the theme
+    // is built from it.
+    final palette = AppPalette.byId(prefs.colorTheme);
+    final changed = !identical(AppPalette.current, palette);
+    AppPalette.current = palette;
+
+    return _RepaintOnChange(
+      repaint: changed,
       child: MaterialApp(
         title: 'Namaste Tripathi',
         debugShowCheckedModeBanner: false,
         theme: buildAppTheme(),
-        // Applies the text size chosen under Profile > Appearance.
         builder: (context, child) {
-          final scale = context.select(
-              (PreferencesCubit c) => c.state.textSize.scale);
+          final scale = prefs.textSize.scale;
           return MediaQuery.withClampedTextScaling(
             minScaleFactor: scale,
             maxScaleFactor: scale,
-            child: child!,
+            child: MediaQuery(
+              data: MediaQuery.of(context).copyWith(boldText: prefs.boldText),
+              child: child!,
+            ),
           );
         },
         home: const OnboardingScreen(),
       ),
     );
   }
+}
+
+/// Many widgets read [AppColors] directly in `build` rather than through
+/// the theme, and Flutter would not rebuild them when only a global changes.
+/// When the palette changes this marks everything below as dirty, so every
+/// screen -- including ones already open -- repaints in the new colours
+/// without losing its place or state.
+class _RepaintOnChange extends StatefulWidget {
+  const _RepaintOnChange({required this.repaint, required this.child});
+  final bool repaint;
+  final Widget child;
+
+  @override
+  State<_RepaintOnChange> createState() => _RepaintOnChangeState();
+}
+
+class _RepaintOnChangeState extends State<_RepaintOnChange> {
+  @override
+  void didUpdateWidget(covariant _RepaintOnChange old) {
+    super.didUpdateWidget(old);
+    if (widget.repaint) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        void mark(Element e) {
+          e.markNeedsBuild();
+          e.visitChildren(mark);
+        }
+
+        (context as Element).visitChildren(mark);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
