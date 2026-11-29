@@ -28,15 +28,15 @@ class AppImage extends StatelessWidget {
     final placeholder = Container(
       width: width,
       height: height,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFFAF1D4), Color(0xFFEFE0B2)],
+          colors: [AppColors.tintSoft, AppColors.tintSurface],
         ),
       ),
-      child: const Center(
-        child: Icon(Icons.image_outlined, color: Color(0xFFC2A765), size: 28),
+      child: Center(
+        child: Icon(Icons.image_outlined, color: AppColors.faint, size: 28),
       ),
     );
 
@@ -187,7 +187,7 @@ class SectionHeader extends StatelessWidget {
       children: [
         Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
               fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.text),
         ),
         if (actionLabel != null)
@@ -195,7 +195,7 @@ class SectionHeader extends StatelessWidget {
             onTap: onAction,
             child: Text(
               actionLabel!,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.primaryLight),
@@ -285,18 +285,18 @@ class AppSearchField extends StatelessWidget {
       onTap: onTap,
       decoration: InputDecoration(
         hintText: hint,
-        prefixIcon: const Icon(Icons.search_rounded, color: AppColors.faint),
+        prefixIcon: Icon(Icons.search_rounded, color: AppColors.faint),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.card),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: AppColors.border),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.card),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: AppColors.border),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.card),
-          borderSide: const BorderSide(color: AppColors.primary, width: 1.4),
+          borderSide: BorderSide(color: AppColors.primary, width: 1.4),
         ),
       ),
     );
@@ -308,19 +308,23 @@ class Pill extends StatelessWidget {
     this.label, {
     super.key,
     this.icon,
-    this.bg = AppColors.tintSurface,
-    this.fg = AppColors.primary,
+    this.bg,
+    this.fg,
     this.bold = true,
   });
 
   final String label;
   final IconData? icon;
-  final Color bg;
-  final Color fg;
+
+  /// Defaults to the theme's tint and accent when not given.
+  final Color? bg;
+  final Color? fg;
   final bool bold;
 
   @override
   Widget build(BuildContext context) {
+    final bg = this.bg ?? AppColors.tintSurface;
+    final fg = this.fg ?? AppColors.primary;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       decoration: BoxDecoration(
@@ -376,13 +380,16 @@ class OverlayTag extends StatelessWidget {
 }
 
 class IconLabel extends StatelessWidget {
-  const IconLabel(this.icon, this.label, {super.key, this.color = AppColors.muted});
+  const IconLabel(this.icon, this.label, {super.key, this.color});
   final IconData icon;
   final String label;
-  final Color color;
+
+  /// Defaults to the theme's muted colour when not given.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColors.muted;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -444,7 +451,7 @@ class BottomActionBar extends StatelessWidget {
                     if (caption != null)
                       Text(
                         caption!.toUpperCase(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 10,
                           letterSpacing: 0.6,
                           fontWeight: FontWeight.w600,
@@ -453,7 +460,7 @@ class BottomActionBar extends StatelessWidget {
                       ),
                     Text(
                       value!,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
                         color: AppColors.text,
