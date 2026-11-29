@@ -26,7 +26,7 @@ class CartScreen extends StatelessWidget {
     if (cart.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: const Text('My Cart')),
-        body: const Center(
+        body: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -100,14 +100,14 @@ class CartScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text('Available Coupons',
+              Text('Available Coupons',
                   style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: AppColors.primary)),
               GestureDetector(
                 onTap: () => showAppSnack(context, 'Showing all coupons.'),
-                child: const Text('View All',
+                child: Text('View All',
                     style: TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w600,
@@ -165,7 +165,7 @@ class CartScreen extends StatelessWidget {
                             fontSize: 17, fontWeight: FontWeight.w700)),
                     Text(
                       rupees(cart.total),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 19,
                         fontWeight: FontWeight.w800,
                         color: AppColors.primary,
@@ -243,7 +243,7 @@ class _CartLineRow extends StatelessWidget {
                 Text(
                   rupees(line.item.price),
                   style:
-                      const TextStyle(fontSize: 13, color: AppColors.muted),
+                      TextStyle(fontSize: 13, color: AppColors.muted),
                 ),
               ],
             ),
@@ -260,7 +260,7 @@ class _CartLineRow extends StatelessWidget {
                 InkWell(
                   onTap: () =>
                       context.read<CartBloc>().add(CartItemRemoved(line.item)),
-                  child: const SizedBox(
+                  child: SizedBox(
                     width: 30,
                     height: 34,
                     child: Icon(Icons.remove_rounded,
@@ -272,7 +272,7 @@ class _CartLineRow extends StatelessWidget {
                   child: Text(
                     '${line.quantity}',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 13.5,
                         color: AppColors.primary),
@@ -282,7 +282,7 @@ class _CartLineRow extends StatelessWidget {
                   onTap: () => context
                       .read<CartBloc>()
                       .add(CartItemAdded(line.item, cart.state.restaurant!)),
-                  child: const SizedBox(
+                  child: SizedBox(
                     width: 30,
                     height: 34,
                     child: Icon(Icons.add_rounded,
@@ -339,7 +339,7 @@ class _SuggestionCard extends StatelessWidget {
             const SizedBox(height: 3),
             Text(
               rupees(item.price),
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
                   color: AppColors.primary),
@@ -396,7 +396,7 @@ class _CouponCard extends StatelessWidget {
             coupon.description.toUpperCase(),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 10.5, color: AppColors.muted),
+            style: TextStyle(fontSize: 10.5, color: AppColors.muted),
           ),
           const Spacer(),
           SizedBox(
@@ -499,7 +499,7 @@ class _InstructionTile extends StatelessWidget {
         height: 92,
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: selected ? AppColors.tintSurface : const Color(0xFFF8F2E0),
+          color: selected ? AppColors.tintSurface : AppColors.tintSoft,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: selected ? AppColors.primary : Colors.transparent,

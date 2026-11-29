@@ -88,7 +88,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
             Text(
               'Your feast from ${order.restaurantName} is on its way.',
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 14, color: AppColors.muted, height: 1.5),
             ),
             const SizedBox(height: 16),
@@ -97,12 +97,12 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF6F0DE),
+                  color: AppColors.tintSoft,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   'ORDER ID: ${order.reference ?? 'confirming…'}',
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.4,
@@ -115,7 +115,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
               padding: const EdgeInsets.all(20),
               child: Column(
                 children: [
-                  const Text(
+                  Text(
                     'ESTIMATED ARRIVAL',
                     style: TextStyle(
                       fontSize: 10.5,
@@ -126,7 +126,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                   ),
                   const SizedBox(height: 8),
                   RichText(
-                    text: const TextSpan(
+                    text: TextSpan(
                       children: [
                         TextSpan(
                           text: '24-30',
@@ -154,14 +154,14 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                   ),
                   Row(
                     children: [
-                      const Icon(Icons.location_on_outlined,
+                      Icon(Icons.location_on_outlined,
                           size: 20, color: AppColors.muted),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
+                            Text(
                               'DELIVERING TO',
                               style: TextStyle(
                                 fontSize: 9.5,
@@ -235,7 +235,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                               alignment: Alignment.centerLeft,
                               child: Text(
                                 l.label,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontSize: 13.5, color: AppColors.muted),
                               ),
                             ),
@@ -269,7 +269,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                                     fontWeight: FontWeight.w700)),
                             Text(
                               rupees(order.total),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.primary,

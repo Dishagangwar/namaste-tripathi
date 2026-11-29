@@ -69,7 +69,7 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen> {
                     style: const TextStyle(fontWeight: FontWeight.w600)),
                 trailing: Text(
                   '${widget.restaurant.menu.where((m) => m.category == c).length}',
-                  style: const TextStyle(color: AppColors.muted),
+                  style: TextStyle(color: AppColors.muted),
                 ),
                 onTap: () {
                   setState(() => _selected = c);
@@ -256,7 +256,7 @@ class _CircleBack extends StatelessWidget {
             shape: BoxShape.circle,
             boxShadow: kSoftShadow,
           ),
-          child: const Icon(Icons.arrow_back_rounded,
+          child: Icon(Icons.arrow_back_rounded,
               size: 21, color: AppColors.text),
         ),
       ),
@@ -293,7 +293,7 @@ class _InfoCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             restaurant.cuisine,
-            style: const TextStyle(fontSize: 13, color: AppColors.muted),
+            style: TextStyle(fontSize: 13, color: AppColors.muted),
           ),
           const SizedBox(height: 16),
           Row(
@@ -358,7 +358,7 @@ class _InfoCard extends StatelessWidget {
                         c.description,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 11.5, color: AppColors.muted),
                       ),
                     ],
@@ -435,7 +435,7 @@ class MenuRow extends StatelessWidget {
                   item.description,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 12.5, color: AppColors.muted, height: 1.4),
                 ),
                 const SizedBox(height: 10),
@@ -443,7 +443,7 @@ class MenuRow extends StatelessWidget {
                   children: [
                     Text(
                       rupees(item.price),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                         color: AppColors.primary,

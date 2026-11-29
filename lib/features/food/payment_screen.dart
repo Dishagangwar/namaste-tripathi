@@ -88,7 +88,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
               padding: const EdgeInsets.fromLTRB(4, 14, 4, 10),
               child: Text(
                 section,
-                style: const TextStyle(fontSize: 13, color: AppColors.muted),
+                style: TextStyle(fontSize: 13, color: AppColors.muted),
               ),
             ),
             for (final m in _methods.where((m) => m.section == section))
@@ -256,7 +256,7 @@ class _MethodTile extends StatelessWidget {
               width: 42,
               height: 42,
               decoration: BoxDecoration(
-                color: const Color(0xFFF8F2E0),
+                color: AppColors.tintSoft,
                 borderRadius: BorderRadius.circular(11),
               ),
               child: Icon(method.icon, size: 20, color: AppColors.text),
@@ -281,7 +281,7 @@ class _MethodTile extends StatelessWidget {
                 ),
               )
             else
-              const Icon(Icons.chevron_right_rounded, color: AppColors.faint),
+              Icon(Icons.chevron_right_rounded, color: AppColors.faint),
           ],
         ),
       ),
@@ -380,7 +380,7 @@ class _MockCheckoutSheetState extends State<_MockCheckoutSheet> {
                 ),
               ),
               const SizedBox(height: 4),
-              const Text(
+              Text(
                 'Test mode: no real money is charged.',
                 style: TextStyle(fontSize: 12.5, color: AppColors.muted),
               ),
