@@ -214,7 +214,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                       _resolving ? 'Finding address…' : _address,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         color: AppColors.muted,
                       ),
