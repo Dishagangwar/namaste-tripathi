@@ -74,11 +74,11 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
                 Container(
                   width: 34,
                   height: 34,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFF8F2E0),
+                  decoration: BoxDecoration(
+                    color: AppColors.tintSoft,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.person_outline_rounded,
+                  child: Icon(Icons.person_outline_rounded,
                       size: 18, color: AppColors.muted),
                 ),
               ],
@@ -99,7 +99,7 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
                   onChanged: (_) => setState(() {}),
                   decoration: InputDecoration(
                     hintText: 'Enter Destination...',
-                    prefixIcon: const Icon(Icons.search_rounded,
+                    prefixIcon: Icon(Icons.search_rounded,
                         color: AppColors.faint),
                     suffixIcon: _hasDestination
                         ? IconButton(
@@ -110,10 +110,10 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
                             },
                           )
                         : null,
-                    fillColor: const Color(0xFFF9F3E3),
+                    fillColor: AppColors.tintSoft,
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(AppRadius.card),
-                      borderSide: const BorderSide(color: AppColors.border),
+                      borderSide: BorderSide(color: AppColors.border),
                     ),
                   ),
                 ),
@@ -130,7 +130,7 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
                         place.address,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 12.5, color: AppColors.muted),
                       ),
                       onTap: () {
@@ -151,7 +151,7 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
                       const Spacer(),
                       Text(
                         '$_distanceKm km',
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 13, color: AppColors.muted),
                       ),
                     ],
@@ -210,7 +210,7 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
                                   const SizedBox(height: 3),
                                   Text(
                                     ride.subtitle,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                         fontSize: 11.5,
                                         color: AppColors.muted,
                                         height: 1.3),
@@ -330,7 +330,7 @@ class _SearchingSheet extends StatelessWidget {
                     '${booked.eta} • ${rupees(booked.fare)} to '
                     '${booked.toAddress}',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 13.5, color: AppColors.muted, height: 1.5),
                   ),
                 if (booked?.reference != null) ...[
@@ -339,12 +339,12 @@ class _SearchingSheet extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 7),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF6F0DE),
+                      color: AppColors.tintSoft,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
                       'RIDE ${booked!.reference}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.4,
@@ -355,7 +355,7 @@ class _SearchingSheet extends StatelessWidget {
                 ],
                 const SizedBox(height: 22),
                 if (!failed)
-                  const LinearProgressIndicator(
+                  LinearProgressIndicator(
                     backgroundColor: AppColors.border,
                     color: AppColors.primary,
                   ),
@@ -370,7 +370,7 @@ class _SearchingSheet extends StatelessWidget {
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size.fromHeight(50),
                     foregroundColor: AppColors.danger,
-                    side: const BorderSide(color: AppColors.border),
+                    side: BorderSide(color: AppColors.border),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
@@ -414,7 +414,7 @@ class _RideHistoryTile extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   '${ride.rideType} • ${_statusLabel(ride.status)}',
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 12, color: AppColors.muted),
                 ),
               ],
@@ -492,7 +492,7 @@ class _RideTile extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     '${ride.subtitle} • ${ride.eta}',
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 12, color: AppColors.muted),
                   ),
                 ],

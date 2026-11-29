@@ -24,7 +24,7 @@ class OffersScreen extends StatelessWidget {
             style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             'Tap a code to copy it, then use it at checkout.',
             style: TextStyle(fontSize: 14, color: AppColors.muted),
           ),

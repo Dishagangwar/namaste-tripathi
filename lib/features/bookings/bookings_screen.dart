@@ -33,7 +33,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
       bottom: false,
       child: Column(
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 10),
             child: Text(
               'My Bookings',
@@ -59,7 +59,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                   Container(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFDF5DD),
+                      color: AppColors.tintSoft,
                       borderRadius: BorderRadius.circular(AppRadius.card),
                     ),
                     child: Row(
@@ -72,7 +72,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                             color: Colors.white,
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(Icons.lightbulb_outline_rounded,
+                          child: Icon(Icons.lightbulb_outline_rounded,
                               size: 21, color: AppColors.primary),
                         ),
                         const SizedBox(width: 14),
@@ -87,7 +87,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                               const SizedBox(height: 7),
                               Text(
                                 context.watch<ConfigBloc>().state.travelerTip,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontSize: 13,
                                     color: AppColors.muted,
                                     height: 1.6),
@@ -184,7 +184,7 @@ class _BookingCard extends StatelessWidget {
                     const SizedBox(width: 7),
                     Text(
                       booking.kind.toUpperCase(),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 10.5,
                         letterSpacing: 0.7,
                         fontWeight: FontWeight.w700,
@@ -213,7 +213,7 @@ class _BookingCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'REFERENCE',
                             style: TextStyle(
                               fontSize: 9.5,
