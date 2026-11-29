@@ -144,7 +144,7 @@ class _TopBar extends StatelessWidget {
                 ),
                 subtitle: Text(
                   place.address,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12.5,
                     color: AppColors.muted,
                   ),
@@ -169,7 +169,7 @@ class _TopBar extends StatelessWidget {
                 ),
                 subtitle: Text(
                   a.address,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12.5,
                     color: AppColors.muted,
                   ),
@@ -225,7 +225,7 @@ class _TopBar extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.location_on_outlined,
                     size: 18,
                     color: AppColors.primary,
@@ -246,7 +246,7 @@ class _TopBar extends StatelessWidget {
               ),
             ),
           ),
-          const Text(
+          Text(
             'Namaste Tripathi',
             style: TextStyle(
               fontSize: 18,
@@ -270,7 +270,7 @@ class _TopBar extends StatelessWidget {
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.notifications_none_rounded,
                         size: 21,
                         color: AppColors.primary,
@@ -310,10 +310,10 @@ class _HeroSearch extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(22, 24, 22, 24),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(22),
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF7A4F00), Color(0xFFA87C0A)],
+            colors: [AppColors.gradientStart, AppColors.gradientEnd],
           ),
           boxShadow: kLiftShadow,
         ),
@@ -350,7 +350,7 @@ class _HeroSearch extends StatelessWidget {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(26),
                     ),
-                    child: const Row(
+                    child: Row(
                       children: [
                         Icon(
                           Icons.search_rounded,
@@ -553,7 +553,7 @@ class _RestaurantMini extends StatelessWidget {
                     restaurant.cuisine,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
                       color: AppColors.muted,
                     ),
@@ -633,7 +633,7 @@ class _HotelMini extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     hotel.location,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
                       color: AppColors.muted,
                     ),
@@ -641,7 +641,7 @@ class _HotelMini extends StatelessWidget {
                   const SizedBox(height: 7),
                   Text(
                     '${rupees(hotel.pricePerNight)} / night',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,
                       color: AppColors.primary,
@@ -701,7 +701,7 @@ class _PropertyMini extends StatelessWidget {
                       const SizedBox(width: 6),
                       Text(
                         _shortPrice(property.price),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: AppColors.primary,
@@ -714,7 +714,7 @@ class _PropertyMini extends StatelessWidget {
                     '${property.location} • ${property.beds} Beds',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
                       color: AppColors.muted,
                     ),
@@ -784,7 +784,7 @@ class _RentalStrip extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     property.configuration,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       color: AppColors.muted,
                     ),
@@ -792,7 +792,7 @@ class _RentalStrip extends StatelessWidget {
                   const SizedBox(height: 5),
                   Text(
                     '${rupees(property.monthlyRent)}/mo',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: AppColors.primary,

@@ -57,7 +57,7 @@ class _ServicesHub extends StatelessWidget {
             style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             'Everything your city has to offer, in one place.',
             style: TextStyle(fontSize: 14, color: AppColors.muted),
           ),
@@ -83,13 +83,13 @@ class _ServicesHub extends StatelessWidget {
                         const SizedBox(height: 3),
                         Text(
                           _blurbs[c.id] ?? '',
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 12.5, color: AppColors.muted),
                         ),
                       ],
                     ),
                   ),
-                  const Icon(Icons.chevron_right_rounded,
+                  Icon(Icons.chevron_right_rounded,
                       color: AppColors.faint),
                 ],
               ),

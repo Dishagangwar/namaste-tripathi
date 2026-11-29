@@ -110,7 +110,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                     onPick: (v) => setState(() => _query = v),
                   )
                 : results.isEmpty
-                    ? const Center(
+                    ? Center(
                         child: Text('Nothing matched that.',
                             style: TextStyle(color: AppColors.muted)),
                       )
@@ -151,7 +151,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                                         hit.subtitle,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             fontSize: 12.5,
                                             color: AppColors.muted),
                                       ),
