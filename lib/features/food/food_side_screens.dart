@@ -11,6 +11,7 @@ import '../offers/offers_screen.dart';
 import '../profile/help_centre_screen.dart';
 import '../profile/payment_methods_screen.dart';
 import '../profile/saved_addresses_screen.dart';
+import '../profile/user_avatar.dart';
 import 'food_list_screen.dart';
 
 class FoodOrdersScreen extends StatelessWidget {
@@ -54,7 +55,7 @@ class FoodOrdersScreen extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             '${r.menu.first.name} × 1',
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 12.5, color: AppColors.muted),
                           ),
                         ],
@@ -86,7 +87,7 @@ class FoodOrdersScreen extends StatelessWidget {
                           showAppSnack(context, 'Reordering from ${r.name}.'),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.primary,
-                        side: const BorderSide(color: AppColors.primary),
+                        side: BorderSide(color: AppColors.primary),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -119,7 +120,7 @@ class FoodSavedScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Saved')),
       body: saved.isEmpty
-          ? const Center(
+          ? Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -157,17 +158,9 @@ class FoodProfileScreen extends StatelessWidget {
             padding: const EdgeInsets.all(18),
             child: Row(
               children: [
-                CircleAvatar(
+                UserAvatar(
                   radius: 28,
-                  backgroundColor: AppColors.tintSurface,
-                  child: Text(
-                    session.name.characters.first,
-                    style: const TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primary,
-                    ),
-                  ),
+                  background: AppColors.tintSurface,
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -183,7 +176,7 @@ class FoodProfileScreen extends StatelessWidget {
                       const SizedBox(height: 3),
                       Text(
                         '${session.countryCode} ${session.phone}',
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 13, color: AppColors.muted),
                       ),
                     ],
@@ -233,7 +226,7 @@ class FoodProfileScreen extends StatelessWidget {
                             fontSize: 14.5, fontWeight: FontWeight.w600),
                       ),
                     ),
-                    const Icon(Icons.chevron_right_rounded,
+                    Icon(Icons.chevron_right_rounded,
                         color: AppColors.faint),
                   ],
                 ),

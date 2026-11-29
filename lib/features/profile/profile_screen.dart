@@ -17,6 +17,7 @@ import 'legal_screen.dart';
 import 'notifications_screen.dart';
 import 'payment_methods_screen.dart';
 import 'saved_addresses_screen.dart';
+import 'user_avatar.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -37,10 +38,10 @@ class ProfileScreen extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(22),
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0xFF7A4F00), Color(0xFFA87C0A)],
+                colors: [AppColors.gradientStart, AppColors.gradientEnd],
               ),
               boxShadow: kLiftShadow,
             ),
@@ -48,18 +49,7 @@ class ProfileScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    CircleAvatar(
-                      radius: 32,
-                      backgroundColor: Colors.white,
-                      child: Text(
-                        session.name.characters.first,
-                        style: const TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                    ),
+                    const UserAvatar(radius: 32),
                     const SizedBox(width: 18),
                     Expanded(
                       child: Column(
@@ -134,7 +124,7 @@ class ProfileScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(4, 6, 4, 10),
               child: Text(
                 section.$1,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.4,
@@ -155,7 +145,7 @@ class ProfileScreen extends StatelessWidget {
                         style: const TextStyle(
                             fontSize: 14.5, fontWeight: FontWeight.w600),
                       ),
-                      trailing: const Icon(Icons.chevron_right_rounded,
+                      trailing: Icon(Icons.chevron_right_rounded,
                           color: AppColors.faint),
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
@@ -200,7 +190,7 @@ class ProfileScreen extends StatelessWidget {
             style: OutlinedButton.styleFrom(
               minimumSize: const Size.fromHeight(52),
               foregroundColor: AppColors.danger,
-              side: const BorderSide(color: AppColors.border),
+              side: BorderSide(color: AppColors.border),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
               ),
