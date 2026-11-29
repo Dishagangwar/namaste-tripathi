@@ -55,7 +55,8 @@ List<String> strList(Map<String, dynamic> row, String key) {
 /// Parses `#RRGGBB` / `#AARRGGBB` / `RRGGBB`. Falls back to the brand
 /// colour, taken from the theme so a repaint cannot leave a stale literal
 /// behind in the data layer.
-Color colorFromHex(String? hex, [Color fallback = AppColors.primary]) {
+Color colorFromHex(String? hex, [Color? fallbackColor]) {
+  final fallback = fallbackColor ?? AppColors.primary;
   if (hex == null) return fallback;
   var value = hex.trim().replaceFirst('#', '');
   if (value.length == 6) value = 'FF$value';
