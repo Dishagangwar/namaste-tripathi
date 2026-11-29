@@ -29,7 +29,7 @@ class ProviderDashboardScreen extends StatelessWidget {
                   const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
           const SizedBox(height: 4),
           Text(p.business.businessName,
-              style: const TextStyle(fontSize: 14, color: AppColors.muted)),
+              style: TextStyle(fontSize: 14, color: AppColors.muted)),
           const SizedBox(height: 18),
           AppCard(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -116,7 +116,7 @@ class _Stat extends StatelessWidget {
                   const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
           const SizedBox(height: 2),
           Text(label,
-              style: const TextStyle(fontSize: 11.5, color: AppColors.muted)),
+              style: TextStyle(fontSize: 11.5, color: AppColors.muted)),
         ],
       ),
     );
@@ -131,7 +131,7 @@ class _Empty extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Center(
-          child: Text(text, style: const TextStyle(color: AppColors.muted)),
+          child: Text(text, style: TextStyle(color: AppColors.muted)),
         ),
       );
 }

@@ -71,7 +71,7 @@ class _JobList extends StatelessWidget {
           padding: const EdgeInsets.all(32),
           child: Text(emptyText,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.muted)),
+              style: TextStyle(color: AppColors.muted)),
         ),
       );
     }

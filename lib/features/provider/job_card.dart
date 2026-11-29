@@ -29,7 +29,7 @@ class JobCard extends StatelessWidget {
                         fontSize: 16, fontWeight: FontWeight.w700)),
               ),
               Text(rupees(job.amount),
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
                       color: AppColors.primary)),
@@ -37,7 +37,7 @@ class JobCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(job.customer,
-              style: const TextStyle(fontSize: 13.5, color: AppColors.muted)),
+              style: TextStyle(fontSize: 13.5, color: AppColors.muted)),
           const SizedBox(height: 10),
           IconLabel(Icons.schedule_rounded, formatWhen(job.scheduledFor)),
           const SizedBox(height: 6),
@@ -45,7 +45,7 @@ class JobCard extends StatelessWidget {
           if (job.notes.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text('"${job.notes}"',
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 13,
                     fontStyle: FontStyle.italic,
                     color: AppColors.muted)),

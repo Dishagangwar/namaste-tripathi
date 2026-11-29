@@ -44,11 +44,11 @@ class ProviderServicesScreen extends StatelessWidget {
             const Text('My services',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
             const SizedBox(height: 4),
-            const Text('Customers can book the services that are switched on.',
+            Text('Customers can book the services that are switched on.',
                 style: TextStyle(fontSize: 13.5, color: AppColors.muted)),
             const SizedBox(height: 16),
             if (services.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: 40),
                 child: Center(
                   child: Text('Add your first service to start getting booked.',
@@ -74,7 +74,7 @@ class ProviderServicesScreen extends StatelessWidget {
                                       : AppColors.faint)),
                           const SizedBox(height: 4),
                           Text('${rupees(s.price)} • ${s.minutes} min',
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 13, color: AppColors.muted)),
                         ],
                       ),

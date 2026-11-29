@@ -29,10 +29,10 @@ class ProviderEarningsScreen extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(22),
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0xFF7A4F00), Color(0xFFA87C0A)],
+                colors: [AppColors.gradientStart, AppColors.gradientEnd],
               ),
               boxShadow: kLiftShadow,
             ),
@@ -62,7 +62,7 @@ class ProviderEarningsScreen extends StatelessWidget {
                   style:
                       TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
               Text(rupees(weekTotal),
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
                       color: AppColors.primary)),
@@ -93,7 +93,7 @@ class ProviderEarningsScreen extends StatelessWidget {
               style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
           const SizedBox(height: 12),
           if (p.completed.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 16),
               child: Center(
                 child: Text('Complete a job to see it here.',
@@ -149,7 +149,7 @@ class _Bar extends StatelessWidget {
         children: [
           Text(amount == 0 ? '' : rupees(amount),
               maxLines: 1,
-              style: const TextStyle(fontSize: 9.5, color: AppColors.muted)),
+              style: TextStyle(fontSize: 9.5, color: AppColors.muted)),
           const SizedBox(height: 4),
           Flexible(
             child: FractionallySizedBox(
@@ -164,7 +164,7 @@ class _Bar extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(label,
-              style: const TextStyle(fontSize: 11, color: AppColors.muted)),
+              style: TextStyle(fontSize: 11, color: AppColors.muted)),
         ],
       ),
     );

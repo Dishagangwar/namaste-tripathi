@@ -28,10 +28,10 @@ class ProviderProfileScreen extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(22),
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0xFF7A4F00), Color(0xFFA87C0A)],
+                colors: [AppColors.gradientStart, AppColors.gradientEnd],
               ),
               boxShadow: kLiftShadow,
             ),
@@ -42,7 +42,7 @@ class ProviderProfileScreen extends StatelessWidget {
                   backgroundColor: Colors.white,
                   child: Text(
                     p.business.businessName.characters.first,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.w800,
                         color: AppColors.primary),
@@ -88,12 +88,12 @@ class ProviderProfileScreen extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.storefront_outlined,
+                  leading: Icon(Icons.storefront_outlined,
                       color: AppColors.primary),
                   title: const Text('Business details',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   subtitle: Text(p.business.area),
-                  trailing: const Icon(Icons.chevron_right_rounded,
+                  trailing: Icon(Icons.chevron_right_rounded,
                       color: AppColors.faint),
                   onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
                     builder: (_) => BlocProvider.value(
@@ -104,11 +104,11 @@ class ProviderProfileScreen extends StatelessWidget {
                 ),
                 const Divider(indent: 56, height: 1),
                 ListTile(
-                  leading: const Icon(Icons.reviews_outlined,
+                  leading: Icon(Icons.reviews_outlined,
                       color: AppColors.primary),
                   title: const Text('Customer reviews',
                       style: TextStyle(fontWeight: FontWeight.w600)),
-                  trailing: const Icon(Icons.chevron_right_rounded,
+                  trailing: Icon(Icons.chevron_right_rounded,
                       color: AppColors.faint),
                   onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
                     builder: (_) => BlocProvider.value(
@@ -127,22 +127,22 @@ class ProviderProfileScreen extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.support_agent_rounded,
+                  leading: Icon(Icons.support_agent_rounded,
                       color: AppColors.primary),
                   title: const Text('Help centre',
                       style: TextStyle(fontWeight: FontWeight.w600)),
-                  trailing: const Icon(Icons.chevron_right_rounded,
+                  trailing: Icon(Icons.chevron_right_rounded,
                       color: AppColors.faint),
                   onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
                       builder: (_) => const HelpCentreScreen())),
                 ),
                 const Divider(indent: 56, height: 1),
                 ListTile(
-                  leading: const Icon(Icons.description_outlined,
+                  leading: Icon(Icons.description_outlined,
                       color: AppColors.primary),
                   title: const Text('Terms of service',
                       style: TextStyle(fontWeight: FontWeight.w600)),
-                  trailing: const Icon(Icons.chevron_right_rounded,
+                  trailing: Icon(Icons.chevron_right_rounded,
                       color: AppColors.faint),
                   onTap: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(builder: (_) => LegalScreen.terms)),
@@ -179,7 +179,7 @@ class ProviderProfileScreen extends StatelessWidget {
             style: OutlinedButton.styleFrom(
               minimumSize: const Size.fromHeight(52),
               foregroundColor: AppColors.danger,
-              side: const BorderSide(color: AppColors.border),
+              side: BorderSide(color: AppColors.border),
             ),
             child: const Text('Log out'),
           ),
@@ -197,7 +197,7 @@ class _Heading extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(4, 6, 4, 10),
         child: Text(text,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.4,
@@ -319,11 +319,11 @@ class _ReviewsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(r.when,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 12, color: AppColors.faint)),
                 const SizedBox(height: 8),
                 Text(r.comment,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 13.5, color: AppColors.muted)),
               ],
             ),
