@@ -167,8 +167,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 ),
                                 TextSpan(
                                   text: _data[_index].blue,
-                                  style: const TextStyle(
-                                      color: Color(0xFFA16207)),
+                                  style: TextStyle(
+                                      color: AppColors.primaryLight),
                                 ),
                               ],
                             ),
@@ -224,7 +224,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             disabledBackgroundColor: Colors.white70,
                           ),
                           child: session.isSigningInWithGoogle
-                              ? const SizedBox(
+                              ? SizedBox(
                                   height: 20,
                                   width: 20,
                                   child: CircularProgressIndicator(

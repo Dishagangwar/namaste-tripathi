@@ -45,7 +45,7 @@ class RoleScreen extends StatelessWidget {
                     fontSize: 27, fontWeight: FontWeight.w800, height: 1.2),
               ),
               const SizedBox(height: 14),
-              const Text(
+              Text(
                 'Select the path that best fits your needs. You can always '
                 'change this later in your profile settings.',
                 textAlign: TextAlign.center,
@@ -109,7 +109,7 @@ class _RoleCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             body,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 13.5, color: AppColors.muted, height: 1.55),
           ),
         ],

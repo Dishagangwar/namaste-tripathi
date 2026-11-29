@@ -137,13 +137,13 @@ class _OtpScreenState extends State<OtpScreen> {
                 const SizedBox(height: 10),
                 RichText(
                   text: TextSpan(
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 14.5, color: AppColors.muted, height: 1.5),
                     children: [
                       const TextSpan(text: 'Enter the security code we sent to '),
                       TextSpan(
                         text: '${session.countryCode} ${session.phone}',
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontWeight: FontWeight.w700, color: AppColors.text),
                       ),
                     ],
@@ -166,7 +166,7 @@ class _OtpScreenState extends State<OtpScreen> {
                           ? 'Resend OTP in $_countdown'
                           : 'Did not get the code?',
                       style:
-                          const TextStyle(fontSize: 13, color: AppColors.muted),
+                          TextStyle(fontSize: 13, color: AppColors.muted),
                     ),
                     GestureDetector(
                       onTap: _seconds > 0 ? null : _resend,

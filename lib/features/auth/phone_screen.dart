@@ -79,7 +79,7 @@ class _PhoneScreenState extends State<PhoneScreen> {
                   ),
                 ),
                 const SizedBox(height: 10),
-                const Text(
+                Text(
                   "Let's create or find your account. We'll send you a security "
                   "code to verify that it's really you.",
                   style: TextStyle(
@@ -136,7 +136,7 @@ class _PhoneScreenState extends State<PhoneScreen> {
                       : const Text('Continue'),
                 ),
                 const SizedBox(height: 12),
-                const Center(
+                Center(
                   child: Text(
                     'By continuing, you agree to our Terms & Privacy',
                     style: TextStyle(fontSize: 12, color: AppColors.faint),
@@ -179,7 +179,7 @@ class _CountryCodeField extends StatelessWidget {
           value: code,
           onChanged: (v) => onChanged(v ?? code),
           borderRadius: BorderRadius.circular(14),
-          icon: const Icon(Icons.keyboard_arrow_down_rounded,
+          icon: Icon(Icons.keyboard_arrow_down_rounded,
               color: AppColors.muted, size: 20),
           items: _codes.entries
               .map(
