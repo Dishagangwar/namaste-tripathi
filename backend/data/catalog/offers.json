@@ -1,0 +1,38 @@
+[
+  {
+    "code": "SAVE20",
+    "title": "20% off your food order",
+    "subtitle": "On orders above ₹300. Valid at all partner restaurants.",
+    "image": "assets/images/platter.jpg",
+    "color_start": "#7A4F00",
+    "color_end": "#A16207",
+    "valid_till": "Valid till 31 Dec"
+  },
+  {
+    "code": "STAY15",
+    "title": "Flat 15% off hotel stays",
+    "subtitle": "Minimum two nights. Excludes peak dates.",
+    "image": "assets/images/hotel2.jpg",
+    "color_start": "#0E7490",
+    "color_end": "#22D3EE",
+    "valid_till": "Valid till 15 Jan"
+  },
+  {
+    "code": "RIDE50",
+    "title": "₹50 off your next 5 rides",
+    "subtitle": "Bike taxi and e-rickshaw. New riders only.",
+    "image": "assets/images/motorcycle.jpg",
+    "color_start": "#7C3AED",
+    "color_end": "#A78BFA",
+    "valid_till": "Valid till 30 Nov"
+  },
+  {
+    "code": "FIXIT",
+    "title": "First home service free callout",
+    "subtitle": "Waived visit charge on electricians and plumbers.",
+    "image": "assets/images/electrician.jpg",
+    "color_start": "#B45309",
+    "color_end": "#F59E0B",
+    "valid_till": "Valid till 28 Feb"
+  }
+]

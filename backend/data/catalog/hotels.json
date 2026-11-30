@@ -1,0 +1,128 @@
+[
+  {
+    "id": "h1",
+    "name": "Skyline Grand Hotel",
+    "category": "Luxury",
+    "rating": 4.9,
+    "reviews": 1548,
+    "location": "Downtown",
+    "distance": "1.2 km from center",
+    "price_per_night": 7999,
+    "image": "assets/images/hotel1.jpg",
+    "gallery": [
+      "assets/images/hotel1.jpg",
+      "assets/images/hotelRoom.jpg",
+      "assets/images/spa.jpg",
+      "assets/images/beach.jpg"
+    ],
+    "amenities": [
+      "Free WiFi",
+      "Pool",
+      "Spa",
+      "Breakfast"
+    ],
+    "tagline": "Timeless Elegance in the Heart of the City",
+    "description": "Perched above the city skyline, Skyline Grand pairs a quiet, considered calm with the energy of downtown. Rooms are designed around long views, deep soaking tubs and a bed you will not want to leave. The rooftop pool stays open until midnight.",
+    "discount_percent": 10
+  },
+  {
+    "id": "h2",
+    "name": "Ocean View Resort",
+    "category": "Resort",
+    "rating": 4.7,
+    "reviews": 982,
+    "location": "Coastline",
+    "distance": "6.4 km from center",
+    "price_per_night": 12000,
+    "image": "assets/images/hotel2.jpg",
+    "gallery": [
+      "assets/images/hotel2.jpg",
+      "assets/images/beach.jpg",
+      "assets/images/seaNight.jpg",
+      "assets/images/spa.jpg"
+    ],
+    "amenities": [
+      "Private Beach",
+      "Bar",
+      "Surf Club",
+      "Spa"
+    ],
+    "tagline": "Where the Day Starts and Ends with the Sea",
+    "description": "A low-slung resort built along a private stretch of sand. Mornings are for the surf club, afternoons for the shaded cabanas, and evenings for the bar that leans right out over the water.",
+    "discount_percent": 15
+  },
+  {
+    "id": "h3",
+    "name": "Urban Stay Heritage",
+    "category": "Heritage",
+    "rating": 4.5,
+    "reviews": 431,
+    "location": "Downtown",
+    "distance": "1.2 km from center",
+    "price_per_night": 3200,
+    "image": "assets/images/hotel3.jpg",
+    "gallery": [
+      "assets/images/hotel3.jpg",
+      "assets/images/interior3.jpg",
+      "assets/images/hotelRoom.jpg"
+    ],
+    "amenities": [
+      "Free WiFi",
+      "Heritage Walk",
+      "Courtyard"
+    ],
+    "tagline": "A Restored Haveli, Still Keeping Its Secrets",
+    "description": "Four generations of a trading family lived here before it opened its doors as a hotel. The carved jharokhas, the stepwell courtyard and the hand-set floor tiles are all original.",
+    "discount_percent": 0
+  },
+  {
+    "id": "h4",
+    "name": "Azure Bay Resort",
+    "category": "Luxury",
+    "rating": 4.9,
+    "reviews": 1203,
+    "location": "Amalfi, Italy",
+    "distance": "2.0 km from center",
+    "price_per_night": 850,
+    "image": "assets/images/hotel4.jpg",
+    "gallery": [
+      "assets/images/hotel4.jpg",
+      "assets/images/beach.jpg",
+      "assets/images/hotelRoom.jpg",
+      "assets/images/seaNight.jpg"
+    ],
+    "amenities": [
+      "Ocean Suite",
+      "Infinity Pool",
+      "Breakfast",
+      "Concierge"
+    ],
+    "tagline": "Timeless Elegance and Coastal Serenity",
+    "description": "Perched on the dramatic limestone cliffs of the Amalfi Coast, Azure Bay offers a sanctuary of refined luxury. Designed with a meticulous eye for detail, the suite harmonizes modern comfort with heritage Italian craftsmanship. Every window frames a different piece of the sea.",
+    "discount_percent": 10
+  },
+  {
+    "id": "h5",
+    "name": "The Quiet Boutique",
+    "category": "Boutique",
+    "rating": 4.6,
+    "reviews": 288,
+    "location": "Old Quarter",
+    "distance": "0.6 km from center",
+    "price_per_night": 4600,
+    "image": "assets/images/restaurant4.jpg",
+    "gallery": [
+      "assets/images/restaurant4.jpg",
+      "assets/images/interior1.jpg",
+      "assets/images/hotelRoom.jpg"
+    ],
+    "amenities": [
+      "Library Bar",
+      "Free WiFi",
+      "Breakfast"
+    ],
+    "tagline": "Eleven Rooms, No Two Alike",
+    "description": "An eleven-room house on a lane too narrow for cars. Breakfast is served whenever you come down, and the library bar runs on the honour system.",
+    "discount_percent": 0
+  }
+]

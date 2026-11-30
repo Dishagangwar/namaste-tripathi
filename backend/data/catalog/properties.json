@@ -1,0 +1,191 @@
+[
+  {
+    "id": "pr1",
+    "name": "Lakeside Manor",
+    "location": "Winnetka, IL",
+    "price": 12000000,
+    "beds": 5,
+    "baths": 6,
+    "area": 6800,
+    "image": "assets/images/property1.jpg",
+    "gallery": [
+      "assets/images/property1.jpg",
+      "assets/images/interior1.jpg",
+      "assets/images/interior2.jpg",
+      "assets/images/interior3.jpg"
+    ],
+    "tags": [
+      "Premium",
+      "For Sale",
+      "All"
+    ],
+    "description": "A lakefront manor with its own boat dock, a double-height great room and a kitchen built for people who actually cook. The gardens were laid out in 1948 and have been kept almost unchanged.",
+    "for_rent": false,
+    "monthly_rent": 0,
+    "configuration": ""
+  },
+  {
+    "id": "pr2",
+    "name": "Elysian Vista Villa",
+    "location": "Beverly Hills, CA",
+    "price": 42500000,
+    "beds": 4,
+    "baths": 5,
+    "area": 5200,
+    "image": "assets/images/property2.jpg",
+    "gallery": [
+      "assets/images/property2.jpg",
+      "assets/images/interior2.jpg",
+      "assets/images/interior1.jpg"
+    ],
+    "tags": [
+      "Premium",
+      "For Sale",
+      "All"
+    ],
+    "description": "Glass on three sides, canyon views from every room, and a pool that disappears into the hillside. Fully automated, move-in ready.",
+    "for_rent": false,
+    "monthly_rent": 0,
+    "configuration": ""
+  },
+  {
+    "id": "pr3",
+    "name": "Azure Coastal Estate",
+    "location": "Malibu, CA",
+    "price": 89000000,
+    "beds": 6,
+    "baths": 8,
+    "area": 12400,
+    "image": "assets/images/property3.jpg",
+    "gallery": [
+      "assets/images/property3.jpg",
+      "assets/images/interior3.jpg",
+      "assets/images/interior1.jpg"
+    ],
+    "tags": [
+      "Premium",
+      "For Sale",
+      "All",
+      "New"
+    ],
+    "description": "A twelve-thousand square foot estate on a private bluff, with direct beach steps, a guest wing and a twenty-car motor court.",
+    "for_rent": false,
+    "monthly_rent": 0,
+    "configuration": ""
+  },
+  {
+    "id": "pr4",
+    "name": "The Nordic Sanctuary",
+    "location": "Aspen, Colorado",
+    "price": 19000000,
+    "beds": 4,
+    "baths": 4,
+    "area": 4100,
+    "image": "assets/images/property4.jpg",
+    "gallery": [
+      "assets/images/property4.jpg",
+      "assets/images/interior2.jpg"
+    ],
+    "tags": [
+      "For Sale",
+      "All"
+    ],
+    "description": "Blackened timber, warm oak inside, and a wall of glass pointed straight at the ridge. Ski-in, ski-out from the lower terrace.",
+    "for_rent": false,
+    "monthly_rent": 0,
+    "configuration": ""
+  },
+  {
+    "id": "pr5",
+    "name": "The Glass Pavilion",
+    "location": "Skyline District, North Tower",
+    "price": 15500000,
+    "beds": 3,
+    "baths": 3,
+    "area": 3200,
+    "image": "assets/images/property6.jpg",
+    "gallery": [
+      "assets/images/property6.jpg",
+      "assets/images/interior1.jpg",
+      "assets/images/cityscape.jpg"
+    ],
+    "tags": [
+      "Premium",
+      "For Sale",
+      "All",
+      "New"
+    ],
+    "description": "A residential pavilion on the thirty-first floor, wrapped in floor-to-ceiling glass with a private lift lobby and a concierge who remembers your coffee order.",
+    "for_rent": false,
+    "monthly_rent": 0,
+    "configuration": ""
+  },
+  {
+    "id": "pr6",
+    "name": "Azure Heights Estate",
+    "location": "Malibu, California",
+    "price": 76000000,
+    "beds": 5,
+    "baths": 7,
+    "area": 9800,
+    "image": "assets/images/property7.jpg",
+    "gallery": [
+      "assets/images/property7.jpg",
+      "assets/images/interior3.jpg"
+    ],
+    "tags": [
+      "Premium",
+      "For Sale",
+      "All"
+    ],
+    "description": "Set into the hillside with a cantilevered terrace, an outdoor kitchen and a lap pool that runs the length of the house.",
+    "for_rent": false,
+    "monthly_rent": 0,
+    "configuration": ""
+  },
+  {
+    "id": "pr7",
+    "name": "Luxury Loft, West Loop",
+    "location": "West Loop, Chicago",
+    "price": 0,
+    "beds": 2,
+    "baths": 2,
+    "area": 1200,
+    "image": "assets/images/interior1.jpg",
+    "gallery": [
+      "assets/images/interior1.jpg",
+      "assets/images/interior2.jpg"
+    ],
+    "tags": [
+      "For Rent",
+      "All"
+    ],
+    "description": "An exposed-brick loft in a converted printing house. Two bedrooms, a twenty-foot ceiling and a freight lift that still works.",
+    "for_rent": true,
+    "monthly_rent": 3200,
+    "configuration": "2 BHK • 1,200 sqft"
+  },
+  {
+    "id": "pr8",
+    "name": "Riverfront Residences",
+    "location": "Sector 150, Noida",
+    "price": 0,
+    "beds": 3,
+    "baths": 3,
+    "area": 1850,
+    "image": "assets/images/property9.jpg",
+    "gallery": [
+      "assets/images/property9.jpg",
+      "assets/images/interior2.jpg"
+    ],
+    "tags": [
+      "For Rent",
+      "All",
+      "New"
+    ],
+    "description": "A three-bedroom in a riverside tower with a wrap-around balcony, covered parking and a club floor on level twenty.",
+    "for_rent": true,
+    "monthly_rent": 58000,
+    "configuration": "3 BHK • 1,850 sqft"
+  }
+]

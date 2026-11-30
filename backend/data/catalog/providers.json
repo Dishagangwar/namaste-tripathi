@@ -1,0 +1,506 @@
+[
+  {
+    "id": "sp1",
+    "name": "Ramesh Chand",
+    "profession": "Master Electrician",
+    "category": "Electricians",
+    "profession_color": "#7A4F00",
+    "rating": 4.9,
+    "reviews": 134,
+    "years": 12,
+    "distance": 2.4,
+    "photo": "assets/images/man1.jpg",
+    "about": "With over 12 years of experience in high-quality residential and commercial services, Ramesh Chand has established a reputation for excellence and reliability. Known for combining technical expertise with strong customer communication, every project is handled with precision and care.\n\nRamesh Chand holds professional certifications and regularly updates skills to meet modern standards. The focus is on delivering lasting solutions that exceed client expectations while staying within budget.",
+    "email": "ramesh.chand@pro.com",
+    "phone": "+91 98176 04512",
+    "office": "Sector 10, Ghaziabad",
+    "operating_area": "Ghaziabad, Noida & Delhi NCR — covers a 25 km radius",
+    "expertise": [
+      {
+        "label": "Wiring & Panels",
+        "icon": "electrical_services"
+      },
+      {
+        "label": "Light Fitting",
+        "icon": "lightbulb_outline"
+      },
+      {
+        "label": "Safety Audit",
+        "icon": "verified_user"
+      },
+      {
+        "label": "Solar Install",
+        "icon": "solar_power"
+      },
+      {
+        "label": "Maintenance",
+        "icon": "settings"
+      },
+      {
+        "label": "Estimations",
+        "icon": "receipt_long"
+      }
+    ],
+    "reviews_list": [
+      {
+        "author": "Suraj Kumar",
+        "when_label": "2 days ago",
+        "rating": 5.0,
+        "body": "Provided exceptional clarity on our complex requirements. The solutions saved us weeks in delays. Highly recommend for any project!"
+      },
+      {
+        "author": "Priya Sharma",
+        "when_label": "1 week ago",
+        "rating": 4.5,
+        "body": "Very professional and punctual. Work was completed to a high standard and the pricing was fair. Would definitely use again."
+      },
+      {
+        "author": "Aman Verma",
+        "when_label": "3 weeks ago",
+        "rating": 5.0,
+        "body": "Turned up on a Sunday at short notice and sorted the whole panel. Explained everything without the usual upselling."
+      }
+    ]
+  },
+  {
+    "id": "sp2",
+    "name": "Reema Kapoor",
+    "profession": "Hair & Style Specialist",
+    "category": "Salon",
+    "profession_color": "#C2185B",
+    "rating": 4.8,
+    "reviews": 207,
+    "years": 8,
+    "distance": 0.8,
+    "photo": "assets/images/woman1.jpg",
+    "about": "Eight years behind the chair, trained in London and Mumbai, with a particular love for precision cuts and colour correction. Reema runs a small studio and keeps the appointment book deliberately short so every client gets unhurried time.",
+    "email": "reema@studio.co",
+    "phone": "+91 99103 22847",
+    "office": "Hauz Khas Village, New Delhi",
+    "operating_area": "South Delhi — studio visits and at-home appointments",
+    "expertise": [
+      {
+        "label": "Precision Cuts",
+        "icon": "content_cut"
+      },
+      {
+        "label": "Colour",
+        "icon": "palette"
+      },
+      {
+        "label": "Bridal",
+        "icon": "favorite_outline"
+      },
+      {
+        "label": "Keratin",
+        "icon": "auto_awesome"
+      },
+      {
+        "label": "Styling",
+        "icon": "brush"
+      },
+      {
+        "label": "Consults",
+        "icon": "chat_bubble"
+      }
+    ],
+    "reviews_list": [
+      {
+        "author": "Suraj Kumar",
+        "when_label": "2 days ago",
+        "rating": 5.0,
+        "body": "Provided exceptional clarity on our complex requirements. The solutions saved us weeks in delays. Highly recommend for any project!"
+      },
+      {
+        "author": "Priya Sharma",
+        "when_label": "1 week ago",
+        "rating": 4.5,
+        "body": "Very professional and punctual. Work was completed to a high standard and the pricing was fair. Would definitely use again."
+      },
+      {
+        "author": "Aman Verma",
+        "when_label": "3 weeks ago",
+        "rating": 5.0,
+        "body": "Turned up on a Sunday at short notice and sorted the whole panel. Explained everything without the usual upselling."
+      }
+    ]
+  },
+  {
+    "id": "sp3",
+    "name": "Musafir Ali",
+    "profession": "Lead Mechanic",
+    "category": "Mechanics",
+    "profession_color": "#15803D",
+    "rating": 5.0,
+    "reviews": 98,
+    "years": 15,
+    "distance": 4.1,
+    "photo": "assets/images/man3.jpg",
+    "about": "Fifteen years on engines of every description, from scooters to imported saloons. Musafir runs a two-bay workshop and will always show you the old part before fitting the new one.",
+    "email": "musafir.works@pro.com",
+    "phone": "+91 97119 55012",
+    "office": "Mohan Nagar, Ghaziabad",
+    "operating_area": "Ghaziabad & East Delhi — free pickup within 10 km",
+    "expertise": [
+      {
+        "label": "Diagnostics",
+        "icon": "build_circle"
+      },
+      {
+        "label": "Engine Work",
+        "icon": "settings_suggest"
+      },
+      {
+        "label": "Brakes",
+        "icon": "disc_full"
+      },
+      {
+        "label": "Electricals",
+        "icon": "bolt"
+      },
+      {
+        "label": "Detailing",
+        "icon": "local_car_wash"
+      },
+      {
+        "label": "Pickup",
+        "icon": "local_shipping"
+      }
+    ],
+    "reviews_list": [
+      {
+        "author": "Suraj Kumar",
+        "when_label": "2 days ago",
+        "rating": 5.0,
+        "body": "Provided exceptional clarity on our complex requirements. The solutions saved us weeks in delays. Highly recommend for any project!"
+      },
+      {
+        "author": "Priya Sharma",
+        "when_label": "1 week ago",
+        "rating": 4.5,
+        "body": "Very professional and punctual. Work was completed to a high standard and the pricing was fair. Would definitely use again."
+      },
+      {
+        "author": "Aman Verma",
+        "when_label": "3 weeks ago",
+        "rating": 5.0,
+        "body": "Turned up on a Sunday at short notice and sorted the whole panel. Explained everything without the usual upselling."
+      }
+    ]
+  },
+  {
+    "id": "sp4",
+    "name": "Shahdab Khan",
+    "profession": "Plumbing Specialist",
+    "category": "Plumbers",
+    "profession_color": "#7C3AED",
+    "rating": 4.7,
+    "reviews": 162,
+    "years": 6,
+    "distance": 1.5,
+    "photo": "assets/images/man5.jpg",
+    "about": "Six years of residential and light commercial plumbing, with a focus on leak detection and bathroom refits. Shahdab carries his own camera scope so there is no guesswork and no unnecessary breaking of walls.",
+    "email": "shahdab.plumb@pro.com",
+    "phone": "+91 98730 11094",
+    "office": "Indirapuram, Ghaziabad",
+    "operating_area": "Indirapuram, Vaishali & Noida — same-day callouts",
+    "expertise": [
+      {
+        "label": "Leak Detection",
+        "icon": "water_damage"
+      },
+      {
+        "label": "Bath Refits",
+        "icon": "bathtub"
+      },
+      {
+        "label": "Water Tanks",
+        "icon": "water_drop"
+      },
+      {
+        "label": "Drainage",
+        "icon": "plumbing"
+      },
+      {
+        "label": "Geysers",
+        "icon": "hot_tub"
+      },
+      {
+        "label": "Estimations",
+        "icon": "receipt_long"
+      }
+    ],
+    "reviews_list": [
+      {
+        "author": "Suraj Kumar",
+        "when_label": "2 days ago",
+        "rating": 5.0,
+        "body": "Provided exceptional clarity on our complex requirements. The solutions saved us weeks in delays. Highly recommend for any project!"
+      },
+      {
+        "author": "Priya Sharma",
+        "when_label": "1 week ago",
+        "rating": 4.5,
+        "body": "Very professional and punctual. Work was completed to a high standard and the pricing was fair. Would definitely use again."
+      },
+      {
+        "author": "Aman Verma",
+        "when_label": "3 weeks ago",
+        "rating": 5.0,
+        "body": "Turned up on a Sunday at short notice and sorted the whole panel. Explained everything without the usual upselling."
+      }
+    ]
+  },
+  {
+    "id": "sp5",
+    "name": "Anita Desai",
+    "profession": "Deep Clean Lead",
+    "category": "Cleaning",
+    "profession_color": "#0E7490",
+    "rating": 4.8,
+    "reviews": 311,
+    "years": 9,
+    "distance": 3.2,
+    "photo": "assets/images/woman4.jpg",
+    "about": "Anita leads a four-person team that handles move-in deep cleans, post-renovation clearing and recurring home contracts. Everything is quoted per room, in writing, before anyone starts.",
+    "email": "anita@spotless.in",
+    "phone": "+91 90045 77123",
+    "office": "Sector 62, Noida",
+    "operating_area": "Noida & Greater Noida — teams of two to six",
+    "expertise": [
+      {
+        "label": "Deep Clean",
+        "icon": "cleaning_services"
+      },
+      {
+        "label": "Sofa & Rug",
+        "icon": "weekend"
+      },
+      {
+        "label": "Kitchen",
+        "icon": "kitchen"
+      },
+      {
+        "label": "Sanitising",
+        "icon": "sanitizer"
+      },
+      {
+        "label": "Move-in",
+        "icon": "moving"
+      },
+      {
+        "label": "Contracts",
+        "icon": "event_repeat"
+      }
+    ],
+    "reviews_list": [
+      {
+        "author": "Suraj Kumar",
+        "when_label": "2 days ago",
+        "rating": 5.0,
+        "body": "Provided exceptional clarity on our complex requirements. The solutions saved us weeks in delays. Highly recommend for any project!"
+      },
+      {
+        "author": "Priya Sharma",
+        "when_label": "1 week ago",
+        "rating": 4.5,
+        "body": "Very professional and punctual. Work was completed to a high standard and the pricing was fair. Would definitely use again."
+      },
+      {
+        "author": "Aman Verma",
+        "when_label": "3 weeks ago",
+        "rating": 5.0,
+        "body": "Turned up on a Sunday at short notice and sorted the whole panel. Explained everything without the usual upselling."
+      }
+    ]
+  },
+  {
+    "id": "sp6",
+    "name": "Karan Mehta",
+    "profession": "Strength & Mobility Coach",
+    "category": "Fitness",
+    "profession_color": "#B45309",
+    "rating": 4.9,
+    "reviews": 76,
+    "years": 7,
+    "distance": 2.0,
+    "photo": "assets/images/man4.jpg",
+    "about": "Karan works with desk-bound clients on getting strong without getting hurt. Sessions are one-to-one, programmed in six-week blocks, at your home or at a partner gym.",
+    "email": "karan@movewell.fit",
+    "phone": "+91 98111 44320",
+    "office": "Greater Kailash II, New Delhi",
+    "operating_area": "South & Central Delhi — home and gym sessions",
+    "expertise": [
+      {
+        "label": "Strength",
+        "icon": "fitness_center"
+      },
+      {
+        "label": "Mobility",
+        "icon": "accessibility_new"
+      },
+      {
+        "label": "Rehab",
+        "icon": "healing"
+      },
+      {
+        "label": "Nutrition",
+        "icon": "restaurant_menu"
+      },
+      {
+        "label": "Assessment",
+        "icon": "monitor_heart"
+      },
+      {
+        "label": "Programming",
+        "icon": "calendar_month"
+      }
+    ],
+    "reviews_list": [
+      {
+        "author": "Suraj Kumar",
+        "when_label": "2 days ago",
+        "rating": 5.0,
+        "body": "Provided exceptional clarity on our complex requirements. The solutions saved us weeks in delays. Highly recommend for any project!"
+      },
+      {
+        "author": "Priya Sharma",
+        "when_label": "1 week ago",
+        "rating": 4.5,
+        "body": "Very professional and punctual. Work was completed to a high standard and the pricing was fair. Would definitely use again."
+      },
+      {
+        "author": "Aman Verma",
+        "when_label": "3 weeks ago",
+        "rating": 5.0,
+        "body": "Turned up on a Sunday at short notice and sorted the whole panel. Explained everything without the usual upselling."
+      }
+    ]
+  },
+  {
+    "id": "sp7",
+    "name": "Vikram Sethi",
+    "profession": "Senior Electrician",
+    "category": "Electricians",
+    "profession_color": "#7A4F00",
+    "rating": 4.6,
+    "reviews": 89,
+    "years": 10,
+    "distance": 5.3,
+    "photo": "assets/images/man7.jpg",
+    "about": "Ten years of commercial fit-outs and panel work, with a side speciality in backup power. Vikram handles load calculations and inverter sizing himself rather than passing it to a vendor.",
+    "email": "vikram.sethi@pro.com",
+    "phone": "+91 99580 61233",
+    "office": "Okhla Phase II, New Delhi",
+    "operating_area": "Delhi NCR — commercial contracts and AMCs",
+    "expertise": [
+      {
+        "label": "Panels",
+        "icon": "electrical_services"
+      },
+      {
+        "label": "Inverters",
+        "icon": "battery_charging_full"
+      },
+      {
+        "label": "Load Calc",
+        "icon": "calculate"
+      },
+      {
+        "label": "Fit-outs",
+        "icon": "store_mall_directory"
+      },
+      {
+        "label": "Safety Audit",
+        "icon": "verified_user"
+      },
+      {
+        "label": "AMC",
+        "icon": "event_repeat"
+      }
+    ],
+    "reviews_list": [
+      {
+        "author": "Suraj Kumar",
+        "when_label": "2 days ago",
+        "rating": 5.0,
+        "body": "Provided exceptional clarity on our complex requirements. The solutions saved us weeks in delays. Highly recommend for any project!"
+      },
+      {
+        "author": "Priya Sharma",
+        "when_label": "1 week ago",
+        "rating": 4.5,
+        "body": "Very professional and punctual. Work was completed to a high standard and the pricing was fair. Would definitely use again."
+      },
+      {
+        "author": "Aman Verma",
+        "when_label": "3 weeks ago",
+        "rating": 5.0,
+        "body": "Turned up on a Sunday at short notice and sorted the whole panel. Explained everything without the usual upselling."
+      }
+    ]
+  },
+  {
+    "id": "sp8",
+    "name": "Neha Bansal",
+    "profession": "Plumbing & Fittings",
+    "category": "Plumbers",
+    "profession_color": "#7C3AED",
+    "rating": 4.7,
+    "reviews": 54,
+    "years": 5,
+    "distance": 1.1,
+    "photo": "assets/images/woman5.jpg",
+    "about": "One of the few women running her own plumbing crew in the city. Neha took over the family business in 2020 and now handles bathroom refits and apartment-block maintenance contracts.",
+    "email": "neha@bansalplumbing.in",
+    "phone": "+91 98219 30077",
+    "office": "Rajnagar Extension, Ghaziabad",
+    "operating_area": "Ghaziabad — apartment blocks and individual homes",
+    "expertise": [
+      {
+        "label": "Refits",
+        "icon": "bathtub"
+      },
+      {
+        "label": "Leak Repair",
+        "icon": "water_damage"
+      },
+      {
+        "label": "Fittings",
+        "icon": "plumbing"
+      },
+      {
+        "label": "Pumps",
+        "icon": "water_drop"
+      },
+      {
+        "label": "AMC",
+        "icon": "event_repeat"
+      },
+      {
+        "label": "Estimations",
+        "icon": "receipt_long"
+      }
+    ],
+    "reviews_list": [
+      {
+        "author": "Suraj Kumar",
+        "when_label": "2 days ago",
+        "rating": 5.0,
+        "body": "Provided exceptional clarity on our complex requirements. The solutions saved us weeks in delays. Highly recommend for any project!"
+      },
+      {
+        "author": "Priya Sharma",
+        "when_label": "1 week ago",
+        "rating": 4.5,
+        "body": "Very professional and punctual. Work was completed to a high standard and the pricing was fair. Would definitely use again."
+      },
+      {
+        "author": "Aman Verma",
+        "when_label": "3 weeks ago",
+        "rating": 5.0,
+        "body": "Turned up on a Sunday at short notice and sorted the whole panel. Explained everything without the usual upselling."
+      }
+    ]
+  }
+]

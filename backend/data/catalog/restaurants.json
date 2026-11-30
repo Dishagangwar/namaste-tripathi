@@ -1,0 +1,356 @@
+[
+  {
+    "id": "r1",
+    "name": "The Obsidian Grill",
+    "cuisine": "Modern American • Seasonal • Wood-fired",
+    "rating": 4.9,
+    "delivery_time": "25-35 min",
+    "cost_for_two": 250,
+    "image": "assets/images/restaurant1.jpg",
+    "tags": [
+      "Continental",
+      "All"
+    ],
+    "free_delivery": true,
+    "badge": "Crowd Favorite",
+    "menu": [
+      {
+        "id": "m1",
+        "name": "Obsidian Truffle Pasta",
+        "description": "24-month aged parmesan, white truffle shavings, hand-rolled tagliatelle",
+        "price": 225.0,
+        "image": "assets/images/pasta.jpg",
+        "category": "Popular",
+        "is_veg": true
+      },
+      {
+        "id": "m2",
+        "name": "The Horizon Burger",
+        "description": "A5 Wagyu, smoked gouda, balsamic onions, brioche bun",
+        "price": 199.0,
+        "image": "assets/images/burger.jpg",
+        "category": "Popular",
+        "is_veg": false
+      },
+      {
+        "id": "m3",
+        "name": "Truffle Fries",
+        "description": "Triple-cooked, rosemary salt, parmesan dust",
+        "price": 80.0,
+        "image": "assets/images/steak.jpg",
+        "category": "Starters",
+        "is_veg": true
+      },
+      {
+        "id": "m4",
+        "name": "Charred Corn Ribs",
+        "description": "Chilli butter, lime, cotija cheese",
+        "price": 149.0,
+        "image": "assets/images/platter.jpg",
+        "category": "Starters",
+        "is_veg": true
+      },
+      {
+        "id": "m5",
+        "name": "Wood-Fired Lamb Chops",
+        "description": "Smoked jus, burnt garlic mash, seasonal greens",
+        "price": 480.0,
+        "image": "assets/images/steak.jpg",
+        "category": "Mains",
+        "is_veg": false
+      },
+      {
+        "id": "m6",
+        "name": "Seasonal Harvest Bowl",
+        "description": "Roasted roots, quinoa, tahini dressing, toasted seeds",
+        "price": 265.0,
+        "image": "assets/images/saladBowl.jpg",
+        "category": "Mains",
+        "is_veg": true
+      },
+      {
+        "id": "m7",
+        "name": "Molten Chocolate Fondant",
+        "description": "Salted caramel core, vanilla bean ice cream",
+        "price": 185.0,
+        "image": "assets/images/dessert.jpg",
+        "category": "Desserts",
+        "is_veg": true
+      },
+      {
+        "id": "m8",
+        "name": "Red Reserve",
+        "description": "House pour, Nashik valley shiraz",
+        "price": 150.0,
+        "image": "assets/images/donuts.jpg",
+        "category": "Desserts",
+        "is_veg": true
+      }
+    ]
+  },
+  {
+    "id": "r2",
+    "name": "Pasta Paradise",
+    "cuisine": "Authentic Italian • Fresh Pasta • Wine",
+    "rating": 4.7,
+    "delivery_time": "30-40 min",
+    "cost_for_two": 600,
+    "image": "assets/images/restaurant2.jpg",
+    "tags": [
+      "Italian",
+      "All"
+    ],
+    "free_delivery": true,
+    "badge": null,
+    "menu": [
+      {
+        "id": "p1",
+        "name": "Pesto Farfalle",
+        "description": "Basil pesto, sun-dried tomato, pine nuts",
+        "price": 245.0,
+        "image": "assets/images/pasta.jpg",
+        "category": "Popular",
+        "is_veg": true
+      },
+      {
+        "id": "p2",
+        "name": "Margherita Verace",
+        "description": "San Marzano, fior di latte, 48-hour dough",
+        "price": 320.0,
+        "image": "assets/images/pizza.jpg",
+        "category": "Popular",
+        "is_veg": true
+      },
+      {
+        "id": "p3",
+        "name": "Burrata & Heirloom",
+        "description": "Puglian burrata, heirloom tomato, aged balsamic",
+        "price": 290.0,
+        "image": "assets/images/saladBowl.jpg",
+        "category": "Starters",
+        "is_veg": true
+      },
+      {
+        "id": "p4",
+        "name": "Tiramisu Classico",
+        "description": "Mascarpone, espresso-soaked savoiardi, cocoa",
+        "price": 190.0,
+        "image": "assets/images/dessert.jpg",
+        "category": "Desserts",
+        "is_veg": true
+      }
+    ]
+  },
+  {
+    "id": "r3",
+    "name": "The Windy Grill",
+    "cuisine": "Modern Indian • Seasonal • Tandoor",
+    "rating": 4.8,
+    "delivery_time": "20-30 min",
+    "cost_for_two": 450,
+    "image": "assets/images/restaurant3.jpg",
+    "tags": [
+      "North Indian",
+      "All"
+    ],
+    "free_delivery": true,
+    "badge": "Trending",
+    "menu": [
+      {
+        "id": "w1",
+        "name": "Butter Chicken Dhaba",
+        "description": "Slow-simmered tomato gravy, kasuri methi, cream",
+        "price": 310.0,
+        "image": "assets/images/curry.jpg",
+        "category": "Popular",
+        "is_veg": false
+      },
+      {
+        "id": "w2",
+        "name": "Paneer Tikka Platter",
+        "description": "Charcoal grilled, mint chutney, pickled onion",
+        "price": 280.0,
+        "image": "assets/images/platter.jpg",
+        "category": "Popular",
+        "is_veg": true
+      },
+      {
+        "id": "w3",
+        "name": "Dal Makhani",
+        "description": "Twelve-hour black lentils, white butter finish",
+        "price": 230.0,
+        "image": "assets/images/curry.jpg",
+        "category": "Mains",
+        "is_veg": true
+      },
+      {
+        "id": "w4",
+        "name": "Gulab Jamun Trio",
+        "description": "Warm, saffron syrup, rose petal",
+        "price": 120.0,
+        "image": "assets/images/donuts.jpg",
+        "category": "Desserts",
+        "is_veg": true
+      }
+    ]
+  },
+  {
+    "id": "r4",
+    "name": "Lotus & Lantern",
+    "cuisine": "Pan Asian • Dim Sum • Wok",
+    "rating": 4.6,
+    "delivery_time": "35-45 min",
+    "cost_for_two": 520,
+    "image": "assets/images/restaurant4.jpg",
+    "tags": [
+      "Chinese",
+      "All"
+    ],
+    "free_delivery": true,
+    "badge": null,
+    "menu": [
+      {
+        "id": "p1",
+        "name": "Pesto Farfalle",
+        "description": "Basil pesto, sun-dried tomato, pine nuts",
+        "price": 245.0,
+        "image": "assets/images/pasta.jpg",
+        "category": "Popular",
+        "is_veg": true
+      },
+      {
+        "id": "p2",
+        "name": "Margherita Verace",
+        "description": "San Marzano, fior di latte, 48-hour dough",
+        "price": 320.0,
+        "image": "assets/images/pizza.jpg",
+        "category": "Popular",
+        "is_veg": true
+      },
+      {
+        "id": "p3",
+        "name": "Burrata & Heirloom",
+        "description": "Puglian burrata, heirloom tomato, aged balsamic",
+        "price": 290.0,
+        "image": "assets/images/saladBowl.jpg",
+        "category": "Starters",
+        "is_veg": true
+      },
+      {
+        "id": "p4",
+        "name": "Tiramisu Classico",
+        "description": "Mascarpone, espresso-soaked savoiardi, cocoa",
+        "price": 190.0,
+        "image": "assets/images/dessert.jpg",
+        "category": "Desserts",
+        "is_veg": true
+      }
+    ]
+  },
+  {
+    "id": "r5",
+    "name": "Brew & Butter",
+    "cuisine": "Cafe • Bakes • All-day Breakfast",
+    "rating": 4.5,
+    "delivery_time": "15-25 min",
+    "cost_for_two": 300,
+    "image": "assets/images/restaurant5.jpg",
+    "tags": [
+      "Desserts",
+      "All"
+    ],
+    "free_delivery": true,
+    "badge": null,
+    "menu": [
+      {
+        "id": "w1",
+        "name": "Butter Chicken Dhaba",
+        "description": "Slow-simmered tomato gravy, kasuri methi, cream",
+        "price": 310.0,
+        "image": "assets/images/curry.jpg",
+        "category": "Popular",
+        "is_veg": false
+      },
+      {
+        "id": "w2",
+        "name": "Paneer Tikka Platter",
+        "description": "Charcoal grilled, mint chutney, pickled onion",
+        "price": 280.0,
+        "image": "assets/images/platter.jpg",
+        "category": "Popular",
+        "is_veg": true
+      },
+      {
+        "id": "w3",
+        "name": "Dal Makhani",
+        "description": "Twelve-hour black lentils, white butter finish",
+        "price": 230.0,
+        "image": "assets/images/curry.jpg",
+        "category": "Mains",
+        "is_veg": true
+      },
+      {
+        "id": "w4",
+        "name": "Gulab Jamun Trio",
+        "description": "Warm, saffron syrup, rose petal",
+        "price": 120.0,
+        "image": "assets/images/donuts.jpg",
+        "category": "Desserts",
+        "is_veg": true
+      }
+    ]
+  },
+  {
+    "id": "r6",
+    "name": "Saffron House",
+    "cuisine": "Awadhi • Biryani • Kebabs",
+    "rating": 4.4,
+    "delivery_time": "30-40 min",
+    "cost_for_two": 400,
+    "image": "assets/images/restaurant6.jpg",
+    "tags": [
+      "North Indian",
+      "All"
+    ],
+    "free_delivery": true,
+    "badge": null,
+    "menu": [
+      {
+        "id": "w1",
+        "name": "Butter Chicken Dhaba",
+        "description": "Slow-simmered tomato gravy, kasuri methi, cream",
+        "price": 310.0,
+        "image": "assets/images/curry.jpg",
+        "category": "Popular",
+        "is_veg": false
+      },
+      {
+        "id": "w2",
+        "name": "Paneer Tikka Platter",
+        "description": "Charcoal grilled, mint chutney, pickled onion",
+        "price": 280.0,
+        "image": "assets/images/platter.jpg",
+        "category": "Popular",
+        "is_veg": true
+      },
+      {
+        "id": "w3",
+        "name": "Dal Makhani",
+        "description": "Twelve-hour black lentils, white butter finish",
+        "price": 230.0,
+        "image": "assets/images/curry.jpg",
+        "category": "Mains",
+        "is_veg": true
+      },
+      {
+        "id": "w4",
+        "name": "Gulab Jamun Trio",
+        "description": "Warm, saffron syrup, rose petal",
+        "price": 120.0,
+        "image": "assets/images/donuts.jpg",
+        "category": "Desserts",
+        "is_veg": true
+      }
+    ]
+  }
+]

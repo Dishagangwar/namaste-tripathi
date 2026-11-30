@@ -1,0 +1,23 @@
+[
+  {
+    "code": "SAVE20",
+    "description": "20% off above ₹300",
+    "flat": 0.0,
+    "percent": 20.0,
+    "min_order": 300.0
+  },
+  {
+    "code": "FREEDEL",
+    "description": "Free delivery above ₹500",
+    "flat": 50.0,
+    "percent": 0.0,
+    "min_order": 500.0
+  },
+  {
+    "code": "WELCOME50",
+    "description": "Flat ₹50 off",
+    "flat": 50.0,
+    "percent": 0.0,
+    "min_order": 0.0
+  }
+]
