@@ -1,0 +1,126 @@
+{
+  "categories": [
+    {
+      "id": "food",
+      "label": "Food Delivery",
+      "icon": "restaurant",
+      "is_wide": false
+    },
+    {
+      "id": "hotel",
+      "label": "Hotel Booking",
+      "icon": "king_bed",
+      "is_wide": false
+    },
+    {
+      "id": "realestate",
+      "label": "Real Estate",
+      "icon": "home",
+      "is_wide": false
+    },
+    {
+      "id": "bike",
+      "label": "Bike Taxi",
+      "icon": "two_wheeler",
+      "is_wide": false
+    },
+    {
+      "id": "providers",
+      "label": "Service Providers",
+      "icon": "handyman",
+      "is_wide": true
+    }
+  ],
+  "saved_places": [
+    {
+      "id": "home",
+      "icon": "home",
+      "label": "Home",
+      "address": "Diya Green City, Rajnagar Extension"
+    },
+    {
+      "id": "work",
+      "icon": "work",
+      "label": "Work",
+      "address": "Sector 62, Noida • Block B"
+    },
+    {
+      "id": "airport",
+      "icon": "flight",
+      "label": "Airport",
+      "address": "IGI Terminal 3, New Delhi"
+    }
+  ],
+  "ride_options": [
+    {
+      "id": "bike",
+      "title": "Bike taxi",
+      "subtitle": "Fastest in traffic",
+      "icon": "two_wheeler",
+      "color": "#7A4F00",
+      "eta": "3 min away",
+      "price_per_km": 8
+    },
+    {
+      "id": "erickshaw",
+      "title": "E-rickshaw",
+      "subtitle": "Cheaper and Reliable",
+      "icon": "electric_rickshaw",
+      "color": "#16A34A",
+      "eta": "6 min away",
+      "price_per_km": 6
+    },
+    {
+      "id": "parcel",
+      "title": "Parcel",
+      "subtitle": "Send Anything",
+      "icon": "inventory_2",
+      "color": "#DC2626",
+      "eta": "5 min away",
+      "price_per_km": 10
+    },
+    {
+      "id": "cab",
+      "title": "Cab",
+      "subtitle": "Comfortable, AC",
+      "icon": "local_taxi",
+      "color": "#B45309",
+      "eta": "8 min away",
+      "price_per_km": 14
+    }
+  ],
+  "filters": {
+    "cuisine": [
+      "All",
+      "North Indian",
+      "Chinese",
+      "Italian",
+      "Continental",
+      "Desserts"
+    ],
+    "hotel": [
+      "All",
+      "Luxury",
+      "Boutique",
+      "Resort",
+      "Heritage"
+    ],
+    "property": [
+      "All",
+      "For Sale",
+      "For Rent",
+      "Premium",
+      "New"
+    ],
+    "provider": [
+      "All Services",
+      "Electricians",
+      "Plumbers",
+      "Mechanics",
+      "Salon",
+      "Cleaning",
+      "Fitness"
+    ]
+  },
+  "traveler_tip": "You have a 4-hour gap between your Spa session and Dinner. We recommend the coastal walk via Path of the Gods."
+}
