@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/provider/provider_cubit.dart';
+import '../../core/motion.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 
@@ -22,8 +23,10 @@ class ProviderEarningsScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
-          const Text('Earnings',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+          const Text(
+            'Earnings',
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+          ),
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(20),
@@ -39,18 +42,24 @@ class ProviderEarningsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Total earned',
-                    style: TextStyle(color: Colors.white70, fontSize: 13)),
+                const Text(
+                  'Total earned',
+                  style: TextStyle(color: Colors.white70, fontSize: 13),
+                ),
                 const SizedBox(height: 4),
-                Text(rupees(p.totalEarned),
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 32,
-                        fontWeight: FontWeight.w800)),
+                Text(
+                  rupees(p.totalEarned),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 32,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
                 const SizedBox(height: 4),
-                Text('${p.completed.length} completed jobs',
-                    style:
-                        const TextStyle(color: Colors.white70, fontSize: 13)),
+                Text(
+                  '${p.completed.length} completed jobs',
+                  style: const TextStyle(color: Colors.white70, fontSize: 13),
+                ),
               ],
             ),
           ),
@@ -58,14 +67,18 @@ class ProviderEarningsScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text('Last 7 days',
-                  style:
-                      TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-              Text(rupees(weekTotal),
-                  style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primary)),
+              const Text(
+                'Last 7 days',
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+              ),
+              Text(
+                rupees(weekTotal),
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primary,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 12),
@@ -89,15 +102,19 @@ class ProviderEarningsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          const Text('Completed jobs',
-              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          const Text(
+            'Completed jobs',
+            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+          ),
           const SizedBox(height: 12),
           if (p.completed.isEmpty)
             Padding(
               padding: EdgeInsets.symmetric(vertical: 16),
               child: Center(
-                child: Text('Complete a job to see it here.',
-                    style: TextStyle(color: AppColors.muted)),
+                child: Text(
+                  'Complete a job to see it here.',
+                  style: TextStyle(color: AppColors.muted),
+                ),
               ),
             )
           else
@@ -107,19 +124,27 @@ class ProviderEarningsScreen extends StatelessWidget {
                 children: [
                   for (var i = 0; i < p.completed.length; i++) ...[
                     ListTile(
-                      leading: const SoftIconBox(Icons.check_rounded,
-                          size: 40, iconSize: 20),
-                      title: Text(p.completed[i].service,
-                          style:
-                              const TextStyle(fontWeight: FontWeight.w600)),
+                      leading: const SoftIconBox(
+                        Icons.check_rounded,
+                        size: 40,
+                        iconSize: 20,
+                      ),
+                      title: Text(
+                        p.completed[i].service,
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
                       subtitle: Text(
-                          '${p.completed[i].customer} • '
-                          '${formatWhen(p.completed[i].completedAt!)}',
-                          style: const TextStyle(fontSize: 12)),
-                      trailing: Text(rupees(p.completed[i].amount),
-                          style: const TextStyle(
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.success)),
+                        '${p.completed[i].customer} • '
+                        '${formatWhen(p.completed[i].completedAt!)}',
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                      trailing: Text(
+                        rupees(p.completed[i].amount),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.success,
+                        ),
+                      ),
                     ),
                     if (i != p.completed.length - 1)
                       const Divider(indent: 70, height: 1),
@@ -134,8 +159,11 @@ class ProviderEarningsScreen extends StatelessWidget {
 }
 
 class _Bar extends StatelessWidget {
-  const _Bar(
-      {required this.label, required this.amount, required this.fraction});
+  const _Bar({
+    required this.label,
+    required this.amount,
+    required this.fraction,
+  });
   final String label;
   final double amount;
   final double fraction;
@@ -147,13 +175,21 @@ class _Bar extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          Text(amount == 0 ? '' : rupees(amount),
-              maxLines: 1,
-              style: TextStyle(fontSize: 9.5, color: AppColors.muted)),
+          Text(
+            amount == 0 ? '' : rupees(amount),
+            maxLines: 1,
+            style: TextStyle(fontSize: 9.5, color: AppColors.muted),
+          ),
           const SizedBox(height: 4),
           Flexible(
-            child: FractionallySizedBox(
-              heightFactor: fraction.clamp(0.04, 1.0),
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: fraction.clamp(0.04, 1.0)),
+              duration: reduceMotion(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 800),
+              curve: Curves.easeOutCubic,
+              builder: (_, h, child) =>
+                  FractionallySizedBox(heightFactor: h, child: child),
               child: Container(
                 decoration: BoxDecoration(
                   color: amount == 0 ? AppColors.border : AppColors.primary,
@@ -163,8 +199,7 @@ class _Bar extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Text(label,
-              style: TextStyle(fontSize: 11, color: AppColors.muted)),
+          Text(label, style: TextStyle(fontSize: 11, color: AppColors.muted)),
         ],
       ),
     );
