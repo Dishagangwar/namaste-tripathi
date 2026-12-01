@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -59,9 +60,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _continue() {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const PhoneScreen()),
-    );
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const PhoneScreen()));
   }
 
   /// This button used to call [_continue] as well, so "Continue with Google"
@@ -88,9 +88,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           );
         }
         loadAccountData(context);
-        Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const RoleScreen()),
-        );
+        Navigator.of(context)
+            .push(MaterialPageRoute(builder: (_) => const RoleScreen()));
       case SessionStatus.failure:
         showAppSnack(
           context,
@@ -168,7 +167,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 TextSpan(
                                   text: _data[_index].blue,
                                   style: TextStyle(
-                                      color: AppColors.primaryLight),
+                                    color: AppColors.primaryLight,
+                                  ),
                                 ),
                               ],
                             ),
@@ -216,8 +216,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         listener: _onSessionChanged,
                         listenWhen: (a, b) => a.status != b.status,
                         builder: (context, session) => FilledButton(
-                          onPressed:
-                              session.isBusy ? null : _continueWithGoogle,
+                          onPressed: session.isBusy
+                              ? null
+                              : _continueWithGoogle,
                           style: FilledButton.styleFrom(
                             backgroundColor: Colors.white,
                             foregroundColor: AppColors.text,
@@ -320,8 +321,9 @@ class _BackendNotice extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: (demo ? AppColors.danger : AppColors.success)
-            .withValues(alpha: 0.22),
+        color: (demo ? AppColors.danger : AppColors.success).withValues(
+          alpha: 0.22,
+        ),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(

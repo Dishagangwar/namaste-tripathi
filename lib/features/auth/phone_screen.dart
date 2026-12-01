@@ -42,9 +42,8 @@ class _PhoneScreenState extends State<PhoneScreen> {
   /// the request, so the screen only reacts to where it ended up.
   void _onSessionChanged(BuildContext context, SessionState state) {
     if (state.status == SessionStatus.otpSent) {
-      Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const OtpScreen()),
-      );
+      Navigator.of(context)
+          .push(MaterialPageRoute(builder: (_) => const OtpScreen()));
     } else if (state.status == SessionStatus.failure) {
       showAppSnack(context, state.errorMessage ?? 'Could not send the code.');
       context.read<SessionBloc>().add(const SessionErrorCleared());
@@ -59,7 +58,7 @@ class _PhoneScreenState extends State<PhoneScreen> {
       listenWhen: (a, b) => a.status != b.status,
       listener: _onSessionChanged,
       child: Scaffold(
-          appBar: AppBar(
+        appBar: AppBar(
           leading: const BackButton(),
           title: const SizedBox.shrink(),
         ),
@@ -108,8 +107,12 @@ class _PhoneScreenState extends State<PhoneScreen> {
                         onChanged: (_) => setState(() {}),
                         onSubmitted: (_) => _continue(),
                         style: const TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w500),
-                        decoration: const InputDecoration(hintText: 'Mobile no.'),
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        decoration: const InputDecoration(
+                          hintText: 'Mobile no.',
+                        ),
                       ),
                     ),
                   ],
@@ -118,7 +121,9 @@ class _PhoneScreenState extends State<PhoneScreen> {
                 FilledButton(
                   onPressed: (_valid && !sending) ? _continue : null,
                   style: FilledButton.styleFrom(
-                    disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.35),
+                    disabledBackgroundColor: AppColors.primary.withValues(
+                      alpha: 0.35,
+                    ),
                     disabledForegroundColor: Colors.white70,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30),
@@ -179,8 +184,11 @@ class _CountryCodeField extends StatelessWidget {
           value: code,
           onChanged: (v) => onChanged(v ?? code),
           borderRadius: BorderRadius.circular(14),
-          icon: Icon(Icons.keyboard_arrow_down_rounded,
-              color: AppColors.muted, size: 20),
+          icon: Icon(
+            Icons.keyboard_arrow_down_rounded,
+            color: AppColors.muted,
+            size: 20,
+          ),
           items: _codes.entries
               .map(
                 (e) => DropdownMenuItem(
@@ -193,7 +201,9 @@ class _CountryCodeField extends StatelessWidget {
                       Text(
                         e.key,
                         style: const TextStyle(
-                            fontSize: 15, fontWeight: FontWeight.w600),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ],
                   ),

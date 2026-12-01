@@ -42,7 +42,10 @@ class RoleScreen extends StatelessWidget {
                 'How would you like to join?',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                    fontSize: 27, fontWeight: FontWeight.w800, height: 1.2),
+                  fontSize: 27,
+                  fontWeight: FontWeight.w800,
+                  height: 1.2,
+                ),
               ),
               const SizedBox(height: 14),
               Text(
@@ -50,13 +53,17 @@ class RoleScreen extends StatelessWidget {
                 'change this later in your profile settings.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                    fontSize: 14, color: AppColors.muted, height: 1.55),
+                  fontSize: 14,
+                  color: AppColors.muted,
+                  height: 1.55,
+                ),
               ),
               const SizedBox(height: 34),
               _RoleCard(
                 icon: Icons.person_search_rounded,
                 title: 'I am a User',
-                body: 'Discover and book premium services near you. From home '
+                body:
+                    'Discover and book premium services near you. From home '
                     'maintenance to personal care, find verified experts '
                     'instantly.',
                 onTap: () => _choose(context, JoinRole.user),
@@ -65,7 +72,8 @@ class RoleScreen extends StatelessWidget {
               _RoleCard(
                 icon: Icons.storefront_rounded,
                 title: 'I am a Service Provider',
-                body: 'List your business and reach a wider audience. Manage '
+                body:
+                    'List your business and reach a wider audience. Manage '
                     'bookings, client reviews, and grow your revenue '
                     'effortlessly.',
                 onTap: () => _choose(context, JoinRole.provider),
@@ -110,7 +118,10 @@ class _RoleCard extends StatelessWidget {
           Text(
             body,
             style: TextStyle(
-                fontSize: 13.5, color: AppColors.muted, height: 1.55),
+              fontSize: 13.5,
+              color: AppColors.muted,
+              height: 1.55,
+            ),
           ),
         ],
       ),

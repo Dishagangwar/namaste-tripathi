@@ -20,11 +20,13 @@ import 'features/auth/onboarding_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.dark,
-    statusBarBrightness: Brightness.light,
-  ));
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.dark,
+      statusBarBrightness: Brightness.light,
+    ),
+  );
   // Never throws: without a key, or with the project unreachable, the app
   // runs on the bundled catalogue instead of failing to start.
   await SupabaseService.initialize();
@@ -59,10 +61,7 @@ class NamasteTripathiApp extends StatelessWidget {
         BlocProvider(create: (_) => OrdersBloc()),
         BlocProvider(create: (_) => RidesBloc()),
         BlocProvider(create: (_) => ProviderCubit()),
-        BlocProvider(
-          lazy: false,
-          create: (_) => PreferencesCubit()..load(),
-        ),
+        BlocProvider(lazy: false, create: (_) => PreferencesCubit()..load()),
         // lazy: false matters here -- a lazy bloc would not be built until
         // the home screen first read it, so the fetch would start after
         // onboarding rather than during it.

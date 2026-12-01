@@ -70,9 +70,8 @@ class _OtpScreenState extends State<OtpScreen> {
     switch (state.status) {
       case SessionStatus.authenticated:
         loadAccountData(context);
-        Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const RoleScreen()),
-        );
+        Navigator.of(context)
+            .push(MaterialPageRoute(builder: (_) => const RoleScreen()));
       case SessionStatus.otpSent:
         showAppSnack(context, 'A new code is on its way.');
       case SessionStatus.failure:
@@ -110,7 +109,8 @@ class _OtpScreenState extends State<OtpScreen> {
             Padding(
               padding: const EdgeInsets.only(right: 16),
               child: TextButton(
-                onPressed: () => showAppSnack(context, 'Support is on the way.'),
+                onPressed: () =>
+                    showAppSnack(context, 'Support is on the way.'),
                 style: TextButton.styleFrom(
                   backgroundColor: AppColors.tintSurface,
                   foregroundColor: AppColors.primaryLight,
@@ -138,13 +138,20 @@ class _OtpScreenState extends State<OtpScreen> {
                 RichText(
                   text: TextSpan(
                     style: TextStyle(
-                        fontSize: 14.5, color: AppColors.muted, height: 1.5),
+                      fontSize: 14.5,
+                      color: AppColors.muted,
+                      height: 1.5,
+                    ),
                     children: [
-                      const TextSpan(text: 'Enter the security code we sent to '),
+                      const TextSpan(
+                        text: 'Enter the security code we sent to ',
+                      ),
                       TextSpan(
                         text: '${session.countryCode} ${session.phone}',
                         style: TextStyle(
-                            fontWeight: FontWeight.w700, color: AppColors.text),
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.text,
+                        ),
                       ),
                     ],
                   ),
@@ -165,8 +172,7 @@ class _OtpScreenState extends State<OtpScreen> {
                       _seconds > 0
                           ? 'Resend OTP in $_countdown'
                           : 'Did not get the code?',
-                      style:
-                          TextStyle(fontSize: 13, color: AppColors.muted),
+                      style: TextStyle(fontSize: 13, color: AppColors.muted),
                     ),
                     GestureDetector(
                       onTap: _seconds > 0 ? null : _resend,
@@ -185,10 +191,13 @@ class _OtpScreenState extends State<OtpScreen> {
                 ),
                 const Spacer(),
                 FilledButton(
-                  onPressed: (_complete && !session.isVerifying) ? _verify : null,
+                  onPressed: (_complete && !session.isVerifying)
+                      ? _verify
+                      : null,
                   style: FilledButton.styleFrom(
-                    disabledBackgroundColor:
-                        AppColors.primary.withValues(alpha: 0.35),
+                    disabledBackgroundColor: AppColors.primary.withValues(
+                      alpha: 0.35,
+                    ),
                     disabledForegroundColor: Colors.white70,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30),
@@ -261,7 +270,9 @@ class _CodeField extends StatelessWidget {
                   child: Text(
                     filled ? text[i] : '',
                     style: const TextStyle(
-                        fontSize: 21, fontWeight: FontWeight.w700),
+                      fontSize: 21,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 );
               }),
