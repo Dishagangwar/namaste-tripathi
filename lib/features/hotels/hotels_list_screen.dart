@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../bloc/catalog/catalog_bloc.dart';
 import '../../bloc/config/config_bloc.dart';
 import '../../core/theme.dart';
+import '../../core/motion.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../shell/services_tab.dart';
@@ -23,10 +24,12 @@ class _HotelsListScreenState extends State<HotelsListScreen> {
 
   List<Hotel> _resultsFrom(List<Hotel> hotels) => hotels
       .where((h) => _filter == 'All' || h.category == _filter)
-      .where((h) =>
-          _query.isEmpty ||
-          h.name.toLowerCase().contains(_query.toLowerCase()) ||
-          h.location.toLowerCase().contains(_query.toLowerCase()))
+      .where(
+        (h) =>
+            _query.isEmpty ||
+            h.name.toLowerCase().contains(_query.toLowerCase()) ||
+            h.location.toLowerCase().contains(_query.toLowerCase()),
+      )
       .toList();
 
   @override
@@ -54,7 +57,9 @@ class _HotelsListScreenState extends State<HotelsListScreen> {
             ),
           ),
           FilterChipsRow(
-            items: context.watch<ConfigBloc>().state.filtersFor(FilterGroup.hotel),
+            items: context.watch<ConfigBloc>().state.filtersFor(
+              FilterGroup.hotel,
+            ),
             selected: _filter,
             onSelected: (v) => setState(() => _filter = v),
           ),
@@ -64,7 +69,10 @@ class _HotelsListScreenState extends State<HotelsListScreen> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               itemCount: results.length,
               separatorBuilder: (_, _) => const SizedBox(height: 16),
-              itemBuilder: (_, i) => HotelCard(hotel: results[i]),
+              itemBuilder: (_, i) => FadeSlideIn(
+                index: i,
+                child: HotelCard(hotel: results[i]),
+              ),
             ),
           ),
         ],
@@ -118,7 +126,9 @@ class HotelCard extends StatelessWidget {
                       child: Text(
                         hotel.name,
                         style: const TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.w700),
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -136,7 +146,9 @@ class HotelCard extends StatelessWidget {
                         Text(
                           'per night',
                           style: TextStyle(
-                              fontSize: 11, color: AppColors.muted),
+                            fontSize: 11,
+                            color: AppColors.muted,
+                          ),
                         ),
                       ],
                     ),
@@ -153,10 +165,12 @@ class HotelCard extends StatelessWidget {
                   runSpacing: 8,
                   children: [
                     for (final a in hotel.amenities)
-                      Pill(a,
-                          bg: AppColors.tintSoft,
-                          fg: AppColors.muted,
-                          bold: false),
+                      Pill(
+                        a,
+                        bg: AppColors.tintSoft,
+                        fg: AppColors.muted,
+                        bold: false,
+                      ),
                   ],
                 ),
               ],
