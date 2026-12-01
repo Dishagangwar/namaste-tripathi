@@ -49,8 +49,18 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
 
   String _fmt(DateTime d) {
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     return '${months[d.month - 1]} ${d.day}, ${d.year}';
   }
@@ -102,12 +112,19 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.person_outline_rounded,
-                          size: 20, color: AppColors.primary),
+                      Icon(
+                        Icons.person_outline_rounded,
+                        size: 20,
+                        color: AppColors.primary,
+                      ),
                       SizedBox(width: 10),
-                      Text('Guest Information',
-                          style: TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.w700)),
+                      Text(
+                        'Guest Information',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 18),
@@ -167,8 +184,9 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                             Text(
                               widget.hotel.name,
                               style: const TextStyle(
-                                  fontSize: 16.5,
-                                  fontWeight: FontWeight.w700),
+                                fontSize: 16.5,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ],
                         ),
@@ -182,10 +200,11 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                   Row(
                     children: [
                       Expanded(
-                          child: _Fact(
-                              'CHECK-IN', _fmt(widget.stay.start))),
+                        child: _Fact('CHECK-IN', _fmt(widget.stay.start)),
+                      ),
                       Expanded(
-                          child: _Fact('CHECK-OUT', _fmt(widget.stay.end))),
+                        child: _Fact('CHECK-OUT', _fmt(widget.stay.end)),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 20),
@@ -225,7 +244,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                       for (final r in const [
                         'Ocean Suite',
                         'Deluxe King',
-                        'Garden Twin'
+                        'Garden Twin',
                       ])
                         GestureDetector(
                           onTap: () => setState(() => _room = r),
@@ -243,22 +262,34 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                     padding: EdgeInsets.symmetric(vertical: 18),
                     child: Divider(),
                   ),
-                  _Line('$nights Nights Stay', rupees(widget.roomTotal, decimals: true)),
+                  _Line(
+                    '$nights Nights Stay',
+                    rupees(widget.roomTotal, decimals: true),
+                  ),
                   const SizedBox(height: 10),
-                  _Line('Service Fee & Tax', rupees(widget.fees, decimals: true)),
+                  _Line(
+                    'Service Fee & Tax',
+                    rupees(widget.fees, decimals: true),
+                  ),
                   if (widget.discount > 0) ...[
                     const SizedBox(height: 10),
-                    _Line('Membership Discount',
-                        '-${rupees(widget.discount, decimals: true)}',
-                        color: AppColors.primaryLight),
+                    _Line(
+                      'Membership Discount',
+                      '-${rupees(widget.discount, decimals: true)}',
+                      color: AppColors.primaryLight,
+                    ),
                   ],
                   const SizedBox(height: 18),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Total Price',
-                          style: TextStyle(
-                              fontSize: 17, fontWeight: FontWeight.w700)),
+                      const Text(
+                        'Total Price',
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                       Text(
                         rupees(widget.total, decimals: true),
                         style: TextStyle(
@@ -296,7 +327,10 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 'Service and Cancellation Policy.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                    fontSize: 11, color: AppColors.faint, height: 1.5),
+                  fontSize: 11,
+                  color: AppColors.faint,
+                  height: 1.5,
+                ),
               ),
             ),
           ],
@@ -327,15 +361,17 @@ class _Field extends StatelessWidget {
         Text(
           label,
           style: TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w600,
-              color: AppColors.muted),
+            fontSize: 12.5,
+            fontWeight: FontWeight.w600,
+            color: AppColors.muted,
+          ),
         ),
         const SizedBox(height: 7),
         TextFormField(
           controller: controller,
           keyboardType: keyboardType,
-          validator: validator ??
+          validator:
+              validator ??
               (v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
           decoration: InputDecoration(hintText: 'Enter ${label.toLowerCase()}'),
         ),
@@ -364,8 +400,10 @@ class _Fact extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 5),
-        Text(value,
-            style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
+        Text(
+          value,
+          style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+        ),
       ],
     );
   }
@@ -411,13 +449,12 @@ class _Stepper extends StatelessWidget {
                 '$value',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                    fontSize: 16, fontWeight: FontWeight.w700),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
-            _Round(
-              icon: Icons.add_rounded,
-              onTap: () => onChanged(value + 1),
-            ),
+            _Round(icon: Icons.add_rounded, onTap: () => onChanged(value + 1)),
           ],
         ),
       ],
@@ -467,14 +504,19 @@ class _Line extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Flexible(
-          child: Text(label,
-              style: TextStyle(fontSize: 13.5, color: AppColors.muted)),
+          child: Text(
+            label,
+            style: TextStyle(fontSize: 13.5, color: AppColors.muted),
+          ),
         ),
-        Text(value,
-            style: TextStyle(
-                fontSize: 13.5,
-                fontWeight: FontWeight.w600,
-                color: color ?? AppColors.text)),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 13.5,
+            fontWeight: FontWeight.w600,
+            color: color ?? AppColors.text,
+          ),
+        ),
       ],
     );
   }

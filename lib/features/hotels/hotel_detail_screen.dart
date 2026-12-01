@@ -34,9 +34,9 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
       firstDate: DateTime(2024),
       lastDate: DateTime(2027),
       builder: (context, child) => Theme(
-        data: Theme.of(context).copyWith(
-          colorScheme: ColorScheme.light(primary: AppColors.primary),
-        ),
+        data: Theme.of(
+          context,
+        ).copyWith(colorScheme: ColorScheme.light(primary: AppColors.primary)),
         child: child!,
       ),
     );
@@ -45,16 +45,36 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
 
   String _fmt(DateTime d) {
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     return '${months[d.month - 1]} ${d.day}, ${d.year}';
   }
 
   String _short(DateTime d) {
     const months = [
-      'JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN',
-      'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC',
+      'JAN',
+      'FEB',
+      'MAR',
+      'APR',
+      'MAY',
+      'JUN',
+      'JUL',
+      'AUG',
+      'SEP',
+      'OCT',
+      'NOV',
+      'DEC',
     ];
     return '${months[d.month - 1]} ${d.day}';
   }
@@ -98,8 +118,10 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                 const Positioned(
                   top: 16,
                   left: 16,
-                  child: OverlayTag('Premier Collection',
-                      color: Color(0xE6FFFFFF)),
+                  child: OverlayTag(
+                    'Premier Collection',
+                    color: Color(0xE6FFFFFF),
+                  ),
                 ),
                 Positioned(
                   left: 18,
@@ -120,24 +142,34 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                       const SizedBox(height: 10),
                       Row(
                         children: [
-                          const Icon(Icons.star_rounded,
-                              size: 17, color: AppColors.star),
+                          const Icon(
+                            Icons.star_rounded,
+                            size: 17,
+                            color: AppColors.star,
+                          ),
                           const SizedBox(width: 4),
                           Text(
                             '${h.rating} (${h.reviews} reviews)',
                             style: const TextStyle(
-                                color: Colors.white, fontSize: 13),
+                              color: Colors.white,
+                              fontSize: 13,
+                            ),
                           ),
                           const SizedBox(width: 14),
-                          const Icon(Icons.location_on_rounded,
-                              size: 15, color: Colors.white70),
+                          const Icon(
+                            Icons.location_on_rounded,
+                            size: 15,
+                            color: Colors.white70,
+                          ),
                           const SizedBox(width: 3),
                           Flexible(
                             child: Text(
                               h.location,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                  color: Colors.white70, fontSize: 13),
+                                color: Colors.white70,
+                                fontSize: 13,
+                              ),
                             ),
                           ),
                         ],
@@ -181,16 +213,17 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
             child: Text(
               h.description,
               style: TextStyle(
-                  fontSize: 14, color: AppColors.muted, height: 1.65),
+                fontSize: 14,
+                color: AppColors.muted,
+                height: 1.65,
+              ),
             ),
           ),
           const SizedBox(height: 18),
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: [
-              for (final a in h.amenities) Pill(a),
-            ],
+            children: [for (final a in h.amenities) Pill(a)],
           ),
           const SizedBox(height: 18),
           AppCard(
@@ -217,7 +250,9 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                       Text(
                         h.location,
                         style: const TextStyle(
-                            fontSize: 15, fontWeight: FontWeight.w700),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ],
                   ),
@@ -241,7 +276,9 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                           Text(
                             'Starting at',
                             style: TextStyle(
-                                fontSize: 12.5, color: AppColors.muted),
+                              fontSize: 12.5,
+                              color: AppColors.muted,
+                            ),
                           ),
                           const SizedBox(height: 2),
                           Row(
@@ -251,13 +288,16 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                               Text(
                                 rupees(h.pricePerNight),
                                 style: const TextStyle(
-                                    fontSize: 30,
-                                    fontWeight: FontWeight.w800),
+                                  fontSize: 30,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
                               Text(
                                 ' / night',
                                 style: TextStyle(
-                                    fontSize: 14, color: AppColors.muted),
+                                  fontSize: 14,
+                                  color: AppColors.muted,
+                                ),
                               ),
                             ],
                           ),
@@ -283,29 +323,34 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                     child: Row(
                       children: [
                         Expanded(
-                            child: _DateBox('CHECK-IN', _fmt(_stay.start))),
+                          child: _DateBox('CHECK-IN', _fmt(_stay.start)),
+                        ),
                         Container(
                           width: 1,
                           height: 56,
                           color: AppColors.border,
                         ),
-                        Expanded(
-                            child: _DateBox('CHECK-OUT', _fmt(_stay.end))),
+                        Expanded(child: _DateBox('CHECK-OUT', _fmt(_stay.end))),
                       ],
                     ),
                   ),
                 ),
                 const SizedBox(height: 20),
-                _Line('${rupees(h.pricePerNight)} × $_nights nights',
-                    rupees(_roomTotal)),
+                _Line(
+                  '${rupees(h.pricePerNight)} × $_nights nights',
+                  rupees(_roomTotal),
+                ),
                 const SizedBox(height: 10),
                 _Line('Resort Fee', rupees(_resortFee)),
                 const SizedBox(height: 10),
                 _Line('Taxes', rupees(_tax)),
                 if (_discount > 0) ...[
                   const SizedBox(height: 10),
-                  _Line('Member Discount', '-${rupees(_discount)}',
-                      color: AppColors.success),
+                  _Line(
+                    'Member Discount',
+                    '-${rupees(_discount)}',
+                    color: AppColors.success,
+                  ),
                 ],
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 16),
@@ -314,9 +359,13 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Total',
-                        style: TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.w700)),
+                    const Text(
+                      'Total',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                     Text(
                       rupees(_total),
                       style: TextStyle(
@@ -328,10 +377,7 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                   ],
                 ),
                 const SizedBox(height: 18),
-                FilledButton(
-                  onPressed: _book,
-                  child: const Text('Book Now'),
-                ),
+                FilledButton(onPressed: _book, child: const Text('Book Now')),
                 const SizedBox(height: 12),
                 Center(
                   child: Text(
@@ -373,7 +419,9 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                     Text(
                       '${rupees(h.pricePerNight)} / night',
                       style: const TextStyle(
-                          fontSize: 17, fontWeight: FontWeight.w700),
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const SizedBox(height: 2),
                     Text(
@@ -461,15 +509,19 @@ class _Line extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Flexible(
-          child: Text(label,
-              style:
-                  TextStyle(fontSize: 13.5, color: color ?? AppColors.muted)),
+          child: Text(
+            label,
+            style: TextStyle(fontSize: 13.5, color: color ?? AppColors.muted),
+          ),
         ),
-        Text(value,
-            style: TextStyle(
-                fontSize: 13.5,
-                fontWeight: FontWeight.w600,
-                color: color ?? AppColors.text)),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 13.5,
+            fontWeight: FontWeight.w600,
+            color: color ?? AppColors.text,
+          ),
+        ),
       ],
     );
   }

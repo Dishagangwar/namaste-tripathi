@@ -38,8 +38,11 @@ class BookingConfirmedScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: const Icon(Icons.check_rounded,
-                    color: Colors.white, size: 42),
+                child: const Icon(
+                  Icons.check_rounded,
+                  color: Colors.white,
+                  size: 42,
+                ),
               ),
             ),
             const SizedBox(height: 24),
@@ -47,7 +50,10 @@ class BookingConfirmedScreen extends StatelessWidget {
               'Your stay is\nconfirmed',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  fontSize: 27, fontWeight: FontWeight.w800, height: 1.25),
+                fontSize: 27,
+                fontWeight: FontWeight.w800,
+                height: 1.25,
+              ),
             ),
             const SizedBox(height: 12),
             Text(
@@ -73,19 +79,25 @@ class BookingConfirmedScreen extends StatelessWidget {
                         Text(
                           booking.title,
                           style: const TextStyle(
-                              fontSize: 19, fontWeight: FontWeight.w700),
+                            fontSize: 19,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                         const SizedBox(height: 6),
                         Text(
                           booking.subtitle,
                           style: TextStyle(
-                              fontSize: 13, color: AppColors.muted),
+                            fontSize: 13,
+                            color: AppColors.muted,
+                          ),
                         ),
                         const SizedBox(height: 16),
                         IconLabel(Icons.calendar_month_rounded, booking.when),
                         const SizedBox(height: 8),
-                        IconLabel(Icons.location_on_rounded,
-                            booking.location ?? ''),
+                        IconLabel(
+                          Icons.location_on_rounded,
+                          booking.location ?? '',
+                        ),
                         const Padding(
                           padding: EdgeInsets.symmetric(vertical: 16),
                           child: Divider(),
@@ -109,8 +121,9 @@ class BookingConfirmedScreen extends StatelessWidget {
                                 Text(
                                   booking.reference ?? '',
                                   style: const TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w700),
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ],
                             ),
@@ -132,8 +145,7 @@ class BookingConfirmedScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             FilledButton(
-              onPressed: () =>
-                  Navigator.of(context).popUntil((r) => r.isFirst),
+              onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),
               style: FilledButton.styleFrom(
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(30),

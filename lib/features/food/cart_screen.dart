@@ -30,11 +30,16 @@ class CartScreen extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.shopping_bag_outlined,
-                  size: 52, color: AppColors.faint),
+              Icon(
+                Icons.shopping_bag_outlined,
+                size: 52,
+                color: AppColors.faint,
+              ),
               SizedBox(height: 14),
-              Text('Your cart is empty.',
-                  style: TextStyle(color: AppColors.muted)),
+              Text(
+                'Your cart is empty.',
+                style: TextStyle(color: AppColors.muted),
+              ),
             ],
           ),
         ),
@@ -67,7 +72,9 @@ class CartScreen extends StatelessWidget {
                       child: Text(
                         cart.restaurant!.name,
                         style: const TextStyle(
-                            fontSize: 15.5, fontWeight: FontWeight.w700),
+                          fontSize: 15.5,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ],
@@ -82,8 +89,10 @@ class CartScreen extends StatelessWidget {
           ),
           if (suggestions.isNotEmpty) ...[
             const SizedBox(height: 22),
-            const Text('Add more items',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            const Text(
+              'Add more items',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 12),
             SizedBox(
               height: 136,
@@ -100,18 +109,24 @@ class CartScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Available Coupons',
-                  style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primary)),
+              Text(
+                'Available Coupons',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primary,
+                ),
+              ),
               GestureDetector(
                 onTap: () => showAppSnack(context, 'Showing all coupons.'),
-                child: Text('View All',
-                    style: TextStyle(
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.primaryLight)),
+                child: Text(
+                  'View All',
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.primaryLight,
+                  ),
+                ),
               ),
             ],
           ),
@@ -127,8 +142,10 @@ class CartScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          const Text('Bill Details',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+          const Text(
+            'Bill Details',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          ),
           const SizedBox(height: 12),
           AppCard(
             padding: const EdgeInsets.all(16),
@@ -139,8 +156,7 @@ class CartScreen extends StatelessWidget {
                 _BillRow(
                   'Delivery Fee',
                   cart.deliveryFee == 0 ? 'FREE' : rupees(cart.deliveryFee),
-                  valueColor:
-                      cart.deliveryFee == 0 ? AppColors.success : null,
+                  valueColor: cart.deliveryFee == 0 ? AppColors.success : null,
                 ),
                 const SizedBox(height: 10),
                 _BillRow('Taxes & Charges', rupees(cart.taxes)),
@@ -160,9 +176,13 @@ class CartScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Total',
-                        style: TextStyle(
-                            fontSize: 17, fontWeight: FontWeight.w700)),
+                    const Text(
+                      'Total',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                     Text(
                       rupees(cart.total),
                       style: TextStyle(
@@ -177,8 +197,10 @@ class CartScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          const Text('Instructions for Partner',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+          const Text(
+            'Instructions for Partner',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          ),
           const SizedBox(height: 12),
           Row(
             children: [
@@ -188,8 +210,9 @@ class CartScreen extends StatelessWidget {
                     icon: ins.$1,
                     label: ins.$2,
                     selected: cart.instructions.contains(ins.$2),
-                    onTap: () =>
-                        context.read<CartBloc>().add(CartInstructionToggled(ins.$2)),
+                    onTap: () => context.read<CartBloc>().add(
+                      CartInstructionToggled(ins.$2),
+                    ),
                   ),
                 ),
                 if (ins != _instructions.last) const SizedBox(width: 10),
@@ -202,9 +225,9 @@ class CartScreen extends StatelessWidget {
         caption: 'Total amount',
         value: rupees(cart.total),
         actionLabel: 'Place Order',
-        onAction: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const PaymentScreen()),
-        ),
+        onAction: () =>
+            Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const PaymentScreen())),
       ),
     );
   }
@@ -237,13 +260,14 @@ class _CartLineRow extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                      fontSize: 14.5, fontWeight: FontWeight.w600),
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 const SizedBox(height: 3),
                 Text(
                   rupees(line.item.price),
-                  style:
-                      TextStyle(fontSize: 13, color: AppColors.muted),
+                  style: TextStyle(fontSize: 13, color: AppColors.muted),
                 ),
               ],
             ),
@@ -263,8 +287,11 @@ class _CartLineRow extends StatelessWidget {
                   child: SizedBox(
                     width: 30,
                     height: 34,
-                    child: Icon(Icons.remove_rounded,
-                        size: 16, color: AppColors.primary),
+                    child: Icon(
+                      Icons.remove_rounded,
+                      size: 16,
+                      color: AppColors.primary,
+                    ),
                   ),
                 ),
                 SizedBox(
@@ -273,20 +300,24 @@ class _CartLineRow extends StatelessWidget {
                     '${line.quantity}',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13.5,
-                        color: AppColors.primary),
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13.5,
+                      color: AppColors.primary,
+                    ),
                   ),
                 ),
                 InkWell(
-                  onTap: () => context
-                      .read<CartBloc>()
-                      .add(CartItemAdded(line.item, cart.state.restaurant!)),
+                  onTap: () => context.read<CartBloc>().add(
+                    CartItemAdded(line.item, cart.state.restaurant!),
+                  ),
                   child: SizedBox(
                     width: 30,
                     height: 34,
-                    child: Icon(Icons.add_rounded,
-                        size: 16, color: AppColors.primary),
+                    child: Icon(
+                      Icons.add_rounded,
+                      size: 16,
+                      color: AppColors.primary,
+                    ),
                   ),
                 ),
               ],
@@ -298,8 +329,7 @@ class _CartLineRow extends StatelessWidget {
             child: Text(
               rupees(line.total),
               textAlign: TextAlign.right,
-              style: const TextStyle(
-                  fontSize: 14, fontWeight: FontWeight.w700),
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
             ),
           ),
         ],
@@ -319,7 +349,8 @@ class _SuggestionCard extends StatelessWidget {
       width: 112,
       child: AppCard(
         padding: const EdgeInsets.all(8),
-        onTap: () => context.read<CartBloc>().add(CartItemAdded(item, cart.restaurant!)),
+        onTap: () =>
+            context.read<CartBloc>().add(CartItemAdded(item, cart.restaurant!)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -333,16 +364,16 @@ class _SuggestionCard extends StatelessWidget {
               item.name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style:
-                  const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 3),
             Text(
               rupees(item.price),
               style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.primary),
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primary,
+              ),
             ),
           ],
         ),
@@ -387,8 +418,11 @@ class _CouponCard extends StatelessWidget {
                 ),
               ),
               if (applied)
-                const Icon(Icons.check_circle_rounded,
-                    size: 18, color: AppColors.success),
+                const Icon(
+                  Icons.check_circle_rounded,
+                  size: 18,
+                  color: AppColors.success,
+                ),
             ],
           ),
           const SizedBox(height: 3),
@@ -412,19 +446,22 @@ class _CouponCard extends StatelessWidget {
                     child: const Text(
                       '✓ Applied',
                       style: TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.success),
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.success,
+                      ),
                     ),
                   )
                 : FilledButton(
                     onPressed: eligible
-                        ? () => context.read<CartBloc>().add(CartCouponToggled(coupon))
+                        ? () => context.read<CartBloc>().add(
+                            CartCouponToggled(coupon),
+                          )
                         : () => showAppSnack(
-                              context,
-                              'Add ${rupees(coupon.minOrder - cart.subtotal)} '
-                              'more to use ${coupon.code}.',
-                            ),
+                            context,
+                            'Add ${rupees(coupon.minOrder - cart.subtotal)} '
+                            'more to use ${coupon.code}.',
+                          ),
                     style: FilledButton.styleFrom(
                       minimumSize: const Size.fromHeight(32),
                       padding: EdgeInsets.zero,
@@ -435,8 +472,7 @@ class _CouponCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    child: const Text('Apply',
-                        style: TextStyle(fontSize: 13)),
+                    child: const Text('Apply', style: TextStyle(fontSize: 13)),
                   ),
           ),
         ],
@@ -461,7 +497,9 @@ class _BillRow extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-                fontSize: 13.5, color: labelColor ?? AppColors.muted),
+              fontSize: 13.5,
+              color: labelColor ?? AppColors.muted,
+            ),
           ),
         ),
         Text(
@@ -508,9 +546,11 @@ class _InstructionTile extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon,
-                size: 20,
-                color: selected ? AppColors.primary : AppColors.muted),
+            Icon(
+              icon,
+              size: 20,
+              color: selected ? AppColors.primary : AppColors.muted,
+            ),
             const SizedBox(height: 8),
             Text(
               label,

@@ -40,33 +40,39 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen> {
     super.dispose();
   }
 
-  List<MenuItem> get _items => widget.restaurant.menu
-      .where((m) => m.category == _selected)
-      .toList();
+  List<MenuItem> get _items =>
+      widget.restaurant.menu.where((m) => m.category == _selected).toList();
 
-  List<MenuItem> get _recommended =>
-      widget.restaurant.menu.where((m) => m.category != _selected).take(3).toList();
+  List<MenuItem> get _recommended => widget.restaurant.menu
+      .where((m) => m.category != _selected)
+      .take(3)
+      .toList();
 
   void _openMenuSheet() {
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.sheet),
+        ),
       ),
       builder: (_) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             const SizedBox(height: 16),
-            const Text('Browse the menu',
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+            const Text(
+              'Browse the menu',
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 10),
             for (final c in _categories)
               ListTile(
-                title: Text(c,
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                title: Text(
+                  c,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 trailing: Text(
                   '${widget.restaurant.menu.where((m) => m.category == c).length}',
                   style: TextStyle(color: AppColors.muted),
@@ -139,14 +145,15 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen> {
                   child: Text(
                     _selected == 'Popular' ? 'Popular Items' : _selected,
                     style: const TextStyle(
-                        fontSize: 19, fontWeight: FontWeight.w700),
+                      fontSize: 19,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),
               SliverList.builder(
                 itemCount: _items.length,
-                itemBuilder: (_, i) =>
-                    MenuRow(item: _items[i], restaurant: r),
+                itemBuilder: (_, i) => MenuRow(item: _items[i], restaurant: r),
               ),
               if (_recommended.isNotEmpty) ...[
                 const SliverToBoxAdapter(
@@ -155,7 +162,9 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen> {
                     child: Text(
                       'Recommended',
                       style: TextStyle(
-                          fontSize: 19, fontWeight: FontWeight.w700),
+                        fontSize: 19,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ),
@@ -187,14 +196,18 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen> {
                   child: const Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.restaurant_rounded,
-                          color: Colors.white, size: 19),
+                      Icon(
+                        Icons.restaurant_rounded,
+                        color: Colors.white,
+                        size: 19,
+                      ),
                       Text(
                         'Menu',
                         style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w600),
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ],
                   ),
@@ -222,17 +235,14 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen> {
 void openFoodTab(BuildContext context, int index) {
   switch (index) {
     case 1:
-      Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const FoodOrdersScreen()),
-      );
+      Navigator.of(context)
+          .push(MaterialPageRoute(builder: (_) => const FoodOrdersScreen()));
     case 2:
-      Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const FoodSavedScreen()),
-      );
+      Navigator.of(context)
+          .push(MaterialPageRoute(builder: (_) => const FoodSavedScreen()));
     case 3:
-      Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const FoodProfileScreen()),
-      );
+      Navigator.of(context)
+          .push(MaterialPageRoute(builder: (_) => const FoodProfileScreen()));
     default:
       break;
   }
@@ -256,8 +266,11 @@ class _CircleBack extends StatelessWidget {
             shape: BoxShape.circle,
             boxShadow: kSoftShadow,
           ),
-          child: Icon(Icons.arrow_back_rounded,
-              size: 21, color: AppColors.text),
+          child: Icon(
+            Icons.arrow_back_rounded,
+            size: 21,
+            color: AppColors.text,
+          ),
         ),
       ),
     );
@@ -284,7 +297,9 @@ class _InfoCard extends StatelessWidget {
                 child: Text(
                   restaurant.name,
                   style: const TextStyle(
-                      fontSize: 22, fontWeight: FontWeight.w700),
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
               RatingBadge(restaurant.rating, green: true),
@@ -300,18 +315,21 @@ class _InfoCard extends StatelessWidget {
             children: [
               Expanded(
                 child: IconLabel(
-                    Icons.access_time_rounded, restaurant.deliveryTime),
+                  Icons.access_time_rounded,
+                  restaurant.deliveryTime,
+                ),
               ),
               Expanded(
                 child: IconLabel(
-                    Icons.pedal_bike_rounded,
-                    restaurant.freeDelivery
-                        ? 'Free Delivery'
-                        : 'Paid Delivery'),
+                  Icons.pedal_bike_rounded,
+                  restaurant.freeDelivery ? 'Free Delivery' : 'Paid Delivery',
+                ),
               ),
               Expanded(
-                child: IconLabel(Icons.receipt_long_outlined,
-                    'Avg. ${rupees(restaurant.costForTwo)} for two'),
+                child: IconLabel(
+                  Icons.receipt_long_outlined,
+                  'Avg. ${rupees(restaurant.costForTwo)} for two',
+                ),
               ),
             ],
           ),
@@ -335,7 +353,9 @@ class _InfoCard extends StatelessWidget {
                 return Container(
                   width: 172,
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 14, vertical: 12),
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.scaffold,
                     borderRadius: BorderRadius.circular(14),
@@ -359,7 +379,9 @@ class _InfoCard extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                            fontSize: 11.5, color: AppColors.muted),
+                          fontSize: 11.5,
+                          color: AppColors.muted,
+                        ),
                       ),
                     ],
                   ),
@@ -383,8 +405,11 @@ class _ChipsHeader extends SliverPersistentHeaderDelegate {
   double get maxExtent => 60;
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) =>
-      SizedBox.expand(child: child);
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) => SizedBox.expand(child: child);
 
   @override
   bool shouldRebuild(_ChipsHeader oldDelegate) => oldDelegate.child != child;
@@ -425,7 +450,9 @@ class MenuRow extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            fontSize: 15.5, fontWeight: FontWeight.w700),
+                          fontSize: 15.5,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ],
@@ -436,7 +463,10 @@ class MenuRow extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                      fontSize: 12.5, color: AppColors.muted, height: 1.4),
+                    fontSize: 12.5,
+                    color: AppColors.muted,
+                    height: 1.4,
+                  ),
                 ),
                 const SizedBox(height: 10),
                 Row(
@@ -452,8 +482,9 @@ class MenuRow extends StatelessWidget {
                     const Spacer(),
                     if (qty == 0)
                       FilledButton(
-                        onPressed: () =>
-                            context.read<CartBloc>().add(CartItemAdded(item, restaurant)),
+                        onPressed: () => context.read<CartBloc>().add(
+                          CartItemAdded(item, restaurant),
+                        ),
                         style: FilledButton.styleFrom(
                           minimumSize: const Size(84, 38),
                           padding: EdgeInsets.zero,
@@ -461,8 +492,10 @@ class MenuRow extends StatelessWidget {
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                        child: const Text('+ Add',
-                            style: TextStyle(fontSize: 13.5)),
+                        child: const Text(
+                          '+ Add',
+                          style: TextStyle(fontSize: 13.5),
+                        ),
                       )
                     else
                       Container(
@@ -476,8 +509,9 @@ class MenuRow extends StatelessWidget {
                           children: [
                             _StepButton(
                               icon: Icons.remove_rounded,
-                              onTap: () =>
-                                  context.read<CartBloc>().add(CartItemRemoved(item)),
+                              onTap: () => context.read<CartBloc>().add(
+                                CartItemRemoved(item),
+                              ),
                             ),
                             SizedBox(
                               width: 26,
@@ -493,9 +527,9 @@ class MenuRow extends StatelessWidget {
                             ),
                             _StepButton(
                               icon: Icons.add_rounded,
-                              onTap: () => context
-                                  .read<CartBloc>()
-                                  .add(CartItemAdded(item, restaurant)),
+                              onTap: () => context.read<CartBloc>().add(
+                                CartItemAdded(item, restaurant),
+                              ),
                             ),
                           ],
                         ),
@@ -565,9 +599,9 @@ class CartBar extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
       child: GestureDetector(
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const CartScreen()),
-        ),
+        onTap: () =>
+            Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const CartScreen())),
         child: Container(
           height: 54,
           padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -607,8 +641,11 @@ class CartBar extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
-              const Icon(Icons.arrow_forward_rounded,
-                  color: Colors.white, size: 17),
+              const Icon(
+                Icons.arrow_forward_rounded,
+                color: Colors.white,
+                size: 17,
+              ),
             ],
           ),
         ),

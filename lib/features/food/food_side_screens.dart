@@ -19,7 +19,12 @@ class FoodOrdersScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final past = context.watch<CatalogBloc>().state.restaurants.take(3).toList();
+    final past = context
+        .watch<CatalogBloc>()
+        .state
+        .restaurants
+        .take(3)
+        .toList();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Your Orders')),
@@ -50,13 +55,17 @@ class FoodOrdersScreen extends StatelessWidget {
                           Text(
                             r.name,
                             style: const TextStyle(
-                                fontSize: 15, fontWeight: FontWeight.w700),
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             '${r.menu.first.name} × 1',
                             style: TextStyle(
-                                fontSize: 12.5, color: AppColors.muted),
+                              fontSize: 12.5,
+                              color: AppColors.muted,
+                            ),
                           ),
                         ],
                       ),
@@ -79,7 +88,9 @@ class FoodOrdersScreen extends StatelessWidget {
                     Text(
                       rupees(r.menu.first.price),
                       style: const TextStyle(
-                          fontSize: 15, fontWeight: FontWeight.w700),
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const Spacer(),
                     OutlinedButton(
@@ -124,11 +135,16 @@ class FoodSavedScreen extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.bookmark_border_rounded,
-                      size: 48, color: AppColors.faint),
+                  Icon(
+                    Icons.bookmark_border_rounded,
+                    size: 48,
+                    color: AppColors.faint,
+                  ),
                   SizedBox(height: 12),
-                  Text('Nothing saved yet.',
-                      style: TextStyle(color: AppColors.muted)),
+                  Text(
+                    'Nothing saved yet.',
+                    style: TextStyle(color: AppColors.muted),
+                  ),
                 ],
               ),
             )
@@ -158,10 +174,7 @@ class FoodProfileScreen extends StatelessWidget {
             padding: const EdgeInsets.all(18),
             child: Row(
               children: [
-                UserAvatar(
-                  radius: 28,
-                  background: AppColors.tintSurface,
-                ),
+                UserAvatar(radius: 28, background: AppColors.tintSurface),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
@@ -171,13 +184,14 @@ class FoodProfileScreen extends StatelessWidget {
                       Text(
                         session.name,
                         style: const TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.w700),
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                       const SizedBox(height: 3),
                       Text(
                         '${session.countryCode} ${session.phone}',
-                        style: TextStyle(
-                            fontSize: 13, color: AppColors.muted),
+                        style: TextStyle(fontSize: 13, color: AppColors.muted),
                       ),
                     ],
                   ),
@@ -190,31 +204,34 @@ class FoodProfileScreen extends StatelessWidget {
             (
               Icons.location_on_outlined,
               'Saved addresses',
-              (_) => const SavedAddressesScreen()
+              (_) => const SavedAddressesScreen(),
             ),
             (
               Icons.payment_rounded,
               'Payment methods',
-              (_) => const PaymentMethodsScreen()
+              (_) => const PaymentMethodsScreen(),
             ),
             (
               Icons.local_offer_outlined,
               'Your coupons',
-              (_) => const Scaffold(body: OffersScreen())
+              (_) => const Scaffold(body: OffersScreen()),
             ),
             (
               Icons.support_agent_rounded,
               'Help & support',
-              (_) => const HelpCentreScreen()
+              (_) => const HelpCentreScreen(),
             ),
           ])
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: AppCard(
-                onTap: () => Navigator.of(context)
-                    .push(MaterialPageRoute<void>(builder: row.$3)),
+                onTap: () =>
+                    Navigator.of(context)
+                        .push(MaterialPageRoute<void>(builder: row.$3)),
                 padding: const EdgeInsets.symmetric(
-                    horizontal: 16, vertical: 14),
+                  horizontal: 16,
+                  vertical: 14,
+                ),
                 child: Row(
                   children: [
                     Icon(row.$1, size: 21, color: AppColors.primary),
@@ -223,11 +240,12 @@ class FoodProfileScreen extends StatelessWidget {
                       child: Text(
                         row.$2,
                         style: const TextStyle(
-                            fontSize: 14.5, fontWeight: FontWeight.w600),
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
-                    Icon(Icons.chevron_right_rounded,
-                        color: AppColors.faint),
+                    Icon(Icons.chevron_right_rounded, color: AppColors.faint),
                   ],
                 ),
               ),

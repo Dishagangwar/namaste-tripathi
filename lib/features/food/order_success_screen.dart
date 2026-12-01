@@ -49,9 +49,9 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
     // The stored order, if the write has landed; otherwise the optimistic
     // copy this screen was pushed with.
     final orders = context.watch<OrdersBloc>().state.items;
-    final order = orders
-        .where((o) => o.id == widget.order.id)
-        .followedBy([widget.order]).first;
+    final order = orders.where((o) => o.id == widget.order.id).followedBy([
+      widget.order,
+    ]).first;
 
     return Scaffold(
       body: SafeArea(
@@ -73,8 +73,11 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                     ),
                   ],
                 ),
-                child: const Icon(Icons.check_rounded,
-                    color: Colors.white, size: 42),
+                child: const Icon(
+                  Icons.check_rounded,
+                  color: Colors.white,
+                  size: 42,
+                ),
               ),
             ),
             const SizedBox(height: 24),
@@ -82,20 +85,28 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
               'Order Placed\nSuccessfully!',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  fontSize: 27, fontWeight: FontWeight.w800, height: 1.25),
+                fontSize: 27,
+                fontWeight: FontWeight.w800,
+                height: 1.25,
+              ),
             ),
             const SizedBox(height: 12),
             Text(
               'Your feast from ${order.restaurantName} is on its way.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  fontSize: 14, color: AppColors.muted, height: 1.5),
+                fontSize: 14,
+                color: AppColors.muted,
+                height: 1.5,
+              ),
             ),
             const SizedBox(height: 16),
             Center(
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.tintSoft,
                   borderRadius: BorderRadius.circular(20),
@@ -103,10 +114,11 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                 child: Text(
                   'ORDER ID: ${order.reference ?? 'confirming…'}',
                   style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.4,
-                      color: AppColors.muted),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.4,
+                    color: AppColors.muted,
+                  ),
                 ),
               ),
             ),
@@ -154,8 +166,11 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                   ),
                   Row(
                     children: [
-                      Icon(Icons.location_on_outlined,
-                          size: 20, color: AppColors.muted),
+                      Icon(
+                        Icons.location_on_outlined,
+                        size: 20,
+                        color: AppColors.muted,
+                      ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Column(
@@ -174,7 +189,9 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                             Text(
                               session.address,
                               style: const TextStyle(
-                                  fontSize: 14, fontWeight: FontWeight.w600),
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ],
                         ),
@@ -236,7 +253,9 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                               child: Text(
                                 l.label,
                                 style: TextStyle(
-                                    fontSize: 13.5, color: AppColors.muted),
+                                  fontSize: 13.5,
+                                  color: AppColors.muted,
+                                ),
                               ),
                             ),
                           ),
@@ -263,10 +282,13 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text('Total Paid',
-                                style: TextStyle(
-                                    fontSize: 15.5,
-                                    fontWeight: FontWeight.w700)),
+                            const Text(
+                              'Total Paid',
+                              style: TextStyle(
+                                fontSize: 15.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                             Text(
                               rupees(order.total),
                               style: TextStyle(
@@ -285,8 +307,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
             ),
             const SizedBox(height: 22),
             FilledButton(
-              onPressed: () =>
-                  Navigator.of(context).popUntil((r) => r.isFirst),
+              onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),
               style: FilledButton.styleFrom(
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(30),
@@ -313,15 +334,19 @@ class _Row extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Flexible(
-          child: Text(label,
-              style: TextStyle(
-                  fontSize: 13.5, color: color ?? AppColors.muted)),
+          child: Text(
+            label,
+            style: TextStyle(fontSize: 13.5, color: color ?? AppColors.muted),
+          ),
         ),
-        Text(value,
-            style: TextStyle(
-                fontSize: 13.5,
-                fontWeight: FontWeight.w600,
-                color: color ?? AppColors.text)),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 13.5,
+            fontWeight: FontWeight.w600,
+            color: color ?? AppColors.text,
+          ),
+        ),
       ],
     );
   }
@@ -375,8 +400,8 @@ class _Tracker extends StatelessWidget {
                   textAlign: i == 0
                       ? TextAlign.left
                       : i == _stages.length - 1
-                          ? TextAlign.right
-                          : TextAlign.center,
+                      ? TextAlign.right
+                      : TextAlign.center,
                   style: TextStyle(
                     fontSize: 9,
                     letterSpacing: 0.4,
