@@ -25,8 +25,9 @@ import 'package:flutter/foundation.dart';
 class GoogleAuthConfig {
   const GoogleAuthConfig._();
 
-  static const serverClientId =
-      String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
+  static const serverClientId = String.fromEnvironment(
+    'GOOGLE_SERVER_CLIENT_ID',
+  );
 
   static const iosClientId = String.fromEnvironment('GOOGLE_IOS_CLIENT_ID');
 
@@ -38,8 +39,9 @@ class GoogleAuthConfig {
   /// a stray character in front of the project number. Both reported the
   /// build as configured and then failed inside Google's SDK, which is
   /// exactly what this guard exists to prevent.
-  static final _clientIdPattern =
-      RegExp(r'^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$');
+  static final _clientIdPattern = RegExp(
+    r'^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$',
+  );
 
   @visibleForTesting
   static bool looksLikeClientId(String value) =>

@@ -17,8 +17,9 @@ class SupabaseConfig {
     defaultValue: 'https://cwfozayeingrqomplcgg.supabase.co',
   );
 
-  static const _publishableKey =
-      String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+  static const _publishableKey = String.fromEnvironment(
+    'SUPABASE_PUBLISHABLE_KEY',
+  );
   static const _anonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 
   /// The publishable (anon) key this build was compiled with, or '' if none.
