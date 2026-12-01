@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/motion.dart';
 import '../../core/theme.dart';
 import '../bookings/bookings_screen.dart';
 import '../home/home_screen.dart';
@@ -30,9 +31,10 @@ class MainShellState extends State<MainShell> {
     // Real estate runs its own navigation stack in the reference app, so it
     // opens full-screen rather than inside the Services tab.
     if (id == 'realestate') {
-      Navigator.of(context, rootNavigator: true).push(
-        MaterialPageRoute(builder: (_) => const RealEstateShell()),
-      );
+      Navigator.of(
+        context,
+        rootNavigator: true,
+      ).push(MaterialPageRoute(builder: (_) => const RealEstateShell()));
       return;
     }
     setState(() {
@@ -79,7 +81,11 @@ class NavSpec {
 const kMainNav = <NavSpec>[
   NavSpec('Home', Icons.home_outlined, Icons.home_rounded),
   NavSpec('Services', Icons.grid_view_outlined, Icons.grid_view_rounded),
-  NavSpec('Bookings', Icons.calendar_today_outlined, Icons.calendar_month_rounded),
+  NavSpec(
+    'Bookings',
+    Icons.calendar_today_outlined,
+    Icons.calendar_month_rounded,
+  ),
   NavSpec('Offers', Icons.local_offer_outlined, Icons.local_offer_rounded),
   NavSpec('Profile', Icons.person_outline_rounded, Icons.person_rounded),
 ];
@@ -124,17 +130,30 @@ class AppBottomNav extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
-                        active ? spec.activeIcon : spec.icon,
-                        size: 23,
-                        color: active ? AppColors.primary : AppColors.faint,
+                      AnimatedScale(
+                        scale: active ? 1.14 : 1,
+                        duration: Motion.base,
+                        curve: Motion.bounce,
+                        child: AnimatedSwitcher(
+                          duration: Motion.fast,
+                          transitionBuilder: (c, a) =>
+                              ScaleTransition(scale: a, child: c),
+                          child: Icon(
+                            active ? spec.activeIcon : spec.icon,
+                            key: ValueKey(active),
+                            size: 23,
+                            color: active ? AppColors.primary : AppColors.faint,
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         spec.label,
                         style: TextStyle(
                           fontSize: 11,
-                          fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                          fontWeight: active
+                              ? FontWeight.w700
+                              : FontWeight.w500,
                           color: active ? AppColors.primary : AppColors.faint,
                         ),
                       ),
@@ -186,11 +205,16 @@ class ModuleBottomNav extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
+                        duration: Motion.base,
+                        curve: Motion.enter,
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 7),
+                          horizontal: 16,
+                          vertical: 7,
+                        ),
                         decoration: BoxDecoration(
-                          color: active ? AppColors.primary : Colors.transparent,
+                          color: active
+                              ? AppColors.primary
+                              : Colors.transparent,
                           borderRadius: BorderRadius.circular(22),
                         ),
                         child: Icon(
@@ -205,7 +229,9 @@ class ModuleBottomNav extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 9.5,
                           letterSpacing: 0.4,
-                          fontWeight: active ? FontWeight.w700 : FontWeight.w600,
+                          fontWeight: active
+                              ? FontWeight.w700
+                              : FontWeight.w600,
                           color: active ? AppColors.primary : AppColors.faint,
                         ),
                       ),
