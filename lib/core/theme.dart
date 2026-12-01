@@ -1,6 +1,9 @@
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import 'motion.dart';
 
 /// One selectable colour theme. Every colour that gives the app its
 /// character comes from here; status colours (success, danger, star) are the
@@ -220,12 +223,21 @@ ThemeData buildAppTheme() {
       surface: AppColors.surface,
     ),
     scaffoldBackgroundColor: AppColors.scaffold,
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        // iOS keeps the native slide and swipe-back gesture.
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.android: AppPageTransitionsBuilder(),
+        TargetPlatform.macOS: AppPageTransitionsBuilder(),
+        TargetPlatform.windows: AppPageTransitionsBuilder(),
+        TargetPlatform.linux: AppPageTransitionsBuilder(),
+        TargetPlatform.fuchsia: AppPageTransitionsBuilder(),
+      },
+    ),
   );
 
-  final textTheme = GoogleFonts.poppinsTextTheme(base.textTheme).apply(
-    bodyColor: AppColors.text,
-    displayColor: AppColors.text,
-  );
+  final textTheme = GoogleFonts.poppinsTextTheme(base.textTheme)
+      .apply(bodyColor: AppColors.text, displayColor: AppColors.text);
 
   return base.copyWith(
     textTheme: textTheme,
@@ -263,8 +275,7 @@ ThemeData buildAppTheme() {
       filled: true,
       fillColor: Colors.white,
       hintStyle: textTheme.bodyMedium?.copyWith(color: AppColors.faint),
-      contentPadding:
-          const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppRadius.button),
         borderSide: BorderSide(color: AppColors.border),
@@ -308,8 +319,18 @@ String rupees(num value, {bool decimals = false}) {
 }
 
 const kMonthNames = <String>[
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
 ];
 
 /// `Nov 21, 2026 • 8:35 PM` — the shape the booking rows use for their
