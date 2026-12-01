@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/provider/provider_cubit.dart';
 import '../../bloc/session/session_bloc.dart';
+import '../../core/flip_card.dart';
+import '../../core/motion.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import 'job_card.dart';
@@ -24,22 +26,29 @@ class ProviderDashboardScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
-          Text('Namaste, $name',
-              style:
-                  const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+          Text(
+            'Namaste, $name',
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+          ),
           const SizedBox(height: 4),
-          Text(p.business.businessName,
-              style: TextStyle(fontSize: 14, color: AppColors.muted)),
+          Text(
+            p.business.businessName,
+            style: TextStyle(fontSize: 14, color: AppColors.muted),
+          ),
           const SizedBox(height: 18),
           AppCard(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             child: SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(p.available ? 'You are online' : 'You are offline',
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: Text(p.available
-                  ? 'Customers can send you new requests.'
-                  : 'You will not get new requests.'),
+              title: Text(
+                p.available ? 'You are online' : 'You are offline',
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: Text(
+                p.available
+                    ? 'Customers can send you new requests.'
+                    : 'You will not get new requests.',
+              ),
               value: p.available,
               onChanged: context.read<ProviderCubit>().setAvailable,
             ),
@@ -48,22 +57,45 @@ class ProviderDashboardScreen extends StatelessWidget {
           Row(
             children: [
               Expanded(
+                child: FadeSlideIn(
                   child: _Stat(
-                      label: "Today's earnings",
-                      value: rupees(p.earnedOn(today)),
-                      icon: Icons.currency_rupee_rounded)),
+                    label: "Today's earnings",
+                    value: rupees(p.earnedOn(today)),
+                    icon: Icons.currency_rupee_rounded,
+                    backTitle: 'All time',
+                    backValue: rupees(p.totalEarned),
+                    backNote: '${p.completed.length} jobs done',
+                  ),
+                ),
+              ),
               const SizedBox(width: 12),
               Expanded(
+                child: FadeSlideIn(
+                  index: 1,
                   child: _Stat(
-                      label: 'New requests',
-                      value: '${requests.length}',
-                      icon: Icons.notifications_active_outlined)),
+                    label: 'New requests',
+                    value: '${requests.length}',
+                    icon: Icons.notifications_active_outlined,
+                    backTitle: 'Upcoming',
+                    backValue: '${upcoming.length}',
+                    backNote: 'accepted jobs',
+                  ),
+                ),
+              ),
               const SizedBox(width: 12),
               Expanded(
+                child: FadeSlideIn(
+                  index: 2,
                   child: _Stat(
-                      label: 'Rating',
-                      value: p.averageRating.toStringAsFixed(1),
-                      icon: Icons.star_rounded)),
+                    label: 'Rating',
+                    value: p.averageRating.toStringAsFixed(1),
+                    icon: Icons.star_rounded,
+                    backTitle: 'Reviews',
+                    backValue: '${p.reviews.length}',
+                    backNote: 'from customers',
+                  ),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 24),
@@ -76,8 +108,11 @@ class ProviderDashboardScreen extends StatelessWidget {
           if (requests.isEmpty)
             const _Empty('No new requests right now.')
           else
-            for (final job in requests.take(2)) ...[
-              JobCard(job: job),
+            for (final (i, job) in requests.take(2).indexed) ...[
+              FadeSlideIn(
+                index: i,
+                child: JobCard(job: job),
+              ),
               const SizedBox(height: 12),
             ],
           const SizedBox(height: 12),
@@ -86,8 +121,11 @@ class ProviderDashboardScreen extends StatelessWidget {
           if (upcoming.isEmpty)
             const _Empty('Accepted jobs will show up here.')
           else
-            for (final job in upcoming) ...[
-              JobCard(job: job),
+            for (final (i, job) in upcoming.indexed) ...[
+              FadeSlideIn(
+                index: i,
+                child: JobCard(job: job),
+              ),
               const SizedBox(height: 12),
             ],
         ],
@@ -97,27 +135,76 @@ class ProviderDashboardScreen extends StatelessWidget {
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat({required this.label, required this.value, required this.icon});
+  const _Stat({
+    required this.label,
+    required this.value,
+    required this.icon,
+    required this.backTitle,
+    required this.backValue,
+    required this.backNote,
+  });
   final String label;
   final String value;
   final IconData icon;
+  final String backTitle;
+  final String backValue;
+  final String backNote;
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 20, color: AppColors.primary),
-          const SizedBox(height: 10),
-          Text(value,
-              style:
-                  const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 2),
-          Text(label,
-              style: TextStyle(fontSize: 11.5, color: AppColors.muted)),
-        ],
+    return FlipCard(
+      front: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, size: 20, color: AppColors.primary),
+            const SizedBox(height: 10),
+            Text(
+              value,
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              style: TextStyle(fontSize: 11.5, color: AppColors.muted),
+            ),
+          ],
+        ),
+      ),
+      back: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              backTitle,
+              style: const TextStyle(
+                fontSize: 11.5,
+                color: Colors.white70,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 6),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                backValue,
+                style: const TextStyle(
+                  fontSize: 20,
+                  color: Colors.white,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              backNote,
+              style: const TextStyle(fontSize: 11.5, color: Colors.white70),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -129,9 +216,9 @@ class _Empty extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        child: Center(
-          child: Text(text, style: TextStyle(color: AppColors.muted)),
-        ),
-      );
+    padding: const EdgeInsets.symmetric(vertical: 16),
+    child: Center(
+      child: Text(text, style: TextStyle(color: AppColors.muted)),
+    ),
+  );
 }
