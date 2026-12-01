@@ -88,14 +88,17 @@ class _Heading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
-        child: Text(text,
-            style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.4,
-                color: AppColors.muted)),
-      );
+    padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
+    child: Text(
+      text,
+      style: TextStyle(
+        fontSize: 12.5,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.4,
+        color: AppColors.muted,
+      ),
+    ),
+  );
 }
 
 /// A sample of what the chosen colours and text size look like.
@@ -108,20 +111,28 @@ class _Preview extends StatelessWidget {
         children: [
           Row(
             children: [
-              const SoftIconBox(Icons.restaurant_rounded,
-                  size: 44, iconSize: 22),
+              const SoftIconBox(
+                Icons.restaurant_rounded,
+                size: 44,
+                iconSize: 22,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Spice Garden',
-                        style: TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w700)),
+                    const Text(
+                      'Spice Garden',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                     const SizedBox(height: 2),
-                    Text('North Indian • 25 min',
-                        style:
-                            TextStyle(fontSize: 13, color: AppColors.muted)),
+                    Text(
+                      'North Indian • 25 min',
+                      style: TextStyle(fontSize: 13, color: AppColors.muted),
+                    ),
                   ],
                 ),
               ),
@@ -137,8 +148,11 @@ class _Preview extends StatelessWidget {
 }
 
 class _Swatch extends StatelessWidget {
-  const _Swatch(
-      {required this.palette, required this.selected, required this.onTap});
+  const _Swatch({
+    required this.palette,
+    required this.selected,
+    required this.onTap,
+  });
   final AppPalette palette;
   final bool selected;
   final VoidCallback onTap;
@@ -176,12 +190,14 @@ class _Swatch extends StatelessWidget {
                     : null,
               ),
               const SizedBox(height: 6),
-              Text(palette.name,
-                  style: TextStyle(
-                      fontSize: 12,
-                      fontWeight:
-                          selected ? FontWeight.w700 : FontWeight.w500,
-                      color: AppColors.text)),
+              Text(
+                palette.name,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  color: AppColors.text,
+                ),
+              ),
             ],
           ),
         ),

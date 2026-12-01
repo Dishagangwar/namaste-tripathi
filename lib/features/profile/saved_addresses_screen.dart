@@ -16,8 +16,9 @@ class SavedAddressesScreen extends StatelessWidget {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.sheet),
+        ),
       ),
       builder: (_) => _AddressSheet(existing: existing),
     );
@@ -25,8 +26,13 @@ class SavedAddressesScreen extends StatelessWidget {
     if (existing == null) {
       cubit.addAddress(result.$1, result.$2);
     } else {
-      cubit.updateAddress(SavedAddress(
-          id: existing.id, label: result.$1.trim(), address: result.$2.trim()));
+      cubit.updateAddress(
+        SavedAddress(
+          id: existing.id,
+          label: result.$1.trim(),
+          address: result.$2.trim(),
+        ),
+      );
     }
   }
 
@@ -57,32 +63,40 @@ class SavedAddressesScreen extends StatelessWidget {
                 final isCurrent = a.address == current;
                 return AppCard(
                   onTap: () {
-                    context
-                        .read<SessionBloc>()
-                        .add(SessionLocationChanged(a.label, a.address));
+                    context.read<SessionBloc>().add(
+                      SessionLocationChanged(a.label, a.address),
+                    );
                     showAppSnack(context, 'Delivering to ${a.label}.');
                   },
                   child: Row(
                     children: [
                       SoftIconBox(
-                          isCurrent
-                              ? Icons.check_circle_rounded
-                              : Icons.location_on_outlined,
-                          size: 42,
-                          iconSize: 20),
+                        isCurrent
+                            ? Icons.check_circle_rounded
+                            : Icons.location_on_outlined,
+                        size: 42,
+                        iconSize: 20,
+                      ),
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(a.label,
-                                style: const TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w700)),
+                            Text(
+                              a.label,
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                             const SizedBox(height: 2),
-                            Text(a.address,
-                                style: TextStyle(
-                                    fontSize: 12.5, color: AppColors.muted)),
+                            Text(
+                              a.address,
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                color: AppColors.muted,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -93,8 +107,11 @@ class SavedAddressesScreen extends StatelessWidget {
                       ),
                       IconButton(
                         tooltip: 'Delete',
-                        icon: const Icon(Icons.delete_outline_rounded,
-                            size: 20, color: AppColors.danger),
+                        icon: const Icon(
+                          Icons.delete_outline_rounded,
+                          size: 20,
+                          color: AppColors.danger,
+                        ),
                         onPressed: () => context
                             .read<PreferencesCubit>()
                             .removeAddress(a.id),
@@ -138,8 +155,9 @@ class _AddressSheetState extends State<_AddressSheet> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding:
-          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
@@ -149,15 +167,21 @@ class _AddressSheetState extends State<_AddressSheet> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(widget.existing == null ? 'Add address' : 'Edit address',
-                    style: const TextStyle(
-                        fontSize: 18, fontWeight: FontWeight.w700)),
+                Text(
+                  widget.existing == null ? 'Add address' : 'Edit address',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 16),
                 TextFormField(
                   controller: _label,
                   textCapitalization: TextCapitalization.words,
                   decoration: const InputDecoration(
-                      labelText: 'Label', hintText: 'Home, Work…'),
+                    labelText: 'Label',
+                    hintText: 'Home, Work…',
+                  ),
                   validator: (v) => (v == null || v.trim().isEmpty)
                       ? 'Give it a label'
                       : null,

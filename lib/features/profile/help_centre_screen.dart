@@ -52,12 +52,15 @@ class HelpCentreScreen extends StatelessWidget {
         children: [
           Padding(
             padding: EdgeInsets.fromLTRB(4, 4, 4, 10),
-            child: Text('FREQUENTLY ASKED',
-                style: TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.4,
-                    color: AppColors.muted)),
+            child: Text(
+              'FREQUENTLY ASKED',
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.4,
+                color: AppColors.muted,
+              ),
+            ),
           ),
           AppCard(
             padding: EdgeInsets.zero,
@@ -67,16 +70,23 @@ class HelpCentreScreen extends StatelessWidget {
                   ExpansionTile(
                     shape: const Border(),
                     collapsedShape: const Border(),
-                    title: Text(q,
-                        style: const TextStyle(
-                            fontSize: 14.5, fontWeight: FontWeight.w600)),
-                    childrenPadding:
-                        const EdgeInsets.fromLTRB(16, 0, 16, 14),
+                    title: Text(
+                      q,
+                      style: const TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
                     expandedCrossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(a,
-                          style: TextStyle(
-                              fontSize: 13.5, color: AppColors.muted)),
+                      Text(
+                        a,
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          color: AppColors.muted,
+                        ),
+                      ),
                     ],
                   ),
               ],
@@ -85,28 +95,32 @@ class HelpCentreScreen extends StatelessWidget {
           const SizedBox(height: 22),
           Padding(
             padding: EdgeInsets.fromLTRB(4, 0, 4, 10),
-            child: Text('STILL NEED HELP?',
-                style: TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.4,
-                    color: AppColors.muted)),
+            child: Text(
+              'STILL NEED HELP?',
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.4,
+                color: AppColors.muted,
+              ),
+            ),
           ),
           AppCard(
             padding: EdgeInsets.zero,
             child: Column(
               children: [
                 ListTile(
-                  leading: Icon(Icons.mail_outline_rounded,
-                      color: AppColors.primary),
+                  leading: Icon(
+                    Icons.mail_outline_rounded,
+                    color: AppColors.primary,
+                  ),
                   title: const Text(kSupportEmail),
                   subtitle: const Text('Tap to copy'),
                   onTap: () => _copy(context, 'Email', kSupportEmail),
                 ),
                 const Divider(indent: 56, height: 1),
                 ListTile(
-                  leading: Icon(Icons.phone_outlined,
-                      color: AppColors.primary),
+                  leading: Icon(Icons.phone_outlined, color: AppColors.primary),
                   title: const Text(kSupportPhone),
                   subtitle: const Text('Tap to copy'),
                   onTap: () => _copy(context, 'Phone number', kSupportPhone),

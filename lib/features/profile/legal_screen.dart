@@ -73,13 +73,19 @@ class LegalScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
         children: [
           for (final (heading, body) in sections) ...[
-            Text(heading,
-                style: const TextStyle(
-                    fontSize: 16, fontWeight: FontWeight.w700)),
+            Text(
+              heading,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 6),
-            Text(body,
-                style: TextStyle(
-                    fontSize: 14, height: 1.5, color: AppColors.muted)),
+            Text(
+              body,
+              style: TextStyle(
+                fontSize: 14,
+                height: 1.5,
+                color: AppColors.muted,
+              ),
+            ),
             const SizedBox(height: 20),
           ],
         ],

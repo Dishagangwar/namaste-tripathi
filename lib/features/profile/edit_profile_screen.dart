@@ -26,10 +26,13 @@ class EditProfileScreen extends StatefulWidget {
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
   final _formKey = GlobalKey<FormState>();
-  late final _name =
-      TextEditingController(text: context.read<SessionBloc>().state.name);
-  late final ProfileDetails _initial =
-      context.read<PreferencesCubit>().state.profile;
+  late final _name = TextEditingController(
+    text: context.read<SessionBloc>().state.name,
+  );
+  late final ProfileDetails _initial = context
+      .read<PreferencesCubit>()
+      .state
+      .profile;
   late final _email = TextEditingController(text: _initial.email);
   late final _altPhone = TextEditingController(text: _initial.altPhone);
   late DateTime? _birthDate = _initial.birthDate;
@@ -50,8 +53,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       context: context,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.sheet),
+        ),
       ),
       builder: (sheet) => SafeArea(
         child: Column(
@@ -70,8 +74,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
             if (hasPhoto)
               ListTile(
-                leading:
-                    const Icon(Icons.delete_outline, color: AppColors.danger),
+                leading: const Icon(
+                  Icons.delete_outline,
+                  color: AppColors.danger,
+                ),
                 title: const Text('Remove photo'),
                 onTap: () => Navigator.pop(sheet, 'remove'),
               ),
@@ -90,14 +96,18 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         return;
       }
       final path = await widget.photoPicker.pick(
-          choice == 'camera' ? ImageSource.camera : ImageSource.gallery);
+        choice == 'camera' ? ImageSource.camera : ImageSource.gallery,
+      );
       if (path == null) return;
       prefs.setPhoto(path);
       await widget.photoPicker.discard(old);
     } catch (_) {
       if (mounted) {
-        showAppSnack(context, 'Could not get that photo. Check the app has '
-            'permission to use the camera or photos.');
+        showAppSnack(
+          context,
+          'Could not get that photo. Check the app has '
+          'permission to use the camera or photos.',
+        );
       }
     }
   }
@@ -122,8 +132,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.sheet),
+        ),
       ),
       builder: (sheet) => SafeArea(
         child: SingleChildScrollView(
@@ -133,9 +144,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             children: [
               const Padding(
                 padding: EdgeInsets.fromLTRB(20, 20, 20, 8),
-                child: Text('Change address',
-                    style:
-                        TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                child: Text(
+                  'Change address',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                ),
               ),
               for (final a in saved)
                 ListTile(
@@ -170,13 +182,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     if (choice is SavedAddress) {
       session.add(SessionLocationChanged(choice.label, choice.address));
     } else if (choice == 'manage') {
-      await Navigator.of(context).push(MaterialPageRoute<void>(
-          builder: (_) => const SavedAddressesScreen()));
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const SavedAddressesScreen()),
+      );
     } else {
-      await Navigator.of(context).push(MaterialPageRoute<void>(
-        builder: (_) => LocationPickerScreen(
-            startAtCurrentLocation: choice == 'current'),
-      ));
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              LocationPickerScreen(startAtCurrentLocation: choice == 'current'),
+        ),
+      );
     }
   }
 
@@ -187,13 +202,15 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     if (name != session.state.name) session.add(SessionNameChanged(name));
 
     final prefs = context.read<PreferencesCubit>();
-    prefs.setProfile(prefs.state.profile.copyWith(
-      email: _email.text.trim(),
-      altPhone: _altPhone.text.trim(),
-      gender: _gender,
-      birthDate: _birthDate,
-      clearBirthDate: _birthDate == null,
-    ));
+    prefs.setProfile(
+      prefs.state.profile.copyWith(
+        email: _email.text.trim(),
+        altPhone: _altPhone.text.trim(),
+        gender: _gender,
+        birthDate: _birthDate,
+        clearBirthDate: _birthDate == null,
+      ),
+    );
     Navigator.pop(context);
     showAppSnack(context, 'Profile updated.');
   }
@@ -217,10 +234,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 onTap: _changePhoto,
                 child: Stack(
                   children: [
-                    UserAvatar(
-                      radius: 52,
-                      background: AppColors.tintSurface,
-                    ),
+                    UserAvatar(radius: 52, background: AppColors.tintSurface),
                     Positioned(
                       right: 0,
                       bottom: 0,
@@ -231,8 +245,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           shape: BoxShape.circle,
                           border: Border.all(color: Colors.white, width: 2),
                         ),
-                        child: const Icon(Icons.photo_camera_rounded,
-                            size: 16, color: Colors.white),
+                        child: const Icon(
+                          Icons.photo_camera_rounded,
+                          size: 16,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ],
@@ -274,10 +291,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   _birthDate == null
                       ? 'Not set'
                       : '${_birthDate!.day} ${kMonthNames[_birthDate!.month - 1]} '
-                          '${_birthDate!.year}',
+                            '${_birthDate!.year}',
                   style: TextStyle(
-                      color:
-                          _birthDate == null ? AppColors.faint : AppColors.text),
+                    color: _birthDate == null
+                        ? AppColors.faint
+                        : AppColors.text,
+                  ),
                 ),
               ),
             ),
@@ -318,8 +337,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             TextFormField(
               controller: _altPhone,
               keyboardType: TextInputType.phone,
-              decoration:
-                  const InputDecoration(labelText: 'Alternate phone (optional)'),
+              decoration: const InputDecoration(
+                labelText: 'Alternate phone (optional)',
+              ),
               validator: (v) {
                 final digits = (v ?? '').replaceAll(RegExp(r'\D'), '');
                 if (digits.isEmpty) return null;
@@ -335,36 +355,52 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               child: Row(
                 children: [
-                  const SoftIconBox(Icons.location_on_outlined,
-                      size: 42, iconSize: 20),
+                  const SoftIconBox(
+                    Icons.location_on_outlined,
+                    size: 42,
+                    iconSize: 20,
+                  ),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(session.location,
-                            style: const TextStyle(
-                                fontSize: 15, fontWeight: FontWeight.w700)),
+                        Text(
+                          session.location,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                         const SizedBox(height: 2),
-                        Text(session.address,
-                            style: TextStyle(
-                                fontSize: 12.5, color: AppColors.muted)),
+                        Text(
+                          session.address,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            color: AppColors.muted,
+                          ),
+                        ),
                       ],
                     ),
                   ),
-                  Text('CHANGE',
-                      style: TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primary)),
+                  Text(
+                    'CHANGE',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primary,
+                    ),
+                  ),
                 ],
               ),
             ),
           ],
         ),
       ),
-      bottomNavigationBar:
-          BottomActionBar(actionLabel: 'Save changes', onAction: _save),
+      bottomNavigationBar: BottomActionBar(
+        actionLabel: 'Save changes',
+        onAction: _save,
+      ),
     );
   }
 }
@@ -375,12 +411,15 @@ class _Heading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(4, 14, 4, 10),
-        child: Text(text,
-            style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.4,
-                color: AppColors.muted)),
-      );
+    padding: const EdgeInsets.fromLTRB(4, 14, 4, 10),
+    child: Text(
+      text,
+      style: TextStyle(
+        fontSize: 12.5,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.4,
+        color: AppColors.muted,
+      ),
+    ),
+  );
 }

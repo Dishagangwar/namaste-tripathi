@@ -22,7 +22,9 @@ class UserAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final path = context.select((PreferencesCubit c) => c.state.profile.photoPath);
+    final path = context.select(
+      (PreferencesCubit c) => c.state.profile.photoPath,
+    );
     final name = context.select((SessionBloc b) => b.state.name);
     final file = path == null ? null : File(path);
     final hasPhoto = file != null && file.existsSync();

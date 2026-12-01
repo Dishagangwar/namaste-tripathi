@@ -15,8 +15,9 @@ class PaymentMethodsScreen extends StatelessWidget {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.sheet),
+        ),
       ),
       builder: (_) => _AddPaymentSheet(kind: kind),
     );
@@ -36,39 +37,53 @@ class PaymentMethodsScreen extends StatelessWidget {
           if (payments.isEmpty)
             Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
-              child: Text('No saved payment methods yet.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: AppColors.muted)),
+              child: Text(
+                'No saved payment methods yet.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: AppColors.muted),
+              ),
             ),
           for (final p in payments) ...[
             AppCard(
               child: Row(
                 children: [
                   SoftIconBox(
-                      p.kind == PaymentKind.card
-                          ? Icons.credit_card_rounded
-                          : Icons.account_balance_wallet_outlined,
-                      size: 42,
-                      iconSize: 20),
+                    p.kind == PaymentKind.card
+                        ? Icons.credit_card_rounded
+                        : Icons.account_balance_wallet_outlined,
+                    size: 42,
+                    iconSize: 20,
+                  ),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(p.title,
-                            style: const TextStyle(
-                                fontSize: 15, fontWeight: FontWeight.w700)),
+                        Text(
+                          p.title,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                         const SizedBox(height: 2),
-                        Text(p.detail,
-                            style: TextStyle(
-                                fontSize: 13, color: AppColors.muted)),
+                        Text(
+                          p.detail,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: AppColors.muted,
+                          ),
+                        ),
                       ],
                     ),
                   ),
                   IconButton(
                     tooltip: 'Remove',
-                    icon: const Icon(Icons.delete_outline_rounded,
-                        size: 20, color: AppColors.danger),
+                    icon: const Icon(
+                      Icons.delete_outline_rounded,
+                      size: 20,
+                      color: AppColors.danger,
+                    ),
                     onPressed: () =>
                         context.read<PreferencesCubit>().removePayment(p.id),
                   ),
@@ -133,8 +148,9 @@ class _AddPaymentSheetState extends State<_AddPaymentSheet> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding:
-          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
@@ -144,14 +160,19 @@ class _AddPaymentSheetState extends State<_AddPaymentSheet> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(_isCard ? 'Add a card' : 'Add a UPI ID',
-                    style: const TextStyle(
-                        fontSize: 18, fontWeight: FontWeight.w700)),
+                Text(
+                  _isCard ? 'Add a card' : 'Add a UPI ID',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 if (_isCard) ...[
                   const SizedBox(height: 4),
-                  Text('Only the last 4 digits are kept on this device.',
-                      style:
-                          TextStyle(fontSize: 12.5, color: AppColors.muted)),
+                  Text(
+                    'Only the last 4 digits are kept on this device.',
+                    style: TextStyle(fontSize: 12.5, color: AppColors.muted),
+                  ),
                 ],
                 const SizedBox(height: 16),
                 TextFormField(
@@ -161,8 +182,9 @@ class _AddPaymentSheetState extends State<_AddPaymentSheet> {
                       ? TextInputType.number
                       : TextInputType.emailAddress,
                   decoration: InputDecoration(
-                      labelText: _isCard ? 'Card number' : 'UPI ID',
-                      hintText: _isCard ? null : 'name@bank'),
+                    labelText: _isCard ? 'Card number' : 'UPI ID',
+                    hintText: _isCard ? null : 'name@bank',
+                  ),
                   validator: _validate,
                 ),
                 const SizedBox(height: 18),

@@ -70,12 +70,16 @@ class ProfileScreen extends StatelessWidget {
                                 ? 'Signed in with Google'
                                 : '${session.countryCode} ${session.phone}',
                             style: const TextStyle(
-                                color: Colors.white70, fontSize: 13),
+                              color: Colors.white70,
+                              fontSize: 13,
+                            ),
                           ),
                           const SizedBox(height: 8),
                           Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 11, vertical: 5),
+                              horizontal: 11,
+                              vertical: 5,
+                            ),
                             decoration: BoxDecoration(
                               color: Colors.white.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(20),
@@ -101,17 +105,9 @@ class ProfileScreen extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(child: _Stat('$bookings', 'Bookings')),
-                    Container(
-                      width: 1,
-                      height: 34,
-                      color: Colors.white24,
-                    ),
+                    Container(width: 1, height: 34, color: Colors.white24),
                     Expanded(child: _Stat('$favs', 'Saved')),
-                    Container(
-                      width: 1,
-                      height: 34,
-                      color: Colors.white24,
-                    ),
+                    Container(width: 1, height: 34, color: Colors.white24),
                     Expanded(child: _Stat('$coupons', 'Coupons')),
                   ],
                 ),
@@ -138,18 +134,26 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   for (var i = 0; i < section.$2.length; i++) ...[
                     ListTile(
-                      leading: Icon(section.$2[i].$1,
-                          size: 21, color: AppColors.primary),
+                      leading: Icon(
+                        section.$2[i].$1,
+                        size: 21,
+                        color: AppColors.primary,
+                      ),
                       title: Text(
                         section.$2[i].$2,
                         style: const TextStyle(
-                            fontSize: 14.5, fontWeight: FontWeight.w600),
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                      trailing: Icon(Icons.chevron_right_rounded,
-                          color: AppColors.faint),
+                      trailing: Icon(
+                        Icons.chevron_right_rounded,
+                        color: AppColors.faint,
+                      ),
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
-                            builder: _routes[section.$2[i].$2]!),
+                          builder: _routes[section.$2[i].$2]!,
+                        ),
                       ),
                     ),
                     if (i != section.$2.length - 1)
@@ -162,9 +166,9 @@ class ProfileScreen extends StatelessWidget {
           ],
           OutlinedButton.icon(
             onPressed: () {
-              context
-                  .read<SessionBloc>()
-                  .add(const SessionRoleSelected(JoinRole.provider));
+              context.read<SessionBloc>().add(
+                const SessionRoleSelected(JoinRole.provider),
+              );
               Navigator.of(context).pushAndRemoveUntil(
                 MaterialPageRoute(builder: (_) => const ProviderShell()),
                 (_) => false,
@@ -173,7 +177,8 @@ class ProfileScreen extends StatelessWidget {
             icon: const Icon(Icons.storefront_rounded),
             label: const Text('Switch to provider mode'),
             style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(52)),
+              minimumSize: const Size.fromHeight(52),
+            ),
           ),
           const SizedBox(height: 12),
           OutlinedButton(
@@ -255,7 +260,10 @@ class _Stat extends StatelessWidget {
         Text(
           value,
           style: const TextStyle(
-              color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800),
+            color: Colors.white,
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+          ),
         ),
         const SizedBox(height: 2),
         Text(
