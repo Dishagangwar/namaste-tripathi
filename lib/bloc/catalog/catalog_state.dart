@@ -9,7 +9,7 @@ enum CatalogStatus { initial, loading, ready }
 /// says which of the two is on screen.
 final class CatalogState extends Equatable {
   CatalogState.bundled()
-      : this._fromData(CatalogData.bundled(), CatalogStatus.initial);
+    : this._fromData(CatalogData.bundled(), CatalogStatus.initial);
 
   const CatalogState({
     required this.status,
@@ -23,13 +23,13 @@ final class CatalogState extends Equatable {
   });
 
   CatalogState._fromData(CatalogData data, this.status)
-      : restaurants = data.restaurants,
-        hotels = data.hotels,
-        properties = data.properties,
-        providers = data.providers,
-        offers = data.offers,
-        coupons = data.coupons,
-        isLive = data.fromRemote;
+    : restaurants = data.restaurants,
+      hotels = data.hotels,
+      properties = data.properties,
+      providers = data.providers,
+      offers = data.offers,
+      coupons = data.coupons,
+      isLive = data.fromRemote;
 
   final CatalogStatus status;
   final List<Restaurant> restaurants;
@@ -57,25 +57,25 @@ final class CatalogState extends Equatable {
   }
 
   CatalogState copyWith({CatalogStatus? status}) => CatalogState(
-        status: status ?? this.status,
-        restaurants: restaurants,
-        hotels: hotels,
-        properties: properties,
-        providers: providers,
-        offers: offers,
-        coupons: coupons,
-        isLive: isLive,
-      );
+    status: status ?? this.status,
+    restaurants: restaurants,
+    hotels: hotels,
+    properties: properties,
+    providers: providers,
+    offers: offers,
+    coupons: coupons,
+    isLive: isLive,
+  );
 
   @override
   List<Object?> get props => [
-        status,
-        restaurants,
-        hotels,
-        properties,
-        providers,
-        offers,
-        coupons,
-        isLive,
-      ];
+    status,
+    restaurants,
+    hotels,
+    properties,
+    providers,
+    offers,
+    coupons,
+    isLive,
+  ];
 }

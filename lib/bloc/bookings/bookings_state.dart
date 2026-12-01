@@ -4,7 +4,7 @@ enum BookingsStatus { initial, loading, ready }
 
 final class BookingsState extends Equatable {
   BookingsState({List<Booking>? items, this.status = BookingsStatus.initial})
-      : items = items ?? List.unmodifiable(kBookings);
+    : items = items ?? List.unmodifiable(kBookings);
 
   /// The sample itinerary, shown until the user's own bookings load.
   final List<Booking> items;
@@ -13,10 +13,7 @@ final class BookingsState extends Equatable {
   bool get isLoading => status == BookingsStatus.loading;
 
   BookingsState copyWith({List<Booking>? items, BookingsStatus? status}) =>
-      BookingsState(
-        items: items ?? this.items,
-        status: status ?? this.status,
-      );
+      BookingsState(items: items ?? this.items, status: status ?? this.status);
 
   @override
   List<Object?> get props => [items, status];

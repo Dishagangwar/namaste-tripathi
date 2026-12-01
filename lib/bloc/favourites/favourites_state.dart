@@ -17,11 +17,10 @@ final class FavouritesState extends Equatable {
   FavouritesState copyWith({
     Set<String>? propertyIds,
     Set<String>? restaurantIds,
-  }) =>
-      FavouritesState(
-        propertyIds: propertyIds ?? this.propertyIds,
-        restaurantIds: restaurantIds ?? this.restaurantIds,
-      );
+  }) => FavouritesState(
+    propertyIds: propertyIds ?? this.propertyIds,
+    restaurantIds: restaurantIds ?? this.restaurantIds,
+  );
 
   @override
   List<Object?> get props => [propertyIds, restaurantIds];

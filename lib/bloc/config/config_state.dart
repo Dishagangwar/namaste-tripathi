@@ -29,12 +29,11 @@ final class ConfigState extends Equatable {
     AppConfig? config,
     ConfigStatus? status,
     bool? fromRemote,
-  }) =>
-      ConfigState(
-        config: config ?? this.config,
-        status: status ?? this.status,
-        fromRemote: fromRemote ?? this.fromRemote,
-      );
+  }) => ConfigState(
+    config: config ?? this.config,
+    status: status ?? this.status,
+    fromRemote: fromRemote ?? this.fromRemote,
+  );
 
   // `config` is identity-compared: it is replaced wholesale, never mutated,
   // so a new instance always means new values.

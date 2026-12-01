@@ -15,8 +15,8 @@ part 'catalog_state.dart';
 /// `isLive` stays false.
 class CatalogBloc extends Bloc<CatalogEvent, CatalogState> {
   CatalogBloc({CatalogSource? repository})
-      : repository = repository ?? Backend.catalog(),
-        super(CatalogState.bundled()) {
+    : repository = repository ?? Backend.catalog(),
+      super(CatalogState.bundled()) {
     on<CatalogRequested>(_onRequested);
     on<CatalogRefreshed>(_onRefreshed);
   }
@@ -35,8 +35,7 @@ class CatalogBloc extends Bloc<CatalogEvent, CatalogState> {
   Future<void> _onRefreshed(
     CatalogRefreshed event,
     Emitter<CatalogState> emit,
-  ) =>
-      _load(emit);
+  ) => _load(emit);
 
   Future<void> _load(Emitter<CatalogState> emit) async {
     emit(state.copyWith(status: CatalogStatus.loading));

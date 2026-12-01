@@ -15,8 +15,8 @@ part 'rides_state.dart';
 /// the write lands.
 class RidesBloc extends Bloc<RidesEvent, RidesState> {
   RidesBloc({RidesSource? repository})
-      : repository = repository ?? Backend.rides(),
-        super(const RidesState()) {
+    : repository = repository ?? Backend.rides(),
+      super(const RidesState()) {
     on<RidesRequested>(_onRequested);
     on<RideBooked>(_onBooked);
     on<RideCancelled>(_onCancelled);
@@ -31,17 +31,18 @@ class RidesBloc extends Bloc<RidesEvent, RidesState> {
     if (state.isLoading) return;
     emit(state.copyWith(status: RidesStatus.loading));
     final remote = await repository.fetch();
-    emit(state.copyWith(
-      items: remote ?? state.items,
-      status: RidesStatus.ready,
-    ));
+    emit(
+      state.copyWith(items: remote ?? state.items, status: RidesStatus.ready),
+    );
   }
 
   Future<void> _onBooked(RideBooked event, Emitter<RidesState> emit) async {
-    emit(state.copyWith(
-      items: [event.ride, ...state.items],
-      status: RidesStatus.booking,
-    ));
+    emit(
+      state.copyWith(
+        items: [event.ride, ...state.items],
+        status: RidesStatus.booking,
+      ),
+    );
 
     final stored = await repository.book(event.ride);
 
@@ -49,10 +50,12 @@ class RidesBloc extends Bloc<RidesEvent, RidesState> {
     final index = items.indexWhere((r) => r.id == event.ride.id);
     if (stored != null && index != -1) items[index] = stored;
 
-    emit(state.copyWith(
-      items: items,
-      status: stored == null ? RidesStatus.failed : RidesStatus.ready,
-    ));
+    emit(
+      state.copyWith(
+        items: items,
+        status: stored == null ? RidesStatus.failed : RidesStatus.ready,
+      ),
+    );
   }
 
   /// Cancelled locally only: the demo backend has no cancel route, and a

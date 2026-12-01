@@ -17,14 +17,17 @@ class SavedAddress extends Equatable {
   final String label;
   final String address;
 
-  Map<String, dynamic> toJson() =>
-      {'id': id, 'label': label, 'address': address};
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'label': label,
+    'address': address,
+  };
 
   factory SavedAddress.fromJson(Map<String, dynamic> j) => SavedAddress(
-        id: '${j['id']}',
-        label: '${j['label']}',
-        address: '${j['address']}',
-      );
+    id: '${j['id']}',
+    label: '${j['label']}',
+    address: '${j['address']}',
+  );
 
   @override
   List<Object?> get props => [id, label, address];
@@ -53,16 +56,22 @@ class SavedPayment extends Equatable {
   /// The UPI id, or "•••• 4242".
   final String detail;
 
-  Map<String, dynamic> toJson() =>
-      {'id': id, 'kind': kind.name, 'title': title, 'detail': detail};
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'kind': kind.name,
+    'title': title,
+    'detail': detail,
+  };
 
   factory SavedPayment.fromJson(Map<String, dynamic> j) => SavedPayment(
-        id: '${j['id']}',
-        kind: PaymentKind.values.firstWhere((k) => k.name == j['kind'],
-            orElse: () => PaymentKind.upi),
-        title: '${j['title']}',
-        detail: '${j['detail']}',
-      );
+    id: '${j['id']}',
+    kind: PaymentKind.values.firstWhere(
+      (k) => k.name == j['kind'],
+      orElse: () => PaymentKind.upi,
+    ),
+    title: '${j['title']}',
+    detail: '${j['detail']}',
+  );
 
   @override
   List<Object?> get props => [id, kind, title, detail];
@@ -124,30 +133,29 @@ class ProfileDetails extends Equatable {
     DateTime? birthDate,
     bool clearBirthDate = false,
     String? gender,
-  }) =>
-      ProfileDetails(
-        photoPath: clearPhoto ? null : (photoPath ?? this.photoPath),
-        email: email ?? this.email,
-        altPhone: altPhone ?? this.altPhone,
-        birthDate: clearBirthDate ? null : (birthDate ?? this.birthDate),
-        gender: gender ?? this.gender,
-      );
+  }) => ProfileDetails(
+    photoPath: clearPhoto ? null : (photoPath ?? this.photoPath),
+    email: email ?? this.email,
+    altPhone: altPhone ?? this.altPhone,
+    birthDate: clearBirthDate ? null : (birthDate ?? this.birthDate),
+    gender: gender ?? this.gender,
+  );
 
   Map<String, dynamic> toJson() => {
-        'photoPath': photoPath,
-        'email': email,
-        'altPhone': altPhone,
-        'birthDate': birthDate?.toIso8601String(),
-        'gender': gender,
-      };
+    'photoPath': photoPath,
+    'email': email,
+    'altPhone': altPhone,
+    'birthDate': birthDate?.toIso8601String(),
+    'gender': gender,
+  };
 
   factory ProfileDetails.fromJson(Map<String, dynamic> j) => ProfileDetails(
-        photoPath: j['photoPath'] as String?,
-        email: j['email'] as String? ?? '',
-        altPhone: j['altPhone'] as String? ?? '',
-        birthDate: DateTime.tryParse(j['birthDate'] as String? ?? ''),
-        gender: j['gender'] as String? ?? '',
-      );
+    photoPath: j['photoPath'] as String?,
+    email: j['email'] as String? ?? '',
+    altPhone: j['altPhone'] as String? ?? '',
+    birthDate: DateTime.tryParse(j['birthDate'] as String? ?? ''),
+    gender: j['gender'] as String? ?? '',
+  );
 
   @override
   List<Object?> get props => [photoPath, email, altPhone, birthDate, gender];
@@ -191,33 +199,32 @@ class PreferencesState extends Equatable {
     String? colorTheme,
     bool? boldText,
     ProfileDetails? profile,
-  }) =>
-      PreferencesState(
-        addresses: addresses ?? this.addresses,
-        payments: payments ?? this.payments,
-        orderUpdates: orderUpdates ?? this.orderUpdates,
-        bookingUpdates: bookingUpdates ?? this.bookingUpdates,
-        offers: offers ?? this.offers,
-        language: language ?? this.language,
-        textSize: textSize ?? this.textSize,
-        colorTheme: colorTheme ?? this.colorTheme,
-        boldText: boldText ?? this.boldText,
-        profile: profile ?? this.profile,
-      );
+  }) => PreferencesState(
+    addresses: addresses ?? this.addresses,
+    payments: payments ?? this.payments,
+    orderUpdates: orderUpdates ?? this.orderUpdates,
+    bookingUpdates: bookingUpdates ?? this.bookingUpdates,
+    offers: offers ?? this.offers,
+    language: language ?? this.language,
+    textSize: textSize ?? this.textSize,
+    colorTheme: colorTheme ?? this.colorTheme,
+    boldText: boldText ?? this.boldText,
+    profile: profile ?? this.profile,
+  );
 
   @override
   List<Object?> get props => [
-        addresses,
-        payments,
-        orderUpdates,
-        bookingUpdates,
-        offers,
-        language,
-        textSize,
-        colorTheme,
-        boldText,
-        profile,
-      ];
+    addresses,
+    payments,
+    orderUpdates,
+    bookingUpdates,
+    offers,
+    language,
+    textSize,
+    colorTheme,
+    boldText,
+    profile,
+  ];
 }
 
 /// Settings that belong to this device: saved addresses and payment methods,
@@ -240,29 +247,33 @@ class PreferencesCubit extends Cubit<PreferencesState> {
       final raw = _prefs!.getString(_key);
       if (raw == null) return;
       final j = jsonDecode(raw) as Map<String, dynamic>;
-      emit(PreferencesState(
-        addresses: [
-          for (final a in (j['addresses'] as List? ?? const []))
-            SavedAddress.fromJson(a as Map<String, dynamic>),
-        ],
-        payments: [
-          for (final p in (j['payments'] as List? ?? const []))
-            SavedPayment.fromJson(p as Map<String, dynamic>),
-        ],
-        orderUpdates: j['orderUpdates'] as bool? ?? true,
-        bookingUpdates: j['bookingUpdates'] as bool? ?? true,
-        offers: j['offers'] as bool? ?? false,
-        language: j['language'] as String? ?? 'en',
-        textSize: TextSize.values.firstWhere(
+      emit(
+        PreferencesState(
+          addresses: [
+            for (final a in (j['addresses'] as List? ?? const []))
+              SavedAddress.fromJson(a as Map<String, dynamic>),
+          ],
+          payments: [
+            for (final p in (j['payments'] as List? ?? const []))
+              SavedPayment.fromJson(p as Map<String, dynamic>),
+          ],
+          orderUpdates: j['orderUpdates'] as bool? ?? true,
+          bookingUpdates: j['bookingUpdates'] as bool? ?? true,
+          offers: j['offers'] as bool? ?? false,
+          language: j['language'] as String? ?? 'en',
+          textSize: TextSize.values.firstWhere(
             (t) => t.name == j['textSize'],
-            orElse: () => TextSize.normal),
-        colorTheme: j['colorTheme'] as String? ?? 'amber',
-        boldText: j['boldText'] as bool? ?? false,
-        profile: j['profile'] is Map
-            ? ProfileDetails.fromJson(
-                Map<String, dynamic>.from(j['profile'] as Map))
-            : const ProfileDetails(),
-      ));
+            orElse: () => TextSize.normal,
+          ),
+          colorTheme: j['colorTheme'] as String? ?? 'amber',
+          boldText: j['boldText'] as bool? ?? false,
+          profile: j['profile'] is Map
+              ? ProfileDetails.fromJson(
+                  Map<String, dynamic>.from(j['profile'] as Map),
+                )
+              : const ProfileDetails(),
+        ),
+      );
     } catch (e) {
       debugPrint('Preferences: could not load — $e');
     }
@@ -300,53 +311,69 @@ class PreferencesCubit extends Cubit<PreferencesState> {
 
   String _newId() => DateTime.now().microsecondsSinceEpoch.toString();
 
-  void addAddress(String label, String address) => _set(state.copyWith(
-        addresses: [
-          ...state.addresses,
-          SavedAddress(id: _newId(), label: label.trim(), address: address.trim()),
-        ],
-      ));
+  void addAddress(String label, String address) => _set(
+    state.copyWith(
+      addresses: [
+        ...state.addresses,
+        SavedAddress(
+          id: _newId(),
+          label: label.trim(),
+          address: address.trim(),
+        ),
+      ],
+    ),
+  );
 
-  void updateAddress(SavedAddress updated) => _set(state.copyWith(
-        addresses: [
-          for (final a in state.addresses) a.id == updated.id ? updated : a,
-        ],
-      ));
+  void updateAddress(SavedAddress updated) => _set(
+    state.copyWith(
+      addresses: [
+        for (final a in state.addresses) a.id == updated.id ? updated : a,
+      ],
+    ),
+  );
 
-  void removeAddress(String id) => _set(state.copyWith(
-        addresses: state.addresses.where((a) => a.id != id).toList(),
-      ));
+  void removeAddress(String id) => _set(
+    state.copyWith(
+      addresses: state.addresses.where((a) => a.id != id).toList(),
+    ),
+  );
 
-  void addUpi(String upiId) => _set(state.copyWith(
-        payments: [
-          ...state.payments,
-          SavedPayment(
-              id: _newId(),
-              kind: PaymentKind.upi,
-              title: 'UPI',
-              detail: upiId.trim()),
-        ],
-      ));
+  void addUpi(String upiId) => _set(
+    state.copyWith(
+      payments: [
+        ...state.payments,
+        SavedPayment(
+          id: _newId(),
+          kind: PaymentKind.upi,
+          title: 'UPI',
+          detail: upiId.trim(),
+        ),
+      ],
+    ),
+  );
 
   /// Keeps only the last four digits of [cardNumber].
   void addCard(String cardNumber) {
     final digits = cardNumber.replaceAll(RegExp(r'\D'), '');
     final last4 = digits.substring(digits.length - 4);
-    _set(state.copyWith(
-      payments: [
-        ...state.payments,
-        SavedPayment(
+    _set(
+      state.copyWith(
+        payments: [
+          ...state.payments,
+          SavedPayment(
             id: _newId(),
             kind: PaymentKind.card,
             title: 'Card',
-            detail: '•••• $last4'),
-      ],
-    ));
+            detail: '•••• $last4',
+          ),
+        ],
+      ),
+    );
   }
 
-  void removePayment(String id) => _set(state.copyWith(
-        payments: state.payments.where((p) => p.id != id).toList(),
-      ));
+  void removePayment(String id) => _set(
+    state.copyWith(payments: state.payments.where((p) => p.id != id).toList()),
+  );
 
   void setOrderUpdates(bool v) => _set(state.copyWith(orderUpdates: v));
   void setBookingUpdates(bool v) => _set(state.copyWith(bookingUpdates: v));
@@ -357,18 +384,22 @@ class PreferencesCubit extends Cubit<PreferencesState> {
   void setBoldText(bool v) => _set(state.copyWith(boldText: v));
 
   /// Puts every Appearance option back to how the app first looked.
-  void resetAppearance() => _set(state.copyWith(
-        colorTheme: 'amber',
-        boldText: false,
-        textSize: TextSize.normal,
-      ));
+  void resetAppearance() => _set(
+    state.copyWith(
+      colorTheme: 'amber',
+      boldText: false,
+      textSize: TextSize.normal,
+    ),
+  );
 
   void setProfile(ProfileDetails details) =>
       _set(state.copyWith(profile: details));
 
-  void setPhoto(String? path) => _set(state.copyWith(
-        profile: path == null
-            ? state.profile.copyWith(clearPhoto: true)
-            : state.profile.copyWith(photoPath: path),
-      ));
+  void setPhoto(String? path) => _set(
+    state.copyWith(
+      profile: path == null
+          ? state.profile.copyWith(clearPhoto: true)
+          : state.profile.copyWith(photoPath: path),
+    ),
+  );
 }

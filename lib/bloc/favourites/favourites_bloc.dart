@@ -14,8 +14,8 @@ part 'favourites_state.dart';
 /// write is logged by the repository rather than bounced back at the user.
 class FavouritesBloc extends Bloc<FavouritesEvent, FavouritesState> {
   FavouritesBloc({FavouritesSource? repository})
-      : repository = repository ?? Backend.favourites(),
-        super(const FavouritesState()) {
+    : repository = repository ?? Backend.favourites(),
+      super(const FavouritesState()) {
     on<FavouritesRequested>(_onRequested);
     on<FavouritePropertyToggled>(_onPropertyToggled);
     on<FavouriteRestaurantToggled>(_onRestaurantToggled);
@@ -29,10 +29,12 @@ class FavouritesBloc extends Bloc<FavouritesEvent, FavouritesState> {
   ) async {
     final grouped = await repository.fetch();
     if (grouped == null) return;
-    emit(FavouritesState(
-      propertyIds: grouped[FavouritesSource.propertyType] ?? const {},
-      restaurantIds: grouped[FavouritesSource.restaurantType] ?? const {},
-    ));
+    emit(
+      FavouritesState(
+        propertyIds: grouped[FavouritesSource.propertyType] ?? const {},
+        restaurantIds: grouped[FavouritesSource.restaurantType] ?? const {},
+      ),
+    );
   }
 
   Future<void> _onPropertyToggled(

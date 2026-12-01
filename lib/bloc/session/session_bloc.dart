@@ -15,13 +15,16 @@ part 'session_state.dart';
 /// it says so rather than reporting a sign-in that did not happen.
 class SessionBloc extends Bloc<SessionEvent, SessionState> {
   SessionBloc({AuthSource? auth})
-      : auth = auth ?? Backend.auth(),
-        super(const SessionState()) {
+    : auth = auth ?? Backend.auth(),
+      super(const SessionState()) {
     on<SessionPhoneChanged>((e, emit) => emit(state.copyWith(phone: e.phone)));
     on<SessionCountryCodeChanged>(
-        (e, emit) => emit(state.copyWith(countryCode: e.countryCode)));
-    on<SessionErrorCleared>((e, emit) => emit(
-        state.copyWith(status: SessionStatus.idle, clearError: true)));
+      (e, emit) => emit(state.copyWith(countryCode: e.countryCode)),
+    );
+    on<SessionErrorCleared>(
+      (e, emit) =>
+          emit(state.copyWith(status: SessionStatus.idle, clearError: true)),
+    );
     on<OtpRequested>(_onOtpRequested);
     on<GoogleSignInRequested>(_onGoogleSignInRequested);
     on<OtpSubmitted>(_onOtpSubmitted);
@@ -42,25 +45,29 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
     Emitter<SessionState> emit,
   ) async {
     if (state.isBusy) return;
-    emit(state.copyWith(
-      status: SessionStatus.signingInWithGoogle,
-      clearError: true,
-    ));
+    emit(
+      state.copyWith(
+        status: SessionStatus.signingInWithGoogle,
+        clearError: true,
+      ),
+    );
 
     final result = await auth.signInWithGoogle();
 
     emit(switch (result.outcome) {
       SignInOutcome.signedIn => state.copyWith(
-          status: SessionStatus.authenticated,
-          signedInWithDemoBackend: result.isDemo,
-        ),
+        status: SessionStatus.authenticated,
+        signedInWithDemoBackend: result.isDemo,
+      ),
       // Back to idle with no message: the account sheet was dismissed.
-      SignInOutcome.cancelled =>
-        state.copyWith(status: SessionStatus.cancelled, clearError: true),
+      SignInOutcome.cancelled => state.copyWith(
+        status: SessionStatus.cancelled,
+        clearError: true,
+      ),
       SignInOutcome.failed => state.copyWith(
-          status: SessionStatus.failure,
-          errorMessage: result.message ?? 'Could not sign in with Google.',
-        ),
+        status: SessionStatus.failure,
+        errorMessage: result.message ?? 'Could not sign in with Google.',
+      ),
     });
   }
 
@@ -73,9 +80,11 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
       countryCode: state.countryCode,
       phone: state.phone,
     );
-    emit(error == null
-        ? state.copyWith(status: SessionStatus.otpSent)
-        : state.copyWith(status: SessionStatus.failure, errorMessage: error));
+    emit(
+      error == null
+          ? state.copyWith(status: SessionStatus.otpSent)
+          : state.copyWith(status: SessionStatus.failure, errorMessage: error),
+    );
   }
 
   Future<void> _onOtpSubmitted(
@@ -89,8 +98,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
       token: event.token,
     );
     if (error != null) {
-      emit(state.copyWith(
-          status: SessionStatus.failure, errorMessage: error));
+      emit(state.copyWith(status: SessionStatus.failure, errorMessage: error));
       return;
     }
     emit(state.copyWith(status: SessionStatus.authenticated));
@@ -109,10 +117,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
     Emitter<SessionState> emit,
   ) async {
     emit(state.copyWith(location: event.label, address: event.address));
-    await auth.saveProfile(
-      locationLabel: event.label,
-      address: event.address,
-    );
+    await auth.saveProfile(locationLabel: event.label, address: event.address);
   }
 
   Future<void> _onNameChanged(
@@ -138,17 +143,19 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
     final label = row['location_label']?.toString() ?? '';
     final addr = row['address']?.toString() ?? '';
 
-    emit(state.copyWith(
-      phone: remotePhone.isNotEmpty ? remotePhone : null,
-      name: fullName.isNotEmpty ? fullName : null,
-      role: switch (remoteRole) {
-        'provider' => JoinRole.provider,
-        'user' => JoinRole.user,
-        _ => null,
-      },
-      location: label.isNotEmpty ? label : null,
-      address: addr.isNotEmpty ? addr : null,
-    ));
+    emit(
+      state.copyWith(
+        phone: remotePhone.isNotEmpty ? remotePhone : null,
+        name: fullName.isNotEmpty ? fullName : null,
+        role: switch (remoteRole) {
+          'provider' => JoinRole.provider,
+          'user' => JoinRole.user,
+          _ => null,
+        },
+        location: label.isNotEmpty ? label : null,
+        address: addr.isNotEmpty ? addr : null,
+      ),
+    );
   }
 
   Future<void> _onSignedOut(

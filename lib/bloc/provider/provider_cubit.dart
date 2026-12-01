@@ -22,10 +22,12 @@ class ProviderState extends Equatable {
   Iterable<JobRequest> _where(JobStatus s) => jobs.where((j) => j.status == s);
 
   List<JobRequest> get requests => _where(JobStatus.requested).toList();
-  List<JobRequest> get openJobs => jobs.where((j) => j.isOpen).toList()
-    ..sort((a, b) => a.scheduledFor.compareTo(b.scheduledFor));
-  List<JobRequest> get completed => _where(JobStatus.completed).toList()
-    ..sort((a, b) => b.completedAt!.compareTo(a.completedAt!));
+  List<JobRequest> get openJobs =>
+      jobs.where((j) => j.isOpen).toList()
+        ..sort((a, b) => a.scheduledFor.compareTo(b.scheduledFor));
+  List<JobRequest> get completed =>
+      _where(JobStatus.completed).toList()
+        ..sort((a, b) => b.completedAt!.compareTo(a.completedAt!));
 
   double get totalEarned => completed.fold(0, (sum, j) => sum + j.amount);
 
@@ -35,12 +37,12 @@ class ProviderState extends Equatable {
 
   /// Earnings for the seven days ending [today], oldest first.
   List<(DateTime, double)> lastSevenDays(DateTime today) => [
-        for (var i = 6; i >= 0; i--)
-          (
-            DateTime(today.year, today.month, today.day - i),
-            earnedOn(DateTime(today.year, today.month, today.day - i)),
-          ),
-      ];
+    for (var i = 6; i >= 0; i--)
+      (
+        DateTime(today.year, today.month, today.day - i),
+        earnedOn(DateTime(today.year, today.month, today.day - i)),
+      ),
+  ];
 
   double get averageRating => reviews.isEmpty
       ? 0
@@ -55,18 +57,16 @@ class ProviderState extends Equatable {
     List<OfferedService>? services,
     List<ProviderReview>? reviews,
     BusinessProfile? business,
-  }) =>
-      ProviderState(
-        available: available ?? this.available,
-        jobs: jobs ?? this.jobs,
-        services: services ?? this.services,
-        reviews: reviews ?? this.reviews,
-        business: business ?? this.business,
-      );
+  }) => ProviderState(
+    available: available ?? this.available,
+    jobs: jobs ?? this.jobs,
+    services: services ?? this.services,
+    reviews: reviews ?? this.reviews,
+    business: business ?? this.business,
+  );
 
   @override
-  List<Object?> get props =>
-      [available, jobs, services, reviews, business];
+  List<Object?> get props => [available, jobs, services, reviews, business];
 }
 
 /// Everything the service-provider side of the app works with.
@@ -76,18 +76,21 @@ class ProviderState extends Equatable {
 /// a backend exists, this is the one place that needs to talk to it.
 class ProviderCubit extends Cubit<ProviderState> {
   ProviderCubit({DateTime Function()? clock})
-      : _now = clock ?? DateTime.now,
-        super(_seed((clock ?? DateTime.now)()));
+    : _now = clock ?? DateTime.now,
+      super(_seed((clock ?? DateTime.now)()));
 
   final DateTime Function() _now;
 
   void setAvailable(bool value) => emit(state.copyWith(available: value));
 
-  void _setStatus(String id, JobStatus status, {DateTime? completedAt}) =>
-      emit(state.copyWith(jobs: [
+  void _setStatus(String id, JobStatus status, {DateTime? completedAt}) => emit(
+    state.copyWith(
+      jobs: [
         for (final j in state.jobs)
           j.id == id ? j.copyWith(status: status, completedAt: completedAt) : j,
-      ]));
+      ],
+    ),
+  );
 
   void accept(String id) => _setStatus(id, JobStatus.accepted);
   void decline(String id) => _setStatus(id, JobStatus.declined);
@@ -95,8 +98,9 @@ class ProviderCubit extends Cubit<ProviderState> {
   void complete(String id) =>
       _setStatus(id, JobStatus.completed, completedAt: _now());
 
-  void addService(String name, double price, int minutes) =>
-      emit(state.copyWith(services: [
+  void addService(String name, double price, int minutes) => emit(
+    state.copyWith(
+      services: [
         ...state.services,
         OfferedService(
           id: 'svc-${_now().microsecondsSinceEpoch}',
@@ -104,14 +108,21 @@ class ProviderCubit extends Cubit<ProviderState> {
           price: price,
           minutes: minutes,
         ),
-      ]));
+      ],
+    ),
+  );
 
-  void updateService(OfferedService service) => emit(state.copyWith(services: [
+  void updateService(OfferedService service) => emit(
+    state.copyWith(
+      services: [
         for (final s in state.services) s.id == service.id ? service : s,
-      ]));
+      ],
+    ),
+  );
 
-  void removeService(String id) => emit(state.copyWith(
-      services: state.services.where((s) => s.id != id).toList()));
+  void removeService(String id) => emit(
+    state.copyWith(services: state.services.where((s) => s.id != id).toList()),
+  );
 
   void updateBusiness(BusinessProfile business) =>
       emit(state.copyWith(business: business));
@@ -120,18 +131,22 @@ class ProviderCubit extends Cubit<ProviderState> {
     DateTime at(int dayOffset, int hour) =>
         DateTime(now.year, now.month, now.day + dayOffset, hour);
 
-    JobRequest done(String id, String who, String what, int daysAgo,
-            double amount) =>
-        JobRequest(
-          id: id,
-          customer: who,
-          service: what,
-          scheduledFor: at(-daysAgo, 11),
-          address: 'Rajnagar Extension',
-          amount: amount,
-          status: JobStatus.completed,
-          completedAt: at(-daysAgo, 13),
-        );
+    JobRequest done(
+      String id,
+      String who,
+      String what,
+      int daysAgo,
+      double amount,
+    ) => JobRequest(
+      id: id,
+      customer: who,
+      service: what,
+      scheduledFor: at(-daysAgo, 11),
+      address: 'Rajnagar Extension',
+      amount: amount,
+      status: JobStatus.completed,
+      completedAt: at(-daysAgo, 13),
+    );
 
     return ProviderState(
       available: true,
@@ -143,34 +158,50 @@ class ProviderCubit extends Cubit<ProviderState> {
       ),
       services: const [
         OfferedService(
-            id: 's1', name: 'Pipe leak repair', price: 450, minutes: 60),
+          id: 's1',
+          name: 'Pipe leak repair',
+          price: 450,
+          minutes: 60,
+        ),
         OfferedService(
-            id: 's2', name: 'Fan installation', price: 300, minutes: 45),
+          id: 's2',
+          name: 'Fan installation',
+          price: 300,
+          minutes: 45,
+        ),
         OfferedService(
-            id: 's3', name: 'Full home deep clean', price: 2200, minutes: 240),
+          id: 's3',
+          name: 'Full home deep clean',
+          price: 2200,
+          minutes: 240,
+        ),
         OfferedService(
-            id: 's4',
-            name: 'Geyser service',
-            price: 600,
-            minutes: 60,
-            active: false),
+          id: 's4',
+          name: 'Geyser service',
+          price: 600,
+          minutes: 60,
+          active: false,
+        ),
       ],
       reviews: const [
         ProviderReview(
-            customer: 'Neha Verma',
-            rating: 5,
-            comment: 'Arrived on time and fixed the leak in under an hour.',
-            when: '2 days ago'),
+          customer: 'Neha Verma',
+          rating: 5,
+          comment: 'Arrived on time and fixed the leak in under an hour.',
+          when: '2 days ago',
+        ),
         ProviderReview(
-            customer: 'Rohit Sharma',
-            rating: 4,
-            comment: 'Good work, a little late but he called ahead.',
-            when: '1 week ago'),
+          customer: 'Rohit Sharma',
+          rating: 4,
+          comment: 'Good work, a little late but he called ahead.',
+          when: '1 week ago',
+        ),
         ProviderReview(
-            customer: 'Priya Singh',
-            rating: 5,
-            comment: 'Very professional and left everything tidy.',
-            when: '2 weeks ago'),
+          customer: 'Priya Singh',
+          rating: 5,
+          comment: 'Very professional and left everything tidy.',
+          when: '2 weeks ago',
+        ),
       ],
       jobs: [
         JobRequest(

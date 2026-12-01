@@ -12,8 +12,8 @@ part 'bookings_state.dart';
 /// Hotel stays, visits and orders for the signed-in user.
 class BookingsBloc extends Bloc<BookingsEvent, BookingsState> {
   BookingsBloc({BookingsSource? repository})
-      : repository = repository ?? Backend.bookings(),
-        super(BookingsState()) {
+    : repository = repository ?? Backend.bookings(),
+      super(BookingsState()) {
     on<BookingsRequested>(_onRequested);
     on<BookingAdded>(_onAdded);
   }
@@ -28,10 +28,12 @@ class BookingsBloc extends Bloc<BookingsEvent, BookingsState> {
     emit(state.copyWith(status: BookingsStatus.loading));
     final remote = await repository.fetch();
     // null means there was nothing to read from, so keep what is on screen.
-    emit(state.copyWith(
-      items: remote ?? state.items,
-      status: BookingsStatus.ready,
-    ));
+    emit(
+      state.copyWith(
+        items: remote ?? state.items,
+        status: BookingsStatus.ready,
+      ),
+    );
   }
 
   Future<void> _onAdded(BookingAdded event, Emitter<BookingsState> emit) async {

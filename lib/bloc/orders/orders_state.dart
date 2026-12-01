@@ -19,10 +19,7 @@ final class OrdersState extends Equatable {
   FoodOrder? get latest => items.isEmpty ? null : items.first;
 
   OrdersState copyWith({List<FoodOrder>? items, OrdersStatus? status}) =>
-      OrdersState(
-        items: items ?? this.items,
-        status: status ?? this.status,
-      );
+      OrdersState(items: items ?? this.items, status: status ?? this.status);
 
   @override
   List<Object?> get props => [items, status];

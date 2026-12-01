@@ -61,8 +61,7 @@ final class SessionState extends Equatable {
 
   bool get isSendingOtp => status == SessionStatus.sendingOtp;
   bool get isVerifying => status == SessionStatus.verifying;
-  bool get isSigningInWithGoogle =>
-      status == SessionStatus.signingInWithGoogle;
+  bool get isSigningInWithGoogle => status == SessionStatus.signingInWithGoogle;
   bool get isBusy => isSendingOtp || isVerifying || isSigningInWithGoogle;
 
   SessionState copyWith({
@@ -76,30 +75,29 @@ final class SessionState extends Equatable {
     String? errorMessage,
     bool? signedInWithDemoBackend,
     bool clearError = false,
-  }) =>
-      SessionState(
-        phone: phone ?? this.phone,
-        countryCode: countryCode ?? this.countryCode,
-        role: role ?? this.role,
-        location: location ?? this.location,
-        address: address ?? this.address,
-        name: name ?? this.name,
-        status: status ?? this.status,
-        errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
-        signedInWithDemoBackend:
-            signedInWithDemoBackend ?? this.signedInWithDemoBackend,
-      );
+  }) => SessionState(
+    phone: phone ?? this.phone,
+    countryCode: countryCode ?? this.countryCode,
+    role: role ?? this.role,
+    location: location ?? this.location,
+    address: address ?? this.address,
+    name: name ?? this.name,
+    status: status ?? this.status,
+    errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
+    signedInWithDemoBackend:
+        signedInWithDemoBackend ?? this.signedInWithDemoBackend,
+  );
 
   @override
   List<Object?> get props => [
-        phone,
-        countryCode,
-        role,
-        location,
-        address,
-        name,
-        status,
-        errorMessage,
-        signedInWithDemoBackend,
-      ];
+    phone,
+    countryCode,
+    role,
+    location,
+    address,
+    name,
+    status,
+    errorMessage,
+    signedInWithDemoBackend,
+  ];
 }

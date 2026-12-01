@@ -16,8 +16,8 @@ part 'orders_state.dart';
 /// server assigned.
 class OrdersBloc extends Bloc<OrdersEvent, OrdersState> {
   OrdersBloc({OrdersSource? repository})
-      : repository = repository ?? Backend.orders(),
-        super(const OrdersState()) {
+    : repository = repository ?? Backend.orders(),
+      super(const OrdersState()) {
     on<OrdersRequested>(_onRequested);
     on<OrderPlaced>(_onPlaced);
   }
@@ -31,17 +31,18 @@ class OrdersBloc extends Bloc<OrdersEvent, OrdersState> {
     if (state.isLoading) return;
     emit(state.copyWith(status: OrdersStatus.loading));
     final remote = await repository.fetch();
-    emit(state.copyWith(
-      items: remote ?? state.items,
-      status: OrdersStatus.ready,
-    ));
+    emit(
+      state.copyWith(items: remote ?? state.items, status: OrdersStatus.ready),
+    );
   }
 
   Future<void> _onPlaced(OrderPlaced event, Emitter<OrdersState> emit) async {
-    emit(state.copyWith(
-      items: [event.order, ...state.items],
-      status: OrdersStatus.placing,
-    ));
+    emit(
+      state.copyWith(
+        items: [event.order, ...state.items],
+        status: OrdersStatus.placing,
+      ),
+    );
 
     final stored = await repository.place(event.order);
 
@@ -51,9 +52,11 @@ class OrdersBloc extends Bloc<OrdersEvent, OrdersState> {
     // the order, and losing it from the list would be the greater surprise.
     if (stored != null && index != -1) items[index] = stored;
 
-    emit(state.copyWith(
-      items: items,
-      status: stored == null ? OrdersStatus.failed : OrdersStatus.ready,
-    ));
+    emit(
+      state.copyWith(
+        items: items,
+        status: stored == null ? OrdersStatus.failed : OrdersStatus.ready,
+      ),
+    );
   }
 }

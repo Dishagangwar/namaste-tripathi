@@ -18,8 +18,8 @@ part 'config_state.dart';
 /// before sign-in.
 class ConfigBloc extends Bloc<ConfigEvent, ConfigState> {
   ConfigBloc({ConfigSource? repository})
-      : repository = repository ?? Backend.config(),
-        super(const ConfigState()) {
+    : repository = repository ?? Backend.config(),
+      super(const ConfigState()) {
     on<ConfigRequested>(_onRequested);
   }
 
@@ -34,10 +34,12 @@ class ConfigBloc extends Bloc<ConfigEvent, ConfigState> {
     final remote = await repository.fetch();
     // null means there was nothing to read from, so the bundled taxonomy
     // stands rather than the screens going blank.
-    emit(ConfigState(
-      config: remote ?? state.config,
-      status: ConfigStatus.ready,
-      fromRemote: remote != null,
-    ));
+    emit(
+      ConfigState(
+        config: remote ?? state.config,
+        status: ConfigStatus.ready,
+        fromRemote: remote != null,
+      ),
+    );
   }
 }

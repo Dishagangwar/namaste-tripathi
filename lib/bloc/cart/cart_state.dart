@@ -51,14 +51,18 @@ final class CartState extends Equatable {
     Set<String>? instructions,
     bool clearRestaurant = false,
     bool clearCoupon = false,
-  }) =>
-      CartState(
-        lines: lines ?? this.lines,
-        restaurant: clearRestaurant ? null : (restaurant ?? this.restaurant),
-        coupon: clearCoupon ? null : (coupon ?? this.coupon),
-        instructions: instructions ?? this.instructions,
-      );
+  }) => CartState(
+    lines: lines ?? this.lines,
+    restaurant: clearRestaurant ? null : (restaurant ?? this.restaurant),
+    coupon: clearCoupon ? null : (coupon ?? this.coupon),
+    instructions: instructions ?? this.instructions,
+  );
 
   @override
-  List<Object?> get props => [lines, restaurant?.id, coupon?.code, instructions];
+  List<Object?> get props => [
+    lines,
+    restaurant?.id,
+    coupon?.code,
+    instructions,
+  ];
 }

@@ -19,8 +19,8 @@ class CartBloc extends Bloc<CartEvent, CartState> {
 
   void _onItemAdded(CartItemAdded event, Emitter<CartState> emit) {
     // A basket holds one restaurant at a time; switching starts over.
-    final switching = state.restaurant != null &&
-        state.restaurant!.id != event.restaurant.id;
+    final switching =
+        state.restaurant != null && state.restaurant!.id != event.restaurant.id;
     final lines = switching ? <CartLine>[] : [...state.lines];
 
     final index = lines.indexWhere((l) => l.item.id == event.item.id);
@@ -30,11 +30,13 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       lines[index] = lines[index].copyWith(quantity: lines[index].quantity + 1);
     }
 
-    emit(state.copyWith(
-      lines: lines,
-      restaurant: event.restaurant,
-      clearCoupon: switching,
-    ));
+    emit(
+      state.copyWith(
+        lines: lines,
+        restaurant: event.restaurant,
+        clearCoupon: switching,
+      ),
+    );
   }
 
   void _onItemRemoved(CartItemRemoved event, Emitter<CartState> emit) {
