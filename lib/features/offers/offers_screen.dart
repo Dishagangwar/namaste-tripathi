@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/catalog/catalog_bloc.dart';
 import '../../core/theme.dart';
+import '../../core/motion.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 
@@ -29,8 +30,11 @@ class OffersScreen extends StatelessWidget {
             style: TextStyle(fontSize: 14, color: AppColors.muted),
           ),
           const SizedBox(height: 22),
-          for (final offer in offers) ...[
-            _OfferCard(offer: offer),
+          for (final (i, offer) in offers.indexed) ...[
+            FadeSlideIn(
+              index: i,
+              child: _OfferCard(offer: offer),
+            ),
             const SizedBox(height: 16),
           ],
         ],
@@ -87,7 +91,10 @@ class _OfferCard extends StatelessWidget {
                 Text(
                   offer.subtitle,
                   style: const TextStyle(
-                      color: Colors.white70, fontSize: 13, height: 1.5),
+                    color: Colors.white70,
+                    fontSize: 13,
+                    height: 1.5,
+                  ),
                 ),
                 const SizedBox(height: 18),
                 Row(
@@ -99,7 +106,9 @@ class _OfferCard extends StatelessWidget {
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 10),
+                          horizontal: 16,
+                          vertical: 10,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(10),
@@ -117,8 +126,11 @@ class _OfferCard extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(width: 8),
-                            Icon(Icons.copy_rounded,
-                                size: 15, color: offer.colors.first),
+                            Icon(
+                              Icons.copy_rounded,
+                              size: 15,
+                              color: offer.colors.first,
+                            ),
                           ],
                         ),
                       ),
@@ -127,7 +139,9 @@ class _OfferCard extends StatelessWidget {
                     Text(
                       offer.validTill,
                       style: const TextStyle(
-                          color: Colors.white70, fontSize: 11.5),
+                        color: Colors.white70,
+                        fontSize: 11.5,
+                      ),
                     ),
                   ],
                 ),
