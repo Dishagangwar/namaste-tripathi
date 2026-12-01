@@ -48,25 +48,24 @@ class ApiCatalogRepository implements CatalogSource {
           fetched.isEmpty ? fallback : fetched;
 
       return CatalogData(
-        restaurants: or(
-          [for (final w in await restaurants) w.value],
-          bundled.restaurants,
-        ),
+        restaurants: or([
+          for (final w in await restaurants) w.value,
+        ], bundled.restaurants),
         hotels: or([for (final w in await hotels) w.value], bundled.hotels),
-        properties: or(
-          [for (final w in await properties) w.value],
-          bundled.properties,
-        ),
-        providers: or(
-          [for (final w in await providers) w.value],
-          bundled.providers,
-        ),
+        properties: or([
+          for (final w in await properties) w.value,
+        ], bundled.properties),
+        providers: or([
+          for (final w in await providers) w.value,
+        ], bundled.providers),
         offers: or([for (final w in await offers) w.value], bundled.offers),
         coupons: or([for (final w in await coupons) w.value], bundled.coupons),
         fromRemote: true,
       );
     } catch (error) {
-      debugPrint('API: catalogue fetch failed — ${ApiClient.describeError(error)}');
+      debugPrint(
+        'API: catalogue fetch failed — ${ApiClient.describeError(error)}',
+      );
       return CatalogData.bundled();
     }
   }
@@ -84,7 +83,9 @@ class ApiConfigRepository implements ConfigSource {
       // fromJson, so a partial payload fills in field by field.
       return (await client.service.config()).value;
     } catch (error) {
-      debugPrint('API: config fetch failed — ${ApiClient.describeError(error)}');
+      debugPrint(
+        'API: config fetch failed — ${ApiClient.describeError(error)}',
+      );
       return null;
     }
   }
@@ -100,7 +101,9 @@ class ApiBookingsRepository implements BookingsSource {
     try {
       return [for (final w in await client.service.bookings()) w.value];
     } catch (error) {
-      debugPrint('API: bookings fetch failed — ${ApiClient.describeError(error)}');
+      debugPrint(
+        'API: bookings fetch failed — ${ApiClient.describeError(error)}',
+      );
       return null;
     }
   }
@@ -110,7 +113,9 @@ class ApiBookingsRepository implements BookingsSource {
     try {
       return (await client.service.addBooking(bookingToRow(booking))).value;
     } catch (error) {
-      debugPrint('API: booking insert failed — ${ApiClient.describeError(error)}');
+      debugPrint(
+        'API: booking insert failed — ${ApiClient.describeError(error)}',
+      );
       return null;
     }
   }
@@ -126,7 +131,9 @@ class ApiOrdersRepository implements OrdersSource {
     try {
       return [for (final w in await client.service.orders()) w.value];
     } catch (error) {
-      debugPrint('API: orders fetch failed — ${ApiClient.describeError(error)}');
+      debugPrint(
+        'API: orders fetch failed — ${ApiClient.describeError(error)}',
+      );
       return null;
     }
   }
@@ -162,7 +169,9 @@ class ApiRidesRepository implements RidesSource {
     try {
       return (await client.service.bookRide(rideToRow(ride))).value;
     } catch (error) {
-      debugPrint('API: ride booking failed — ${ApiClient.describeError(error)}');
+      debugPrint(
+        'API: ride booking failed — ${ApiClient.describeError(error)}',
+      );
       return null;
     }
   }
@@ -181,7 +190,9 @@ class ApiFavouritesRepository implements FavouritesSource {
     try {
       return (await client.service.favourites()).value;
     } catch (error) {
-      debugPrint('API: favourites fetch failed — ${ApiClient.describeError(error)}');
+      debugPrint(
+        'API: favourites fetch failed — ${ApiClient.describeError(error)}',
+      );
       return null;
     }
   }
@@ -189,20 +200,28 @@ class ApiFavouritesRepository implements FavouritesSource {
   @override
   Future<void> add(String itemType, String itemId) async {
     try {
-      await client.service
-          .addFavourite({'item_type': itemType, 'item_id': itemId});
+      await client.service.addFavourite({
+        'item_type': itemType,
+        'item_id': itemId,
+      });
     } catch (error) {
-      debugPrint('API: favourite add failed — ${ApiClient.describeError(error)}');
+      debugPrint(
+        'API: favourite add failed — ${ApiClient.describeError(error)}',
+      );
     }
   }
 
   @override
   Future<void> remove(String itemType, String itemId) async {
     try {
-      await client.service
-          .removeFavourite({'item_type': itemType, 'item_id': itemId});
+      await client.service.removeFavourite({
+        'item_type': itemType,
+        'item_id': itemId,
+      });
     } catch (error) {
-      debugPrint('API: favourite remove failed — ${ApiClient.describeError(error)}');
+      debugPrint(
+        'API: favourite remove failed — ${ApiClient.describeError(error)}',
+      );
     }
   }
 }
@@ -275,7 +294,9 @@ class ApiAuthRepository implements AuthSource {
     try {
       return (await client.service.profile()).value;
     } catch (error) {
-      debugPrint('API: profile fetch failed — ${ApiClient.describeError(error)}');
+      debugPrint(
+        'API: profile fetch failed — ${ApiClient.describeError(error)}',
+      );
       return null;
     }
   }
@@ -295,7 +316,9 @@ class ApiAuthRepository implements AuthSource {
         'address': ?address,
       });
     } catch (error) {
-      debugPrint('API: profile save failed — ${ApiClient.describeError(error)}');
+      debugPrint(
+        'API: profile save failed — ${ApiClient.describeError(error)}',
+      );
     }
   }
 

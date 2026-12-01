@@ -19,10 +19,10 @@ class DemoBackend extends Interceptor {
     this.latency = const Duration(milliseconds: 400),
     this.failureRate = 0,
     Random? random,
-  })  : _random = random ?? Random(),
-        _bookings = [...DemoDataset.bookings],
-        _orders = [...DemoDataset.orders],
-        _rides = [...DemoDataset.rides];
+  }) : _random = random ?? Random(),
+       _bookings = [...DemoDataset.bookings],
+       _orders = [...DemoDataset.orders],
+       _rides = [...DemoDataset.rides];
 
   /// Simulated round trip. Zero makes tests instant.
   final Duration latency;
@@ -195,7 +195,9 @@ class DemoBackend extends Interceptor {
         if (!_signedIn) return _DemoResponse(401, {'message': 'Not signed in'});
         final lines = body['lines'];
         if (lines is! List || lines.isEmpty) {
-          return _DemoResponse(422, {'message': 'An order needs at least one item'});
+          return _DemoResponse(422, {
+            'message': 'An order needs at least one item',
+          });
         }
         final stored = {
           ...body,

@@ -15,7 +15,7 @@ class ApiClient {
   /// mocked API without standing up Dio, an interceptor and a wire format
   /// just to make one call fail.
   ApiClient(this.dio, {ApiService? service})
-      : service = service ?? ApiService(dio);
+    : service = service ?? ApiService(dio);
 
   /// Everything served by the in-app backend. The host is never resolved,
   /// but a real-looking base URL keeps logs and errors readable.
@@ -23,11 +23,13 @@ class ApiClient {
     Duration latency = const Duration(milliseconds: 400),
     double failureRate = 0,
   }) {
-    final dio = Dio(BaseOptions(
-      baseUrl: 'https://demo.namastetripathi.local',
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 10),
-    ));
+    final dio = Dio(
+      BaseOptions(
+        baseUrl: 'https://demo.namastetripathi.local',
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 10),
+      ),
+    );
     dio.interceptors.add(
       DemoBackend(latency: latency, failureRate: failureRate),
     );
@@ -38,12 +40,14 @@ class ApiClient {
   }
 
   factory ApiClient.live(String baseUrl) => ApiClient(
-        Dio(BaseOptions(
-          baseUrl: baseUrl,
-          connectTimeout: const Duration(seconds: 10),
-          receiveTimeout: const Duration(seconds: 10),
-        )),
-      );
+    Dio(
+      BaseOptions(
+        baseUrl: baseUrl,
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 10),
+      ),
+    ),
+  );
 
   final Dio dio;
 
@@ -62,8 +66,7 @@ class ApiClient {
     return switch (error.type) {
       DioExceptionType.connectionTimeout ||
       DioExceptionType.receiveTimeout ||
-      DioExceptionType.sendTimeout =>
-        'The server took too long to answer.',
+      DioExceptionType.sendTimeout => 'The server took too long to answer.',
       DioExceptionType.connectionError => 'Could not reach the server.',
       _ => 'Something went wrong.',
     };

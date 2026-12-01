@@ -22,14 +22,15 @@ class RestaurantWire {
 
   /// The menu arrives nested on its restaurant rather than as a second
   /// request, so it is assembled here instead of in the repository.
-  factory RestaurantWire.fromJson(Map<String, dynamic> json) =>
-      RestaurantWire(restaurantFromRow(
-        json,
-        menu: [
-          for (final m in (json['menu'] as List? ?? const []))
-            if (m is Map) menuItemFromRow(Map<String, dynamic>.from(m)),
-        ],
-      ));
+  factory RestaurantWire.fromJson(Map<String, dynamic> json) => RestaurantWire(
+    restaurantFromRow(
+      json,
+      menu: [
+        for (final m in (json['menu'] as List? ?? const []))
+          if (m is Map) menuItemFromRow(Map<String, dynamic>.from(m)),
+      ],
+    ),
+  );
 }
 
 class HotelWire {
@@ -52,18 +53,19 @@ class ProviderWire {
   const ProviderWire(this.value);
   final ServicePro value;
 
-  factory ProviderWire.fromJson(Map<String, dynamic> json) =>
-      ProviderWire(providerFromRow(
-        json,
-        expertise: [
-          for (final e in (json['expertise'] as List? ?? const []))
-            if (e is Map) expertiseFromRow(Map<String, dynamic>.from(e)),
-        ],
-        testimonials: [
-          for (final r in (json['reviews_list'] as List? ?? const []))
-            if (r is Map) reviewFromRow(Map<String, dynamic>.from(r)),
-        ],
-      ));
+  factory ProviderWire.fromJson(Map<String, dynamic> json) => ProviderWire(
+    providerFromRow(
+      json,
+      expertise: [
+        for (final e in (json['expertise'] as List? ?? const []))
+          if (e is Map) expertiseFromRow(Map<String, dynamic>.from(e)),
+      ],
+      testimonials: [
+        for (final r in (json['reviews_list'] as List? ?? const []))
+          if (r is Map) reviewFromRow(Map<String, dynamic>.from(r)),
+      ],
+    ),
+  );
 }
 
 class OfferWire {
@@ -126,15 +128,14 @@ class FavouritesWire {
   static const restaurantType = 'restaurant';
 
   factory FavouritesWire.fromJson(Map<String, dynamic> json) => FavouritesWire({
-        propertyType: {
-          for (final id in (json[propertyType] as List? ?? const []))
-            id.toString(),
-        },
-        restaurantType: {
-          for (final id in (json[restaurantType] as List? ?? const []))
-            id.toString(),
-        },
-      });
+    propertyType: {
+      for (final id in (json[propertyType] as List? ?? const [])) id.toString(),
+    },
+    restaurantType: {
+      for (final id in (json[restaurantType] as List? ?? const []))
+        id.toString(),
+    },
+  });
 }
 
 /// The profile is read as a loose map by [AuthSource], so this carries the
