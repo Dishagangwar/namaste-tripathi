@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import 'motion.dart';
 import 'theme.dart';
 
 /// Image with a branded placeholder, so the UI never shows a broken box.
@@ -61,7 +63,10 @@ class AppImage extends StatelessWidget {
     Widget image = image0;
 
     if (radius > 0) {
-      image = ClipRRect(borderRadius: BorderRadius.circular(radius), child: image);
+      image = ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: image,
+      );
     }
     return image;
   }
@@ -89,20 +94,23 @@ class AppCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: margin,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(radius),
-        boxShadow: kSoftShadow,
-        border: border,
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(padding: padding, child: child),
+    return PressScale(
+      enabled: onTap != null,
+      child: Container(
+        margin: margin,
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(radius),
+          boxShadow: kSoftShadow,
+          border: border,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(padding: padding, child: child),
+          ),
         ),
       ),
     );
@@ -160,13 +168,19 @@ class RatingBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.star_rounded,
-              size: 15, color: green ? AppColors.success : AppColors.star),
+          Icon(
+            Icons.star_rounded,
+            size: 15,
+            color: green ? AppColors.success : AppColors.star,
+          ),
           const SizedBox(width: 4),
           Text(
             rating.toStringAsFixed(1),
             style: TextStyle(
-                fontSize: 13, fontWeight: FontWeight.w700, color: fg),
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: fg,
+            ),
           ),
         ],
       ),
@@ -188,7 +202,10 @@ class SectionHeader extends StatelessWidget {
         Text(
           title,
           style: TextStyle(
-              fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.text),
+            fontSize: 19,
+            fontWeight: FontWeight.w700,
+            color: AppColors.text,
+          ),
         ),
         if (actionLabel != null)
           GestureDetector(
@@ -196,9 +213,10 @@ class SectionHeader extends StatelessWidget {
             child: Text(
               actionLabel!,
               style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primaryLight),
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: AppColors.primaryLight,
+              ),
             ),
           ),
       ],
@@ -242,7 +260,8 @@ class FilterChipsRow extends StatelessWidget {
                 color: active ? AppColors.primary : Colors.white,
                 borderRadius: BorderRadius.circular(AppRadius.chip),
                 border: Border.all(
-                    color: active ? AppColors.primary : AppColors.border),
+                  color: active ? AppColors.primary : AppColors.border,
+                ),
               ),
               child: Text(
                 item,
@@ -354,7 +373,11 @@ class Pill extends StatelessWidget {
 
 /// Dark label used on top of photos (LUXURY, HERITAGE, CROWD FAVORITE ...).
 class OverlayTag extends StatelessWidget {
-  const OverlayTag(this.label, {super.key, this.color = const Color(0xCC1F1A0E)});
+  const OverlayTag(
+    this.label, {
+    super.key,
+    this.color = const Color(0xCC1F1A0E),
+  });
   final String label;
   final Color color;
 
@@ -529,9 +552,7 @@ void showAppSnack(BuildContext context, String message) {
         content: Text(message),
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppColors.primaryDark,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         margin: const EdgeInsets.all(16),
       ),
     );
