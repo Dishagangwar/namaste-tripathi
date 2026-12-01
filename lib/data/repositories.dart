@@ -51,8 +51,10 @@ class SignInResult {
   final bool isDemo;
 
   static const signedIn = SignInResult(SignInOutcome.signedIn);
-  static const demoSignedIn =
-      SignInResult(SignInOutcome.signedIn, isDemo: true);
+  static const demoSignedIn = SignInResult(
+    SignInOutcome.signedIn,
+    isDemo: true,
+  );
   static const cancelled = SignInResult(SignInOutcome.cancelled);
 
   factory SignInResult.failed(String message) =>

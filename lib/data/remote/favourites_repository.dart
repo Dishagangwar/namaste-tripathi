@@ -46,10 +46,11 @@ class FavouritesRepository implements FavouritesSource {
     try {
       // user_id is sent explicitly rather than left to the column default,
       // so the insert satisfies the RLS check even if that default changes.
-      await SupabaseService.client.from('favourites').upsert(
-        {'user_id': userId, 'item_type': itemType, 'item_id': itemId},
-        onConflict: 'user_id,item_type,item_id',
-      );
+      await SupabaseService.client.from('favourites').upsert({
+        'user_id': userId,
+        'item_type': itemType,
+        'item_id': itemId,
+      }, onConflict: 'user_id,item_type,item_id');
     } catch (error) {
       debugPrint('Supabase: favourite add failed — $error');
     }

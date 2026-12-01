@@ -68,131 +68,127 @@ Color colorFromHex(String? hex, [Color? fallbackColor]) {
 // ---------------------------------------------------------------- food
 
 MenuItem menuItemFromRow(Map<String, dynamic> row) => MenuItem(
-      id: str(row, 'id'),
-      name: str(row, 'name'),
-      description: str(row, 'description'),
-      price: dbl(row, 'price'),
-      image: str(row, 'image'),
-      category: str(row, 'category', 'Popular'),
-      isVeg: boolean(row, 'is_veg', true),
-    );
+  id: str(row, 'id'),
+  name: str(row, 'name'),
+  description: str(row, 'description'),
+  price: dbl(row, 'price'),
+  image: str(row, 'image'),
+  category: str(row, 'category', 'Popular'),
+  isVeg: boolean(row, 'is_veg', true),
+);
 
 Restaurant restaurantFromRow(
   Map<String, dynamic> row, {
   List<MenuItem> menu = const [],
-}) =>
-    Restaurant(
-      id: str(row, 'id'),
-      name: str(row, 'name'),
-      cuisine: str(row, 'cuisine'),
-      rating: dbl(row, 'rating'),
-      deliveryTime: str(row, 'delivery_time'),
-      costForTwo: integer(row, 'cost_for_two'),
-      image: str(row, 'image'),
-      tags: strList(row, 'tags'),
-      freeDelivery: boolean(row, 'free_delivery', true),
-      badge: strOrNull(row, 'badge'),
-      menu: menu,
-    );
+}) => Restaurant(
+  id: str(row, 'id'),
+  name: str(row, 'name'),
+  cuisine: str(row, 'cuisine'),
+  rating: dbl(row, 'rating'),
+  deliveryTime: str(row, 'delivery_time'),
+  costForTwo: integer(row, 'cost_for_two'),
+  image: str(row, 'image'),
+  tags: strList(row, 'tags'),
+  freeDelivery: boolean(row, 'free_delivery', true),
+  badge: strOrNull(row, 'badge'),
+  menu: menu,
+);
 
 Coupon couponFromRow(Map<String, dynamic> row) => Coupon(
-      str(row, 'code'),
-      str(row, 'description'),
-      dbl(row, 'flat'),
-      dbl(row, 'percent'),
-      dbl(row, 'min_order'),
-    );
+  str(row, 'code'),
+  str(row, 'description'),
+  dbl(row, 'flat'),
+  dbl(row, 'percent'),
+  dbl(row, 'min_order'),
+);
 
 // ---------------------------------------------------------------- hotels
 
 Hotel hotelFromRow(Map<String, dynamic> row) => Hotel(
-      id: str(row, 'id'),
-      name: str(row, 'name'),
-      category: str(row, 'category', 'Luxury'),
-      rating: dbl(row, 'rating'),
-      reviews: integer(row, 'reviews'),
-      location: str(row, 'location'),
-      distance: str(row, 'distance'),
-      pricePerNight: integer(row, 'price_per_night'),
-      image: str(row, 'image'),
-      gallery: strList(row, 'gallery'),
-      amenities: strList(row, 'amenities'),
-      tagline: str(row, 'tagline'),
-      description: str(row, 'description'),
-      discountPercent: integer(row, 'discount_percent'),
-    );
+  id: str(row, 'id'),
+  name: str(row, 'name'),
+  category: str(row, 'category', 'Luxury'),
+  rating: dbl(row, 'rating'),
+  reviews: integer(row, 'reviews'),
+  location: str(row, 'location'),
+  distance: str(row, 'distance'),
+  pricePerNight: integer(row, 'price_per_night'),
+  image: str(row, 'image'),
+  gallery: strList(row, 'gallery'),
+  amenities: strList(row, 'amenities'),
+  tagline: str(row, 'tagline'),
+  description: str(row, 'description'),
+  discountPercent: integer(row, 'discount_percent'),
+);
 
 // ---------------------------------------------------------------- real estate
 
 Property propertyFromRow(Map<String, dynamic> row) => Property(
-      id: str(row, 'id'),
-      name: str(row, 'name'),
-      location: str(row, 'location'),
-      price: integer(row, 'price'),
-      beds: integer(row, 'beds'),
-      baths: integer(row, 'baths'),
-      area: integer(row, 'area'),
-      image: str(row, 'image'),
-      gallery: strList(row, 'gallery'),
-      tags: strList(row, 'tags'),
-      description: str(row, 'description'),
-      forRent: boolean(row, 'for_rent'),
-      monthlyRent: integer(row, 'monthly_rent'),
-      configuration: str(row, 'configuration'),
-    );
+  id: str(row, 'id'),
+  name: str(row, 'name'),
+  location: str(row, 'location'),
+  price: integer(row, 'price'),
+  beds: integer(row, 'beds'),
+  baths: integer(row, 'baths'),
+  area: integer(row, 'area'),
+  image: str(row, 'image'),
+  gallery: strList(row, 'gallery'),
+  tags: strList(row, 'tags'),
+  description: str(row, 'description'),
+  forRent: boolean(row, 'for_rent'),
+  monthlyRent: integer(row, 'monthly_rent'),
+  configuration: str(row, 'configuration'),
+);
 
 // ---------------------------------------------------------------- providers
 
-Expertise expertiseFromRow(Map<String, dynamic> row) => Expertise(
-      str(row, 'label'),
-      iconFromName(strOrNull(row, 'icon')),
-    );
+Expertise expertiseFromRow(Map<String, dynamic> row) =>
+    Expertise(str(row, 'label'), iconFromName(strOrNull(row, 'icon')));
 
 Review reviewFromRow(Map<String, dynamic> row) => Review(
-      str(row, 'author'),
-      str(row, 'when_label'),
-      dbl(row, 'rating', 5),
-      str(row, 'body'),
-    );
+  str(row, 'author'),
+  str(row, 'when_label'),
+  dbl(row, 'rating', 5),
+  str(row, 'body'),
+);
 
 ServicePro providerFromRow(
   Map<String, dynamic> row, {
   List<Expertise> expertise = const [],
   List<Review> testimonials = const [],
-}) =>
-    ServicePro(
-      id: str(row, 'id'),
-      name: str(row, 'name'),
-      profession: str(row, 'profession'),
-      category: str(row, 'category'),
-      professionColor: colorFromHex(strOrNull(row, 'profession_color')),
-      rating: dbl(row, 'rating'),
-      reviews: integer(row, 'reviews'),
-      years: integer(row, 'years'),
-      distance: dbl(row, 'distance'),
-      photo: str(row, 'photo'),
-      about: str(row, 'about'),
-      expertise: expertise,
-      email: str(row, 'email'),
-      phone: str(row, 'phone'),
-      office: str(row, 'office'),
-      operatingArea: str(row, 'operating_area'),
-      testimonials: testimonials,
-    );
+}) => ServicePro(
+  id: str(row, 'id'),
+  name: str(row, 'name'),
+  profession: str(row, 'profession'),
+  category: str(row, 'category'),
+  professionColor: colorFromHex(strOrNull(row, 'profession_color')),
+  rating: dbl(row, 'rating'),
+  reviews: integer(row, 'reviews'),
+  years: integer(row, 'years'),
+  distance: dbl(row, 'distance'),
+  photo: str(row, 'photo'),
+  about: str(row, 'about'),
+  expertise: expertise,
+  email: str(row, 'email'),
+  phone: str(row, 'phone'),
+  office: str(row, 'office'),
+  operatingArea: str(row, 'operating_area'),
+  testimonials: testimonials,
+);
 
 // ---------------------------------------------------------------- offers
 
 Offer offerFromRow(Map<String, dynamic> row) => Offer(
-      code: str(row, 'code'),
-      title: str(row, 'title'),
-      subtitle: str(row, 'subtitle'),
-      image: str(row, 'image'),
-      colors: [
-        colorFromHex(strOrNull(row, 'color_start')),
-        colorFromHex(strOrNull(row, 'color_end'), AppColors.primaryLight),
-      ],
-      validTill: str(row, 'valid_till'),
-    );
+  code: str(row, 'code'),
+  title: str(row, 'title'),
+  subtitle: str(row, 'subtitle'),
+  image: str(row, 'image'),
+  colors: [
+    colorFromHex(strOrNull(row, 'color_start')),
+    colorFromHex(strOrNull(row, 'color_end'), AppColors.primaryLight),
+  ],
+  validTill: str(row, 'valid_till'),
+);
 
 // ---------------------------------------------------------------- bookings
 
@@ -203,29 +199,29 @@ const _statusNames = <String, BookingStatus>{
 };
 
 Booking bookingFromRow(Map<String, dynamic> row) => Booking(
-      id: str(row, 'id'),
-      title: str(row, 'title'),
-      subtitle: str(row, 'subtitle'),
-      kind: str(row, 'kind'),
-      when: str(row, 'when_label'),
-      status: _statusNames[str(row, 'status')] ?? BookingStatus.confirmed,
-      image: str(row, 'image'),
-      location: strOrNull(row, 'location'),
-      reference: strOrNull(row, 'reference'),
-    );
+  id: str(row, 'id'),
+  title: str(row, 'title'),
+  subtitle: str(row, 'subtitle'),
+  kind: str(row, 'kind'),
+  when: str(row, 'when_label'),
+  status: _statusNames[str(row, 'status')] ?? BookingStatus.confirmed,
+  image: str(row, 'image'),
+  location: strOrNull(row, 'location'),
+  reference: strOrNull(row, 'reference'),
+);
 
 /// The insert payload for a booking. `id` and `user_id` are left to the
 /// database, which fills them from `gen_random_uuid()` and `auth.uid()`.
 Map<String, dynamic> bookingToRow(Booking booking) => {
-      'title': booking.title,
-      'subtitle': booking.subtitle,
-      'kind': booking.kind,
-      'when_label': booking.when,
-      'status': booking.status.name,
-      'image': booking.image,
-      'location': booking.location,
-      'reference': booking.reference,
-    };
+  'title': booking.title,
+  'subtitle': booking.subtitle,
+  'kind': booking.kind,
+  'when_label': booking.when,
+  'status': booking.status.name,
+  'image': booking.image,
+  'location': booking.location,
+  'reference': booking.reference,
+};
 
 // ---------------------------------------------------------------- orders
 
@@ -240,65 +236,65 @@ const _orderStatusNames = <String, OrderStatus>{
 /// `onTheWay` is `on_the_way` on the wire, so the enum name cannot be used
 /// directly in either direction.
 String orderStatusToWire(OrderStatus status) => switch (status) {
-      OrderStatus.placed => 'placed',
-      OrderStatus.preparing => 'preparing',
-      OrderStatus.onTheWay => 'on_the_way',
-      OrderStatus.delivered => 'delivered',
-      OrderStatus.cancelled => 'cancelled',
-    };
+  OrderStatus.placed => 'placed',
+  OrderStatus.preparing => 'preparing',
+  OrderStatus.onTheWay => 'on_the_way',
+  OrderStatus.delivered => 'delivered',
+  OrderStatus.cancelled => 'cancelled',
+};
 
 OrderLine orderLineFromRow(Map<String, dynamic> row) => OrderLine(
-      itemId: str(row, 'item_id'),
-      name: str(row, 'name'),
-      quantity: integer(row, 'quantity', 1),
-      price: dbl(row, 'price'),
-    );
+  itemId: str(row, 'item_id'),
+  name: str(row, 'name'),
+  quantity: integer(row, 'quantity', 1),
+  price: dbl(row, 'price'),
+);
 
 Map<String, dynamic> orderLineToRow(OrderLine line) => {
-      'item_id': line.itemId,
-      'name': line.name,
-      'quantity': line.quantity,
-      'price': line.price,
-    };
+  'item_id': line.itemId,
+  'name': line.name,
+  'quantity': line.quantity,
+  'price': line.price,
+};
 
 FoodOrder orderFromRow(Map<String, dynamic> row) => FoodOrder(
-      id: str(row, 'id'),
-      restaurantId: str(row, 'restaurant_id'),
-      restaurantName: str(row, 'restaurant_name'),
-      image: str(row, 'image'),
-      lines: [
-        for (final line in (row['lines'] as List? ?? const []))
-          if (line is Map) orderLineFromRow(Map<String, dynamic>.from(line)),
-      ],
-      subtotal: dbl(row, 'subtotal'),
-      deliveryFee: dbl(row, 'delivery_fee'),
-      taxes: dbl(row, 'taxes'),
-      discount: dbl(row, 'discount'),
-      total: dbl(row, 'total'),
-      paymentMethod: str(row, 'payment_method', 'gpay'),
-      couponCode: strOrNull(row, 'coupon_code'),
-      instructions: strList(row, 'instructions'),
-      status: _orderStatusNames[str(row, 'status')] ?? OrderStatus.placed,
-      reference: strOrNull(row, 'reference'),
-      placedAt: DateTime.tryParse(str(row, 'created_at')),
-    );
+  id: str(row, 'id'),
+  restaurantId: str(row, 'restaurant_id'),
+  restaurantName: str(row, 'restaurant_name'),
+  image: str(row, 'image'),
+  lines: [
+    for (final line in (row['lines'] as List? ?? const []))
+      if (line is Map) orderLineFromRow(Map<String, dynamic>.from(line)),
+  ],
+  subtotal: dbl(row, 'subtotal'),
+  deliveryFee: dbl(row, 'delivery_fee'),
+  taxes: dbl(row, 'taxes'),
+  discount: dbl(row, 'discount'),
+  total: dbl(row, 'total'),
+  paymentMethod: str(row, 'payment_method', 'gpay'),
+  couponCode: strOrNull(row, 'coupon_code'),
+  instructions: strList(row, 'instructions'),
+  status: _orderStatusNames[str(row, 'status')] ?? OrderStatus.placed,
+  reference: strOrNull(row, 'reference'),
+  placedAt: DateTime.tryParse(str(row, 'created_at')),
+);
 
 /// The insert payload. `id` is the server's to assign, so it is not sent.
 Map<String, dynamic> orderToRow(FoodOrder order) => {
-      'restaurant_id': order.restaurantId,
-      'restaurant_name': order.restaurantName,
-      'image': order.image,
-      'lines': order.lines.map(orderLineToRow).toList(),
-      'subtotal': order.subtotal,
-      'delivery_fee': order.deliveryFee,
-      'taxes': order.taxes,
-      'discount': order.discount,
-      'total': order.total,
-      'payment_method': order.paymentMethod,
-      'coupon_code': order.couponCode,
-      'instructions': order.instructions,
-      'status': orderStatusToWire(order.status),
-    };
+  'restaurant_id': order.restaurantId,
+  'restaurant_name': order.restaurantName,
+  'image': order.image,
+  'lines': order.lines.map(orderLineToRow).toList(),
+  'subtotal': order.subtotal,
+  'delivery_fee': order.deliveryFee,
+  'taxes': order.taxes,
+  'discount': order.discount,
+  'total': order.total,
+  'payment_method': order.paymentMethod,
+  'coupon_code': order.couponCode,
+  'instructions': order.instructions,
+  'status': orderStatusToWire(order.status),
+};
 
 // ---------------------------------------------------------------- rides
 
@@ -310,53 +306,53 @@ const _rideStatusNames = <String, RideStatus>{
 };
 
 RideOption rideOptionFromRow(Map<String, dynamic> row) => RideOption(
-      id: str(row, 'id'),
-      title: str(row, 'title'),
-      subtitle: str(row, 'subtitle'),
-      icon: iconFromName(strOrNull(row, 'icon')),
-      color: colorFromHex(strOrNull(row, 'color')),
-      eta: str(row, 'eta'),
-      pricePerKm: integer(row, 'price_per_km', 10),
-    );
+  id: str(row, 'id'),
+  title: str(row, 'title'),
+  subtitle: str(row, 'subtitle'),
+  icon: iconFromName(strOrNull(row, 'icon')),
+  color: colorFromHex(strOrNull(row, 'color')),
+  eta: str(row, 'eta'),
+  pricePerKm: integer(row, 'price_per_km', 10),
+);
 
 Ride rideFromRow(Map<String, dynamic> row) => Ride(
-      id: str(row, 'id'),
-      optionId: str(row, 'option_id'),
-      rideType: str(row, 'ride_type'),
-      fromAddress: str(row, 'from_address'),
-      toAddress: str(row, 'to_address'),
-      distanceKm: dbl(row, 'distance_km'),
-      fare: integer(row, 'fare'),
-      eta: str(row, 'eta'),
-      status: _rideStatusNames[str(row, 'status')] ?? RideStatus.searching,
-      reference: strOrNull(row, 'reference'),
-    );
+  id: str(row, 'id'),
+  optionId: str(row, 'option_id'),
+  rideType: str(row, 'ride_type'),
+  fromAddress: str(row, 'from_address'),
+  toAddress: str(row, 'to_address'),
+  distanceKm: dbl(row, 'distance_km'),
+  fare: integer(row, 'fare'),
+  eta: str(row, 'eta'),
+  status: _rideStatusNames[str(row, 'status')] ?? RideStatus.searching,
+  reference: strOrNull(row, 'reference'),
+);
 
 Map<String, dynamic> rideToRow(Ride ride) => {
-      'option_id': ride.optionId,
-      'ride_type': ride.rideType,
-      'from_address': ride.fromAddress,
-      'to_address': ride.toAddress,
-      'distance_km': ride.distanceKm,
-      'fare': ride.fare,
-      'eta': ride.eta,
-      'status': ride.status.name,
-    };
+  'option_id': ride.optionId,
+  'ride_type': ride.rideType,
+  'from_address': ride.fromAddress,
+  'to_address': ride.toAddress,
+  'distance_km': ride.distanceKm,
+  'fare': ride.fare,
+  'eta': ride.eta,
+  'status': ride.status.name,
+};
 
 // ---------------------------------------------------------------- config
 
 ServiceCategory categoryFromRow(Map<String, dynamic> row) => ServiceCategory(
-      str(row, 'id'),
-      str(row, 'label'),
-      iconFromName(strOrNull(row, 'icon')),
-    );
+  str(row, 'id'),
+  str(row, 'label'),
+  iconFromName(strOrNull(row, 'icon')),
+);
 
 SavedPlace savedPlaceFromRow(Map<String, dynamic> row) => SavedPlace(
-      id: str(row, 'id'),
-      icon: iconFromName(strOrNull(row, 'icon')),
-      label: str(row, 'label'),
-      address: str(row, 'address'),
-    );
+  id: str(row, 'id'),
+  icon: iconFromName(strOrNull(row, 'icon')),
+  label: str(row, 'label'),
+  address: str(row, 'address'),
+);
 
 /// Parses the whole `/config` payload, falling back field by field to the
 /// bundled taxonomy so a backend that serves only part of it still works.

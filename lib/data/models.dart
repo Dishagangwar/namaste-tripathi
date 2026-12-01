@@ -69,7 +69,13 @@ class CartLine {
 }
 
 class Coupon {
-  const Coupon(this.code, this.description, this.flat, this.percent, this.minOrder);
+  const Coupon(
+    this.code,
+    this.description,
+    this.flat,
+    this.percent,
+    this.minOrder,
+  );
   final String code;
   final String description;
   final double flat;
@@ -308,17 +314,17 @@ class Ride {
   final String? reference;
 
   Ride copyWith({String? id, RideStatus? status, String? reference}) => Ride(
-        id: id ?? this.id,
-        optionId: optionId,
-        rideType: rideType,
-        fromAddress: fromAddress,
-        toAddress: toAddress,
-        distanceKm: distanceKm,
-        fare: fare,
-        eta: eta,
-        status: status ?? this.status,
-        reference: reference ?? this.reference,
-      );
+    id: id ?? this.id,
+    optionId: optionId,
+    rideType: rideType,
+    fromAddress: fromAddress,
+    toAddress: toAddress,
+    distanceKm: distanceKm,
+    fare: fare,
+    eta: eta,
+    status: status ?? this.status,
+    reference: reference ?? this.reference,
+  );
 }
 
 // ---------------------------------------------------------------- orders
@@ -458,6 +464,5 @@ class AppConfig {
 
   /// Falls back to 'All' alone so a screen whose group is missing still has a
   /// usable chip row rather than an empty strip.
-  List<String> filtersFor(String group) =>
-      filters[group] ?? const ['All'];
+  List<String> filtersFor(String group) => filters[group] ?? const ['All'];
 }

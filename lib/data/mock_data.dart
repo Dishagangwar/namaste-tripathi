@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'images.dart';
 import 'models.dart';
 
@@ -10,8 +11,11 @@ const kCategories = <ServiceCategory>[
   ServiceCategory('bike', 'Bike Taxi', Icons.two_wheeler_rounded),
 ];
 
-const kWideCategory =
-    ServiceCategory('providers', 'Service Providers', Icons.handyman_rounded);
+const kWideCategory = ServiceCategory(
+  'providers',
+  'Service Providers',
+  Icons.handyman_rounded,
+);
 
 // ---------------------------------------------------------------- food
 const kCuisineFilters = [

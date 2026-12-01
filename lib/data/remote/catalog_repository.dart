@@ -22,13 +22,13 @@ class CatalogData {
   /// The catalogue bundled with the app, used until Supabase answers and
   /// whenever it cannot be reached.
   CatalogData.bundled()
-      : restaurants = kRestaurants,
-        hotels = kHotels,
-        properties = kProperties,
-        providers = kProviders,
-        offers = kOffers,
-        coupons = kCoupons,
-        fromRemote = false;
+    : restaurants = kRestaurants,
+      hotels = kHotels,
+      properties = kProperties,
+      providers = kProviders,
+      offers = kOffers,
+      coupons = kCoupons,
+      fromRemote = false;
 
   final List<Restaurant> restaurants;
   final List<Hotel> hotels;

@@ -25,12 +25,18 @@ class ConfigRepository implements ConfigSource {
       // `order` defaults to DESCENDING in supabase-dart, so `ascending: true`
       // is load-bearing on every one of these.
       final results = await Future.wait([
-        client.from('service_categories').select().order('sort_order',
-            ascending: true),
-        client.from('saved_places').select().order('sort_order',
-            ascending: true),
-        client.from('ride_options').select().order('sort_order',
-            ascending: true),
+        client
+            .from('service_categories')
+            .select()
+            .order('sort_order', ascending: true),
+        client
+            .from('saved_places')
+            .select()
+            .order('sort_order', ascending: true),
+        client
+            .from('ride_options')
+            .select()
+            .order('sort_order', ascending: true),
         client
             .from('filter_options')
             .select('group_key, label')
@@ -56,9 +62,15 @@ class ConfigRepository implements ConfigSource {
       // Rebuilt into the wire shape `/config` serves so one parser covers
       // both backends.
       return appConfigFromRow({
-        'categories': [for (final row in results[0]) Map<String, dynamic>.from(row as Map)],
-        'saved_places': [for (final row in results[1]) Map<String, dynamic>.from(row as Map)],
-        'ride_options': [for (final row in results[2]) Map<String, dynamic>.from(row as Map)],
+        'categories': [
+          for (final row in results[0]) Map<String, dynamic>.from(row as Map),
+        ],
+        'saved_places': [
+          for (final row in results[1]) Map<String, dynamic>.from(row as Map),
+        ],
+        'ride_options': [
+          for (final row in results[2]) Map<String, dynamic>.from(row as Map),
+        ],
         'filters': filters,
         'traveler_tip': settings['traveler_tip'],
       }, kBundledConfig);

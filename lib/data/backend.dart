@@ -70,7 +70,7 @@ class Backend {
       return SupabaseService.isReady
           ? 'Supabase: pinned by BACKEND=supabase'
           : 'BACKEND=supabase, but it did not start — '
-              '${SupabaseConfig.diagnosis}';
+                '${SupabaseConfig.diagnosis}';
     }
 
     // No BACKEND define at all, which by itself means the dart-defines are

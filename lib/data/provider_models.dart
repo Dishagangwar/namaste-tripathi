@@ -27,18 +27,17 @@ class JobRequest {
   /// Set when the job is marked complete; earnings are counted from it.
   final DateTime? completedAt;
 
-  JobRequest copyWith({JobStatus? status, DateTime? completedAt}) =>
-      JobRequest(
-        id: id,
-        customer: customer,
-        service: service,
-        scheduledFor: scheduledFor,
-        address: address,
-        amount: amount,
-        notes: notes,
-        status: status ?? this.status,
-        completedAt: completedAt ?? this.completedAt,
-      );
+  JobRequest copyWith({JobStatus? status, DateTime? completedAt}) => JobRequest(
+    id: id,
+    customer: customer,
+    service: service,
+    scheduledFor: scheduledFor,
+    address: address,
+    amount: amount,
+    notes: notes,
+    status: status ?? this.status,
+    completedAt: completedAt ?? this.completedAt,
+  );
 
   bool get isOpen =>
       status == JobStatus.accepted || status == JobStatus.inProgress;
@@ -65,14 +64,13 @@ class OfferedService {
     double? price,
     int? minutes,
     bool? active,
-  }) =>
-      OfferedService(
-        id: id,
-        name: name ?? this.name,
-        price: price ?? this.price,
-        minutes: minutes ?? this.minutes,
-        active: active ?? this.active,
-      );
+  }) => OfferedService(
+    id: id,
+    name: name ?? this.name,
+    price: price ?? this.price,
+    minutes: minutes ?? this.minutes,
+    active: active ?? this.active,
+  );
 }
 
 /// A customer's review of the provider.
@@ -109,11 +107,10 @@ class BusinessProfile {
     String? category,
     String? about,
     String? area,
-  }) =>
-      BusinessProfile(
-        businessName: businessName ?? this.businessName,
-        category: category ?? this.category,
-        about: about ?? this.about,
-        area: area ?? this.area,
-      );
+  }) => BusinessProfile(
+    businessName: businessName ?? this.businessName,
+    category: category ?? this.category,
+    about: about ?? this.about,
+    area: area ?? this.area,
+  );
 }
