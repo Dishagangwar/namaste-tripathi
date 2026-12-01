@@ -6,6 +6,7 @@ import '../../bloc/config/config_bloc.dart';
 import '../../bloc/preferences/preferences_cubit.dart';
 import '../../bloc/session/session_bloc.dart';
 
+import '../../core/motion.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
@@ -144,10 +145,7 @@ class _TopBar extends StatelessWidget {
                 ),
                 subtitle: Text(
                   place.address,
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    color: AppColors.muted,
-                  ),
+                  style: TextStyle(fontSize: 12.5, color: AppColors.muted),
                 ),
                 onTap: () {
                   context.read<SessionBloc>().add(
@@ -169,10 +167,7 @@ class _TopBar extends StatelessWidget {
                 ),
                 subtitle: Text(
                   a.address,
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    color: AppColors.muted,
-                  ),
+                  style: TextStyle(fontSize: 12.5, color: AppColors.muted),
                 ),
                 onTap: () {
                   context.read<SessionBloc>().add(
@@ -424,45 +419,51 @@ class _CategoryGrid extends StatelessWidget {
           crossAxisSpacing: 14,
           childAspectRatio: 1.22,
           children: [
-            for (final c in config.categories)
-              AppCard(
-                onTap: () => onOpen(c.id),
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SoftIconBox(c.icon),
-                    const SizedBox(height: 12),
-                    Text(
-                      c.label,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w600,
+            for (final (i, c) in config.categories.indexed)
+              FadeSlideIn(
+                index: i,
+                child: AppCard(
+                  onTap: () => onOpen(c.id),
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SoftIconBox(c.icon),
+                      const SizedBox(height: 12),
+                      Text(
+                        c.label,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
           ],
         ),
         const SizedBox(height: 14),
-        AppCard(
-          onTap: () => onOpen(config.wideCategory.id),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SoftIconBox(config.wideCategory.icon, size: 44, iconSize: 21),
-              const SizedBox(width: 16),
-              Text(
-                config.wideCategory.label,
-                style: const TextStyle(
-                  fontSize: 15.5,
-                  fontWeight: FontWeight.w700,
+        FadeSlideIn(
+          index: config.categories.length,
+          child: AppCard(
+            onTap: () => onOpen(config.wideCategory.id),
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SoftIconBox(config.wideCategory.icon, size: 44, iconSize: 21),
+                const SizedBox(width: 16),
+                Text(
+                  config.wideCategory.label,
+                  style: const TextStyle(
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ],
@@ -503,7 +504,8 @@ class _Carousel extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             itemCount: children.length,
             separatorBuilder: (_, _) => const SizedBox(width: 14),
-            itemBuilder: (_, i) => children[i],
+            itemBuilder: (_, i) =>
+                FadeSlideIn(index: i, offset: 14, child: children[i]),
           ),
         ),
       ],
@@ -553,10 +555,7 @@ class _RestaurantMini extends StatelessWidget {
                     restaurant.cuisine,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      color: AppColors.muted,
-                    ),
+                    style: TextStyle(fontSize: 11.5, color: AppColors.muted),
                   ),
                   const SizedBox(height: 7),
                   Row(
@@ -633,10 +632,7 @@ class _HotelMini extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     hotel.location,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      color: AppColors.muted,
-                    ),
+                    style: TextStyle(fontSize: 11.5, color: AppColors.muted),
                   ),
                   const SizedBox(height: 7),
                   Text(
@@ -714,10 +710,7 @@ class _PropertyMini extends StatelessWidget {
                     '${property.location} • ${property.beds} Beds',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      color: AppColors.muted,
-                    ),
+                    style: TextStyle(fontSize: 11.5, color: AppColors.muted),
                   ),
                   const SizedBox(height: 8),
                   if (property.tags.contains('Premium')) const Pill('Premium'),
@@ -784,10 +777,7 @@ class _RentalStrip extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     property.configuration,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: AppColors.muted,
-                    ),
+                    style: TextStyle(fontSize: 12, color: AppColors.muted),
                   ),
                   const SizedBox(height: 5),
                   Text(
