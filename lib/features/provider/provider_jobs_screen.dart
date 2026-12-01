@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/provider/provider_cubit.dart';
+import '../../core/motion.dart';
 import '../../core/theme.dart';
 import '../../data/provider_models.dart';
 import 'job_card.dart';
@@ -12,8 +13,9 @@ class ProviderJobsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.watch<ProviderCubit>().state;
-    final declined =
-        p.jobs.where((j) => j.status == JobStatus.declined).toList();
+    final declined = p.jobs
+        .where((j) => j.status == JobStatus.declined)
+        .toList();
 
     return DefaultTabController(
       length: 3,
@@ -25,9 +27,10 @@ class ProviderJobsScreen extends StatelessWidget {
               padding: EdgeInsets.fromLTRB(16, 16, 16, 6),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Text('Jobs',
-                    style: TextStyle(
-                        fontSize: 24, fontWeight: FontWeight.w800)),
+                child: Text(
+                  'Jobs',
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+                ),
               ),
             ),
             TabBar(
@@ -44,10 +47,15 @@ class ProviderJobsScreen extends StatelessWidget {
               child: TabBarView(
                 children: [
                   _JobList(p.requests, 'No new requests right now.'),
-                  _JobList(p.openJobs, 'No active jobs. Accept a request to '
-                      'get started.'),
-                  _JobList([...p.completed, ...declined],
-                      'Finished jobs will appear here.'),
+                  _JobList(
+                    p.openJobs,
+                    'No active jobs. Accept a request to '
+                    'get started.',
+                  ),
+                  _JobList([
+                    ...p.completed,
+                    ...declined,
+                  ], 'Finished jobs will appear here.'),
                 ],
               ),
             ),
@@ -69,9 +77,11 @@ class _JobList extends StatelessWidget {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
-          child: Text(emptyText,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.muted)),
+          child: Text(
+            emptyText,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: AppColors.muted),
+          ),
         ),
       );
     }
@@ -79,7 +89,10 @@ class _JobList extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
       itemCount: jobs.length,
       separatorBuilder: (_, _) => const SizedBox(height: 12),
-      itemBuilder: (_, i) => JobCard(job: jobs[i]),
+      itemBuilder: (_, i) => FadeSlideIn(
+        index: i,
+        child: JobCard(job: jobs[i]),
+      ),
     );
   }
 }
