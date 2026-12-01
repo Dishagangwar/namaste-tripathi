@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/config/config_bloc.dart';
 import '../../core/theme.dart';
+import '../../core/motion.dart';
 import '../../core/widgets.dart';
 import '../biketaxi/bike_taxi_screen.dart';
 import '../food/food_list_screen.dart';
@@ -62,36 +63,42 @@ class _ServicesHub extends StatelessWidget {
             style: TextStyle(fontSize: 14, color: AppColors.muted),
           ),
           const SizedBox(height: 22),
-          for (final c in all) ...[
-            AppCard(
-              onTap: () => shell.openModule(c.id),
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  SoftIconBox(c.icon, size: 48, iconSize: 23),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          c.label,
-                          style: const TextStyle(
-                              fontSize: 15.5, fontWeight: FontWeight.w700),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          _blurbs[c.id] ?? '',
-                          style: TextStyle(
-                              fontSize: 12.5, color: AppColors.muted),
-                        ),
-                      ],
+          for (final (i, c) in all.indexed) ...[
+            FadeSlideIn(
+              index: i,
+              child: AppCard(
+                onTap: () => shell.openModule(c.id),
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    SoftIconBox(c.icon, size: 48, iconSize: 23),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            c.label,
+                            style: const TextStyle(
+                              fontSize: 15.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            _blurbs[c.id] ?? '',
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              color: AppColors.muted,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  Icon(Icons.chevron_right_rounded,
-                      color: AppColors.faint),
-                ],
+                    Icon(Icons.chevron_right_rounded, color: AppColors.faint),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 14),
@@ -138,8 +145,7 @@ class ModuleHeader extends StatelessWidget {
           ),
           Expanded(
             child: Align(
-              alignment:
-                  centerTitle ? Alignment.center : Alignment.centerLeft,
+              alignment: centerTitle ? Alignment.center : Alignment.centerLeft,
               child: Text(
                 title,
                 style: TextStyle(
