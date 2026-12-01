@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../bloc/catalog/catalog_bloc.dart';
 import '../../bloc/config/config_bloc.dart';
 import '../../core/theme.dart';
+import '../../core/motion.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../shell/services_tab.dart';
@@ -23,10 +24,12 @@ class _ProvidersListScreenState extends State<ProvidersListScreen> {
 
   List<ServicePro> _resultsFrom(List<ServicePro> providers) => providers
       .where((p) => _filter == 'All Services' || p.category == _filter)
-      .where((p) =>
-          _query.isEmpty ||
-          p.name.toLowerCase().contains(_query.toLowerCase()) ||
-          p.profession.toLowerCase().contains(_query.toLowerCase()))
+      .where(
+        (p) =>
+            _query.isEmpty ||
+            p.name.toLowerCase().contains(_query.toLowerCase()) ||
+            p.profession.toLowerCase().contains(_query.toLowerCase()),
+      )
       .toList();
 
   @override
@@ -46,7 +49,9 @@ class _ProvidersListScreenState extends State<ProvidersListScreen> {
             ),
           ),
           FilterChipsRow(
-            items: context.watch<ConfigBloc>().state.filtersFor(FilterGroup.provider),
+            items: context.watch<ConfigBloc>().state.filtersFor(
+              FilterGroup.provider,
+            ),
             selected: _filter,
             onSelected: (v) => setState(() => _filter = v),
           ),
@@ -54,14 +59,19 @@ class _ProvidersListScreenState extends State<ProvidersListScreen> {
           Expanded(
             child: results.isEmpty
                 ? Center(
-                    child: Text('No professionals here yet.',
-                        style: TextStyle(color: AppColors.muted)),
+                    child: Text(
+                      'No professionals here yet.',
+                      style: TextStyle(color: AppColors.muted),
+                    ),
                   )
                 : ListView.separated(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                     itemCount: results.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 14),
-                    itemBuilder: (_, i) => ProviderCard(pro: results[i]),
+                    itemBuilder: (_, i) => FadeSlideIn(
+                      index: i,
+                      child: ProviderCard(pro: results[i]),
+                    ),
                   ),
           ),
         ],
@@ -101,18 +111,25 @@ class ProviderCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            fontSize: 17, fontWeight: FontWeight.w700),
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                     Row(
                       children: [
-                        const Icon(Icons.star_rounded,
-                            size: 16, color: AppColors.star),
+                        const Icon(
+                          Icons.star_rounded,
+                          size: 16,
+                          color: AppColors.star,
+                        ),
                         const SizedBox(width: 3),
                         Text(
                           pro.rating.toStringAsFixed(1),
                           style: const TextStyle(
-                              fontSize: 14, fontWeight: FontWeight.w700),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ],
                     ),
@@ -129,11 +146,15 @@ class ProviderCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-                IconLabel(Icons.work_outline_rounded,
-                    '${pro.years} Years Experience'),
+                IconLabel(
+                  Icons.work_outline_rounded,
+                  '${pro.years} Years Experience',
+                ),
                 const SizedBox(height: 5),
-                IconLabel(Icons.location_on_outlined,
-                    '${pro.distance} miles away'),
+                IconLabel(
+                  Icons.location_on_outlined,
+                  '${pro.distance} miles away',
+                ),
                 const SizedBox(height: 12),
                 FilledButton(
                   onPressed: () => _open(context),
@@ -143,8 +164,10 @@ class ProviderCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  child: const Text('View Details',
-                      style: TextStyle(fontSize: 14)),
+                  child: const Text(
+                    'View Details',
+                    style: TextStyle(fontSize: 14),
+                  ),
                 ),
               ],
             ),
@@ -155,8 +178,9 @@ class ProviderCard extends StatelessWidget {
   }
 
   void _open(BuildContext context) {
-    Navigator.of(context, rootNavigator: true).push(
-      MaterialPageRoute(builder: (_) => ProviderDetailScreen(pro: pro)),
-    );
+    Navigator.of(
+      context,
+      rootNavigator: true,
+    ).push(MaterialPageRoute(builder: (_) => ProviderDetailScreen(pro: pro)));
   }
 }
