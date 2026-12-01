@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../bloc/bookings/bookings_bloc.dart';
 import '../../bloc/config/config_bloc.dart';
 import '../../core/theme.dart';
+import '../../core/motion.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 
@@ -52,8 +53,11 @@ class _BookingsScreenState extends State<BookingsScreen> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
                 children: [
-                  for (final b in bookings) ...[
-                    _BookingCard(booking: b),
+                  for (final (i, b) in bookings.indexed) ...[
+                    FadeSlideIn(
+                      index: i,
+                      child: _BookingCard(booking: b),
+                    ),
                     const SizedBox(height: 16),
                   ],
                   Container(
@@ -72,25 +76,32 @@ class _BookingsScreenState extends State<BookingsScreen> {
                             color: Colors.white,
                             shape: BoxShape.circle,
                           ),
-                          child: Icon(Icons.lightbulb_outline_rounded,
-                              size: 21, color: AppColors.primary),
+                          child: Icon(
+                            Icons.lightbulb_outline_rounded,
+                            size: 21,
+                            color: AppColors.primary,
+                          ),
                         ),
                         const SizedBox(width: 14),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text('Traveler Tip',
-                                  style: TextStyle(
-                                      fontSize: 15.5,
-                                      fontWeight: FontWeight.w700)),
+                              const Text(
+                                'Traveler Tip',
+                                style: TextStyle(
+                                  fontSize: 15.5,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
                               const SizedBox(height: 7),
                               Text(
                                 context.watch<ConfigBloc>().state.travelerTip,
                                 style: TextStyle(
-                                    fontSize: 13,
-                                    color: AppColors.muted,
-                                    height: 1.6),
+                                  fontSize: 13,
+                                  color: AppColors.muted,
+                                  height: 1.6,
+                                ),
                               ),
                             ],
                           ),
@@ -113,22 +124,18 @@ class _BookingCard extends StatelessWidget {
   final Booking booking;
 
   (String, Color, Color) get _status => switch (booking.status) {
-        BookingStatus.confirmed => (
-            'Confirmed',
-            Colors.white,
-            AppColors.text,
-          ),
-        BookingStatus.processing => (
-            'Processing',
-            AppColors.primaryLight,
-            Colors.white,
-          ),
-        BookingStatus.completed => (
-            'Completed',
-            AppColors.successBg,
-            AppColors.success,
-          ),
-      };
+    BookingStatus.confirmed => ('Confirmed', Colors.white, AppColors.text),
+    BookingStatus.processing => (
+      'Processing',
+      AppColors.primaryLight,
+      Colors.white,
+    ),
+    BookingStatus.completed => (
+      'Completed',
+      AppColors.successBg,
+      AppColors.success,
+    ),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -136,8 +143,8 @@ class _BookingCard extends StatelessWidget {
 
     return AppCard(
       padding: EdgeInsets.zero,
-      onTap: () => showAppSnack(
-          context, '${booking.title} — ${booking.reference}'),
+      onTap: () =>
+          showAppSnack(context, '${booking.title} — ${booking.reference}'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -153,7 +160,9 @@ class _BookingCard extends StatelessWidget {
                 left: 12,
                 child: Container(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 13, vertical: 7),
+                    horizontal: 13,
+                    vertical: 7,
+                  ),
                   decoration: BoxDecoration(
                     color: bg,
                     borderRadius: BorderRadius.circular(20),
@@ -179,8 +188,11 @@ class _BookingCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Icon(_kindIcon(booking.kind),
-                        size: 16, color: AppColors.primary),
+                    Icon(
+                      _kindIcon(booking.kind),
+                      size: 16,
+                      color: AppColors.primary,
+                    ),
                     const SizedBox(width: 7),
                     Text(
                       booking.kind.toUpperCase(),
@@ -197,7 +209,9 @@ class _BookingCard extends StatelessWidget {
                 Text(
                   booking.title,
                   style: const TextStyle(
-                      fontSize: 19, fontWeight: FontWeight.w700),
+                    fontSize: 19,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 IconLabel(Icons.calendar_month_rounded, booking.when),
@@ -226,22 +240,26 @@ class _BookingCard extends StatelessWidget {
                           Text(
                             booking.reference ?? '—',
                             style: const TextStyle(
-                                fontSize: 14, fontWeight: FontWeight.w700),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ],
                       ),
                     ),
                     FilledButton(
-                      onPressed: () => showAppSnack(
-                          context, 'Opening ${booking.title}.'),
+                      onPressed: () =>
+                          showAppSnack(context, 'Opening ${booking.title}.'),
                       style: FilledButton.styleFrom(
                         minimumSize: const Size(132, 46),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: const Text('View Details',
-                          style: TextStyle(fontSize: 13.5)),
+                      child: const Text(
+                        'View Details',
+                        style: TextStyle(fontSize: 13.5),
+                      ),
                     ),
                   ],
                 ),
@@ -254,10 +272,10 @@ class _BookingCard extends StatelessWidget {
   }
 
   static IconData _kindIcon(String kind) => switch (kind) {
-        'Luxury Stay' => Icons.king_bed_rounded,
-        'Wellness' => Icons.spa_rounded,
-        'Dining' => Icons.restaurant_rounded,
-        'Property Visit' => Icons.home_work_rounded,
-        _ => Icons.handyman_rounded,
-      };
+    'Luxury Stay' => Icons.king_bed_rounded,
+    'Wellness' => Icons.spa_rounded,
+    'Dining' => Icons.restaurant_rounded,
+    'Property Visit' => Icons.home_work_rounded,
+    _ => Icons.handyman_rounded,
+  };
 }
