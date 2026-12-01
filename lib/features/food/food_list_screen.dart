@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../bloc/catalog/catalog_bloc.dart';
 import '../../bloc/config/config_bloc.dart';
 import '../../core/theme.dart';
+import '../../core/motion.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../shell/services_tab.dart';
@@ -25,10 +26,12 @@ class _FoodListScreenState extends State<FoodListScreen> {
   List<Restaurant> _resultsFrom(List<Restaurant> restaurants) {
     var list = restaurants
         .where((r) => _filter == 'All' || r.tags.contains(_filter))
-        .where((r) =>
-            _query.isEmpty ||
-            r.name.toLowerCase().contains(_query.toLowerCase()) ||
-            r.cuisine.toLowerCase().contains(_query.toLowerCase()))
+        .where(
+          (r) =>
+              _query.isEmpty ||
+              r.name.toLowerCase().contains(_query.toLowerCase()) ||
+              r.cuisine.toLowerCase().contains(_query.toLowerCase()),
+        )
         .toList();
     if (_sortByRating) {
       list.sort((a, b) => b.rating.compareTo(a.rating));
@@ -38,7 +41,9 @@ class _FoodListScreenState extends State<FoodListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final results = _resultsFrom(context.watch<CatalogBloc>().state.restaurants);
+    final results = _resultsFrom(
+      context.watch<CatalogBloc>().state.restaurants,
+    );
 
     return SafeArea(
       bottom: false,
@@ -65,7 +70,9 @@ class _FoodListScreenState extends State<FoodListScreen> {
             ),
           ),
           FilterChipsRow(
-            items: context.watch<ConfigBloc>().state.filtersFor(FilterGroup.cuisine),
+            items: context.watch<ConfigBloc>().state.filtersFor(
+              FilterGroup.cuisine,
+            ),
             selected: _filter,
             onSelected: (v) => setState(() => _filter = v),
           ),
@@ -77,8 +84,10 @@ class _FoodListScreenState extends State<FoodListScreen> {
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                     itemCount: results.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 16),
-                    itemBuilder: (_, i) =>
-                        RestaurantCard(restaurant: results[i]),
+                    itemBuilder: (_, i) => FadeSlideIn(
+                      index: i,
+                      child: RestaurantCard(restaurant: results[i]),
+                    ),
                   ),
           ),
         ],
@@ -160,7 +169,9 @@ class RestaurantCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            fontSize: 17, fontWeight: FontWeight.w700),
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -189,7 +200,9 @@ class RestaurantCard extends StatelessWidget {
                   children: [
                     IconLabel(
                       Icons.pedal_bike_rounded,
-                      restaurant.freeDelivery ? 'Free Delivery' : 'Paid Delivery',
+                      restaurant.freeDelivery
+                          ? 'Free Delivery'
+                          : 'Paid Delivery',
                     ),
                     const SizedBox(width: 18),
                     IconLabel(
