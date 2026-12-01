@@ -24,16 +24,21 @@ class ProviderDetailScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('About',
-                            style: TextStyle(
-                                fontSize: 17, fontWeight: FontWeight.w700)),
+                        const Text(
+                          'About',
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                         const SizedBox(height: 12),
                         Text(
                           pro.about,
                           style: TextStyle(
-                              fontSize: 13.5,
-                              color: AppColors.muted,
-                              height: 1.7),
+                            fontSize: 13.5,
+                            color: AppColors.muted,
+                            height: 1.7,
+                          ),
                         ),
                       ],
                     ),
@@ -44,9 +49,13 @@ class ProviderDetailScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Expertise',
-                            style: TextStyle(
-                                fontSize: 17, fontWeight: FontWeight.w700)),
+                        const Text(
+                          'Expertise',
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                         const SizedBox(height: 16),
                         GridView.count(
                           crossAxisCount: 3,
@@ -65,12 +74,16 @@ class ProviderDetailScreen extends StatelessWidget {
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(e.icon,
-                                        size: 22, color: AppColors.primary),
+                                    Icon(
+                                      e.icon,
+                                      size: 22,
+                                      color: AppColors.primary,
+                                    ),
                                     const SizedBox(height: 10),
                                     Padding(
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 4),
+                                        horizontal: 4,
+                                      ),
                                       child: Text(
                                         e.label,
                                         textAlign: TextAlign.center,
@@ -99,20 +112,27 @@ class ProviderDetailScreen extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text('Reviews',
-                                style: TextStyle(
-                                    fontSize: 17,
-                                    fontWeight: FontWeight.w700)),
+                            const Text(
+                              'Reviews',
+                              style: TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                             Row(
                               children: [
-                                const Icon(Icons.star_rounded,
-                                    size: 17, color: AppColors.star),
+                                const Icon(
+                                  Icons.star_rounded,
+                                  size: 17,
+                                  color: AppColors.star,
+                                ),
                                 const SizedBox(width: 4),
                                 Text(
                                   '${pro.rating} (${pro.reviews} reviews)',
                                   style: const TextStyle(
-                                      fontSize: 13.5,
-                                      fontWeight: FontWeight.w600),
+                                    fontSize: 13.5,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                               ],
                             ),
@@ -132,23 +152,31 @@ class ProviderDetailScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Operating Area',
-                            style: TextStyle(
-                                fontSize: 17, fontWeight: FontWeight.w700)),
+                        const Text(
+                          'Operating Area',
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                         const SizedBox(height: 14),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            SoftIconBox(Icons.map_outlined,
-                                size: 44, iconSize: 21),
+                            SoftIconBox(
+                              Icons.map_outlined,
+                              size: 44,
+                              iconSize: 21,
+                            ),
                             const SizedBox(width: 14),
                             Expanded(
                               child: Text(
                                 pro.operatingArea,
                                 style: TextStyle(
-                                    fontSize: 13.5,
-                                    color: AppColors.muted,
-                                    height: 1.55),
+                                  fontSize: 13.5,
+                                  color: AppColors.muted,
+                                  height: 1.55,
+                                ),
                               ),
                             ),
                           ],
@@ -166,10 +194,8 @@ class ProviderDetailScreen extends StatelessWidget {
       bottomNavigationBar: BottomActionBar(
         actionLabel: 'Request a callback',
         trailingIcon: Icons.phone_in_talk_rounded,
-        onAction: () => showAppSnack(
-          context,
-          '${pro.name} will call you back shortly.',
-        ),
+        onAction: () =>
+            showAppSnack(context, '${pro.name} will call you back shortly.'),
       ),
     );
   }
@@ -201,8 +227,10 @@ class _Header extends StatelessWidget {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.of(context).maybePop(),
-                    icon: const Icon(Icons.arrow_back_rounded,
-                        color: Colors.white),
+                    icon: const Icon(
+                      Icons.arrow_back_rounded,
+                      color: Colors.white,
+                    ),
                   ),
                   const Expanded(
                     child: Center(
@@ -312,9 +340,10 @@ class _GlassPill extends StatelessWidget {
           Text(
             label,
             style: const TextStyle(
-                color: Colors.white,
-                fontSize: 12.5,
-                fontWeight: FontWeight.w600),
+              color: Colors.white,
+              fontSize: 12.5,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ],
       ),
@@ -361,13 +390,14 @@ class _ReviewTile extends StatelessWidget {
                     Text(
                       review.name,
                       style: const TextStyle(
-                          fontSize: 14, fontWeight: FontWeight.w700),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       review.when,
-                      style: TextStyle(
-                          fontSize: 11.5, color: AppColors.faint),
+                      style: TextStyle(fontSize: 11.5, color: AppColors.faint),
                     ),
                   ],
                 ),
@@ -378,8 +408,7 @@ class _ReviewTile extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             review.body,
-            style: TextStyle(
-                fontSize: 13, color: AppColors.muted, height: 1.6),
+            style: TextStyle(fontSize: 13, color: AppColors.muted, height: 1.6),
           ),
         ],
       ),
@@ -405,32 +434,39 @@ class _ContactCard extends StatelessWidget {
           Text(
             'Contact information',
             style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
-                color: AppColors.primary),
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: AppColors.primary,
+            ),
           ),
           const SizedBox(height: 18),
           _ContactRow(
-              icon: Icons.mail_outline_rounded,
-              label: 'EMAIL ADDRESS',
-              value: pro.email),
+            icon: Icons.mail_outline_rounded,
+            label: 'EMAIL ADDRESS',
+            value: pro.email,
+          ),
           const SizedBox(height: 14),
           _ContactRow(
-              icon: Icons.phone_rounded,
-              label: 'PHONE NUMBER',
-              value: pro.phone),
+            icon: Icons.phone_rounded,
+            label: 'PHONE NUMBER',
+            value: pro.phone,
+          ),
           const SizedBox(height: 14),
           _ContactRow(
-              icon: Icons.apartment_rounded,
-              label: 'OFFICE LOCATION',
-              value: pro.office),
+            icon: Icons.apartment_rounded,
+            label: 'OFFICE LOCATION',
+            value: pro.office,
+          ),
           const SizedBox(height: 18),
           Text(
             'This profile is for informational purposes only. To engage this '
             "provider's services, please contact them through their official "
             'professional channels or dedicated platforms.',
             style: TextStyle(
-                fontSize: 11, color: AppColors.faint, height: 1.55),
+              fontSize: 11,
+              color: AppColors.faint,
+              height: 1.55,
+            ),
           ),
         ],
       ),

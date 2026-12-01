@@ -16,8 +16,9 @@ class ProviderServicesScreen extends StatelessWidget {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.sheet),
+        ),
       ),
       builder: (_) => _ServiceSheet(existing: existing),
     );
@@ -25,8 +26,13 @@ class ProviderServicesScreen extends StatelessWidget {
     if (existing == null) {
       cubit.addService(result.$1, result.$2, result.$3);
     } else {
-      cubit.updateService(existing.copyWith(
-          name: result.$1.trim(), price: result.$2, minutes: result.$3));
+      cubit.updateService(
+        existing.copyWith(
+          name: result.$1.trim(),
+          price: result.$2,
+          minutes: result.$3,
+        ),
+      );
     }
   }
 
@@ -41,19 +47,25 @@ class ProviderServicesScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
           children: [
-            const Text('My services',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+            const Text(
+              'My services',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+            ),
             const SizedBox(height: 4),
-            Text('Customers can book the services that are switched on.',
-                style: TextStyle(fontSize: 13.5, color: AppColors.muted)),
+            Text(
+              'Customers can book the services that are switched on.',
+              style: TextStyle(fontSize: 13.5, color: AppColors.muted),
+            ),
             const SizedBox(height: 16),
             if (services.isEmpty)
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 40),
                 child: Center(
-                  child: Text('Add your first service to start getting booked.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: AppColors.muted)),
+                  child: Text(
+                    'Add your first service to start getting booked.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: AppColors.muted),
+                  ),
                 ),
               ),
             for (final s in services) ...[
@@ -65,17 +77,24 @@ class ProviderServicesScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(s.name,
-                              style: TextStyle(
-                                  fontSize: 15.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: s.active
-                                      ? AppColors.text
-                                      : AppColors.faint)),
+                          Text(
+                            s.name,
+                            style: TextStyle(
+                              fontSize: 15.5,
+                              fontWeight: FontWeight.w700,
+                              color: s.active
+                                  ? AppColors.text
+                                  : AppColors.faint,
+                            ),
+                          ),
                           const SizedBox(height: 4),
-                          Text('${rupees(s.price)} • ${s.minutes} min',
-                              style: TextStyle(
-                                  fontSize: 13, color: AppColors.muted)),
+                          Text(
+                            '${rupees(s.price)} • ${s.minutes} min',
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: AppColors.muted,
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -128,9 +147,11 @@ class _ServiceSheetState extends State<_ServiceSheet> {
   final _formKey = GlobalKey<FormState>();
   late final _name = TextEditingController(text: widget.existing?.name);
   late final _price = TextEditingController(
-      text: widget.existing?.price.round().toString());
+    text: widget.existing?.price.round().toString(),
+  );
   late final _minutes = TextEditingController(
-      text: widget.existing?.minutes.toString());
+    text: widget.existing?.minutes.toString(),
+  );
 
   @override
   void dispose() {
@@ -148,8 +169,9 @@ class _ServiceSheetState extends State<_ServiceSheet> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding:
-          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
@@ -159,17 +181,20 @@ class _ServiceSheetState extends State<_ServiceSheet> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(widget.existing == null ? 'Add service' : 'Edit service',
-                    style: const TextStyle(
-                        fontSize: 18, fontWeight: FontWeight.w700)),
+                Text(
+                  widget.existing == null ? 'Add service' : 'Edit service',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 16),
                 TextFormField(
                   controller: _name,
                   textCapitalization: TextCapitalization.sentences,
                   decoration: const InputDecoration(labelText: 'Service name'),
-                  validator: (v) => (v == null || v.trim().isEmpty)
-                      ? 'Enter a name'
-                      : null,
+                  validator: (v) =>
+                      (v == null || v.trim().isEmpty) ? 'Enter a name' : null,
                 ),
                 const SizedBox(height: 12),
                 Row(
@@ -178,8 +203,9 @@ class _ServiceSheetState extends State<_ServiceSheet> {
                       child: TextFormField(
                         controller: _price,
                         keyboardType: TextInputType.number,
-                        decoration:
-                            const InputDecoration(labelText: 'Price (₹)'),
+                        decoration: const InputDecoration(
+                          labelText: 'Price (₹)',
+                        ),
                         validator: (v) => _positive(v, 'Enter a price'),
                       ),
                     ),
@@ -188,8 +214,7 @@ class _ServiceSheetState extends State<_ServiceSheet> {
                       child: TextFormField(
                         controller: _minutes,
                         keyboardType: TextInputType.number,
-                        decoration:
-                            const InputDecoration(labelText: 'Minutes'),
+                        decoration: const InputDecoration(labelText: 'Minutes'),
                         validator: (v) => _positive(v, 'Enter minutes'),
                       ),
                     ),

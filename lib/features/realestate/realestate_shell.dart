@@ -16,8 +16,11 @@ import 'schedule_visit_screen.dart';
 const kRealEstateNav = <NavSpec>[
   NavSpec('Explore', Icons.explore_outlined, Icons.explore_rounded),
   NavSpec('Favorites', Icons.favorite_border_rounded, Icons.favorite_rounded),
-  NavSpec('Schedule', Icons.event_available_outlined,
-      Icons.event_available_rounded),
+  NavSpec(
+    'Schedule',
+    Icons.event_available_outlined,
+    Icons.event_available_rounded,
+  ),
   NavSpec('Profile', Icons.person_outline_rounded, Icons.person_rounded),
 ];
 
@@ -37,7 +40,8 @@ class _RealEstateShellState extends State<RealEstateShell> {
     final catalog = context.watch<CatalogBloc>().state;
     // The Schedule tab opens on a showcase listing; whichever listing the
     // catalogue puts first stands in when `pr5` is not there.
-    final showcase = catalog.propertyById('pr5') ??
+    final showcase =
+        catalog.propertyById('pr5') ??
         (catalog.properties.isNotEmpty ? catalog.properties.first : null);
 
     return Scaffold(
@@ -50,8 +54,10 @@ class _RealEstateShellState extends State<RealEstateShell> {
             ScheduleVisitScreen(property: showcase, embedded: true)
           else
             Center(
-              child: Text('No listings yet.',
-                  style: TextStyle(color: AppColors.muted)),
+              child: Text(
+                'No listings yet.',
+                style: TextStyle(color: AppColors.muted),
+              ),
             ),
           const _ReProfileTab(),
         ],
@@ -78,10 +84,12 @@ class _ExploreTabState extends State<_ExploreTab> {
 
   List<Property> _resultsFrom(List<Property> properties) => properties
       .where((p) => _filter == 'All' || p.tags.contains(_filter))
-      .where((p) =>
-          _query.isEmpty ||
-          p.name.toLowerCase().contains(_query.toLowerCase()) ||
-          p.location.toLowerCase().contains(_query.toLowerCase()))
+      .where(
+        (p) =>
+            _query.isEmpty ||
+            p.name.toLowerCase().contains(_query.toLowerCase()) ||
+            p.location.toLowerCase().contains(_query.toLowerCase()),
+      )
       .toList();
 
   @override
@@ -106,13 +114,12 @@ class _ExploreTabState extends State<_ExploreTab> {
                 const Expanded(
                   child: Text(
                     'Explore',
-                    style: TextStyle(
-                        fontSize: 25, fontWeight: FontWeight.w800),
+                    style: TextStyle(fontSize: 25, fontWeight: FontWeight.w800),
                   ),
                 ),
                 IconButton(
-                  onPressed: () => showAppSnack(
-                      context, 'Try the search box below.'),
+                  onPressed: () =>
+                      showAppSnack(context, 'Try the search box below.'),
                   icon: const Icon(Icons.search_rounded, size: 26),
                 ),
               ],
@@ -126,7 +133,9 @@ class _ExploreTabState extends State<_ExploreTab> {
             ),
           ),
           FilterChipsRow(
-            items: context.watch<ConfigBloc>().state.filtersFor(FilterGroup.property),
+            items: context.watch<ConfigBloc>().state.filtersFor(
+              FilterGroup.property,
+            ),
             selected: _filter,
             onSelected: (v) => setState(() => _filter = v),
           ),
@@ -175,8 +184,9 @@ class PropertyCard extends StatelessWidget {
                 top: 12,
                 right: 12,
                 child: GestureDetector(
-                  onTap: () =>
-                      context.read<FavouritesBloc>().add(FavouritePropertyToggled(property.id)),
+                  onTap: () => context.read<FavouritesBloc>().add(
+                    FavouritePropertyToggled(property.id),
+                  ),
                   child: Container(
                     width: 38,
                     height: 38,
@@ -214,9 +224,10 @@ class PropertyCard extends StatelessWidget {
                       child: Text(
                         property.name,
                         style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                            height: 1.25),
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          height: 1.25,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -255,8 +266,7 @@ class PropertyCard extends StatelessWidget {
                     const SizedBox(width: 18),
                     IconLabel(Icons.bathtub_rounded, '${property.baths}'),
                     const SizedBox(width: 18),
-                    IconLabel(
-                        Icons.square_foot_rounded, '${property.area}'),
+                    IconLabel(Icons.square_foot_rounded, '${property.area}'),
                     const Spacer(),
                     Container(
                       width: 46,
@@ -265,8 +275,11 @@ class PropertyCard extends StatelessWidget {
                         color: AppColors.primary,
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      child: const Icon(Icons.arrow_forward_rounded,
-                          color: Colors.white, size: 20),
+                      child: const Icon(
+                        Icons.arrow_forward_rounded,
+                        color: Colors.white,
+                        size: 20,
+                      ),
                     ),
                   ],
                 ),
@@ -312,11 +325,16 @@ class _FavouritesTab extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.favorite_border_rounded,
-                            size: 48, color: AppColors.faint),
+                        Icon(
+                          Icons.favorite_border_rounded,
+                          size: 48,
+                          color: AppColors.faint,
+                        ),
                         SizedBox(height: 12),
-                        Text('Nothing saved yet.',
-                            style: TextStyle(color: AppColors.muted)),
+                        Text(
+                          'Nothing saved yet.',
+                          style: TextStyle(color: AppColors.muted),
+                        ),
                       ],
                     ),
                   )
@@ -324,8 +342,7 @@ class _FavouritesTab extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
                     itemCount: saved.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 16),
-                    itemBuilder: (_, i) =>
-                        _FavouriteCard(property: saved[i]),
+                    itemBuilder: (_, i) => _FavouriteCard(property: saved[i]),
                   ),
           ),
         ],
@@ -357,7 +374,9 @@ class _FavouriteCard extends StatelessWidget {
                 left: 12,
                 child: Container(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 14, vertical: 8),
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.primary,
                     borderRadius: BorderRadius.circular(20),
@@ -384,8 +403,11 @@ class _FavouriteCard extends StatelessWidget {
                     color: Colors.white,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(Icons.favorite_rounded,
-                      size: 20, color: AppColors.primary),
+                  child: Icon(
+                    Icons.favorite_rounded,
+                    size: 20,
+                    color: AppColors.primary,
+                  ),
                 ),
               ),
             ],
@@ -398,7 +420,9 @@ class _FavouriteCard extends StatelessWidget {
                 Text(
                   property.name,
                   style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.w700),
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 6),
                 IconLabel(Icons.location_on_rounded, property.location),
@@ -424,7 +448,9 @@ class _FavouriteCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 12),
                     GestureDetector(
-                      onTap: () => context.read<FavouritesBloc>().add(FavouritePropertyToggled(property.id)),
+                      onTap: () => context.read<FavouritesBloc>().add(
+                        FavouritePropertyToggled(property.id),
+                      ),
                       child: Container(
                         width: 50,
                         height: 46,
@@ -432,8 +458,11 @@ class _FavouriteCard extends StatelessWidget {
                           color: AppColors.tintSoft,
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        child: Icon(Icons.delete_outline_rounded,
-                            size: 21, color: AppColors.muted),
+                        child: Icon(
+                          Icons.delete_outline_rounded,
+                          size: 21,
+                          color: AppColors.muted,
+                        ),
                       ),
                     ),
                   ],
@@ -487,14 +516,17 @@ class _ReProfileTab extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(session.name,
-                          style: const TextStyle(
-                              fontSize: 18, fontWeight: FontWeight.w700)),
+                      Text(
+                        session.name,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                       const SizedBox(height: 3),
                       Text(
                         '${favs.propertyIds.length} saved • 1 visit booked',
-                        style: TextStyle(
-                            fontSize: 13, color: AppColors.muted),
+                        style: TextStyle(fontSize: 13, color: AppColors.muted),
                       ),
                     ],
                   ),
@@ -513,19 +545,24 @@ class _ReProfileTab extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 12),
               child: AppCard(
                 onTap: () => showAppSnack(context, '${row.$2} coming soon.'),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
                 child: Row(
                   children: [
                     Icon(row.$1, size: 21, color: AppColors.primary),
                     const SizedBox(width: 14),
                     Expanded(
-                      child: Text(row.$2,
-                          style: const TextStyle(
-                              fontSize: 14.5, fontWeight: FontWeight.w600)),
+                      child: Text(
+                        row.$2,
+                        style: const TextStyle(
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     ),
-                    Icon(Icons.chevron_right_rounded,
-                        color: AppColors.faint),
+                    Icon(Icons.chevron_right_rounded, color: AppColors.faint),
                   ],
                 ),
               ),

@@ -34,8 +34,11 @@ class PropertyDetailScreen extends StatelessWidget {
                     shape: BoxShape.circle,
                     boxShadow: kSoftShadow,
                   ),
-                  child: Icon(Icons.arrow_back_rounded,
-                      size: 21, color: AppColors.text),
+                  child: Icon(
+                    Icons.arrow_back_rounded,
+                    size: 21,
+                    color: AppColors.text,
+                  ),
                 ),
               ),
             ),
@@ -43,7 +46,9 @@ class PropertyDetailScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(8),
                 child: GestureDetector(
-                  onTap: () => context.read<FavouritesBloc>().add(FavouritePropertyToggled(property.id)),
+                  onTap: () => context.read<FavouritesBloc>().add(
+                    FavouritePropertyToggled(property.id),
+                  ),
                   child: Container(
                     width: 40,
                     decoration: BoxDecoration(
@@ -65,9 +70,7 @@ class PropertyDetailScreen extends StatelessWidget {
             ],
             flexibleSpace: FlexibleSpaceBar(
               background: PageView(
-                children: [
-                  for (final g in property.gallery) AppImage(g),
-                ],
+                children: [for (final g in property.gallery) AppImage(g)],
               ),
             ),
           ),
@@ -84,9 +87,10 @@ class PropertyDetailScreen extends StatelessWidget {
                         child: Text(
                           property.name,
                           style: const TextStyle(
-                              fontSize: 25,
-                              fontWeight: FontWeight.w800,
-                              height: 1.2),
+                            fontSize: 25,
+                            fontWeight: FontWeight.w800,
+                            height: 1.2,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -133,31 +137,48 @@ class PropertyDetailScreen extends StatelessWidget {
                     child: Row(
                       children: [
                         Expanded(
-                            child: _Stat(Icons.bed_rounded, '${property.beds}',
-                                'Bedrooms')),
+                          child: _Stat(
+                            Icons.bed_rounded,
+                            '${property.beds}',
+                            'Bedrooms',
+                          ),
+                        ),
                         Expanded(
-                            child: _Stat(Icons.bathtub_rounded,
-                                '${property.baths}', 'Bathrooms')),
+                          child: _Stat(
+                            Icons.bathtub_rounded,
+                            '${property.baths}',
+                            'Bathrooms',
+                          ),
+                        ),
                         Expanded(
-                            child: _Stat(Icons.square_foot_rounded,
-                                '${property.area}', 'Sq ft')),
+                          child: _Stat(
+                            Icons.square_foot_rounded,
+                            '${property.area}',
+                            'Sq ft',
+                          ),
+                        ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 22),
-                  const Text('About this property',
-                      style: TextStyle(
-                          fontSize: 18, fontWeight: FontWeight.w700)),
+                  const Text(
+                    'About this property',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                  ),
                   const SizedBox(height: 10),
                   Text(
                     property.description,
                     style: TextStyle(
-                        fontSize: 14, color: AppColors.muted, height: 1.7),
+                      fontSize: 14,
+                      color: AppColors.muted,
+                      height: 1.7,
+                    ),
                   ),
                   const SizedBox(height: 22),
-                  const Text('Gallery',
-                      style: TextStyle(
-                          fontSize: 18, fontWeight: FontWeight.w700)),
+                  const Text(
+                    'Gallery',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                  ),
                   const SizedBox(height: 12),
                   SizedBox(
                     height: 100,
@@ -206,12 +227,12 @@ class _Stat extends StatelessWidget {
       children: [
         Icon(icon, size: 22, color: AppColors.primary),
         const SizedBox(height: 8),
-        Text(value,
-            style:
-                const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+        Text(
+          value,
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+        ),
         const SizedBox(height: 2),
-        Text(label,
-            style: TextStyle(fontSize: 11.5, color: AppColors.muted)),
+        Text(label, style: TextStyle(fontSize: 11.5, color: AppColors.muted)),
       ],
     );
   }

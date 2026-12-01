@@ -35,8 +35,18 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
   String? _slot = '02:00 PM';
 
   static const _monthNames = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December',
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
   ];
 
   int get _daysInMonth => DateTime(_month.year, _month.month + 1, 0).day;
@@ -117,12 +127,15 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700),
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                             const SizedBox(height: 5),
-                            IconLabel(Icons.location_on_rounded,
-                                widget.property.location),
+                            IconLabel(
+                              Icons.location_on_rounded,
+                              widget.property.location,
+                            ),
                             const SizedBox(height: 9),
                             Wrap(
                               spacing: 6,
@@ -141,9 +154,13 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                 const SizedBox(height: 26),
                 Row(
                   children: [
-                    const Text('Select Date',
-                        style: TextStyle(
-                            fontSize: 19, fontWeight: FontWeight.w700)),
+                    const Text(
+                      'Select Date',
+                      style: TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                     const Spacer(),
                     IconButton(
                       onPressed: () => _shiftMonth(-1),
@@ -173,9 +190,10 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                   onSelect: (d) => setState(() => _day = d),
                 ),
                 const SizedBox(height: 28),
-                const Text('Preferred Time',
-                    style:
-                        TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
+                const Text(
+                  'Preferred Time',
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+                ),
                 const SizedBox(height: 16),
                 for (final entry in _slots.entries) ...[
                   Text(
@@ -198,7 +216,9 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 160),
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 18, vertical: 13),
+                              horizontal: 18,
+                              vertical: 13,
+                            ),
                             decoration: BoxDecoration(
                               color: _slot == s
                                   ? AppColors.primary
@@ -230,8 +250,11 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.info_outline_rounded,
-                          size: 20, color: AppColors.primary),
+                      Icon(
+                        Icons.info_outline_rounded,
+                        size: 20,
+                        color: AppColors.primary,
+                      ),
                       SizedBox(width: 12),
                       Expanded(
                         child: Text(
@@ -239,9 +262,10 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                           'dedicated concierge will meet you at the main lobby '
                           'entrance.',
                           style: TextStyle(
-                              fontSize: 12.5,
-                              color: AppColors.muted,
-                              height: 1.6),
+                            fontSize: 12.5,
+                            color: AppColors.muted,
+                            height: 1.6,
+                          ),
                         ),
                       ),
                     ],
@@ -251,8 +275,9 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                 FilledButton(
                   onPressed: (_day != null && _slot != null) ? _confirm : null,
                   style: FilledButton.styleFrom(
-                    disabledBackgroundColor:
-                        AppColors.primary.withValues(alpha: 0.35),
+                    disabledBackgroundColor: AppColors.primary.withValues(
+                      alpha: 0.35,
+                    ),
                     disabledForegroundColor: Colors.white70,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -275,27 +300,26 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
         '${_monthNames[_month.month - 1]} $_day, ${_month.year} • $_slot';
 
     context.read<BookingsBloc>().add(
-          BookingAdded(
-            Booking(
-              id: 'visit${DateTime.now().millisecondsSinceEpoch}',
-              title: widget.property.name,
-              subtitle: 'Site visit with a concierge',
-              kind: 'Property Visit',
-              when: when,
-              status: BookingStatus.confirmed,
-              image: widget.property.image,
-              location: widget.property.location,
-              reference:
-                  '#PV-${DateTime.now().millisecondsSinceEpoch.toString().substring(8)}',
-            ),
-          ),
-        );
+      BookingAdded(
+        Booking(
+          id: 'visit${DateTime.now().millisecondsSinceEpoch}',
+          title: widget.property.name,
+          subtitle: 'Site visit with a concierge',
+          kind: 'Property Visit',
+          when: when,
+          status: BookingStatus.confirmed,
+          image: widget.property.image,
+          location: widget.property.location,
+          reference:
+              '#PV-${DateTime.now().millisecondsSinceEpoch.toString().substring(8)}',
+        ),
+      ),
+    );
 
     showDialog<void>(
       context: context,
       builder: (_) => AlertDialog(
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         icon: Container(
           width: 58,
           height: 58,
@@ -303,17 +327,17 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
             color: AppColors.primary,
             shape: BoxShape.circle,
           ),
-          child: const Icon(Icons.check_rounded,
-              color: Colors.white, size: 30),
+          child: const Icon(Icons.check_rounded, color: Colors.white, size: 30),
         ),
-        title: const Text('Visit scheduled',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+        title: const Text(
+          'Visit scheduled',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+        ),
         content: Text(
           '${widget.property.name}\n$when',
           textAlign: TextAlign.center,
-          style: TextStyle(
-              fontSize: 13.5, color: AppColors.muted, height: 1.6),
+          style: TextStyle(fontSize: 13.5, color: AppColors.muted, height: 1.6),
         ),
         actions: [
           SizedBox(

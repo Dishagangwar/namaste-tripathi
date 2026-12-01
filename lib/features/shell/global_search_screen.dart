@@ -31,60 +31,62 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
   String _query = '';
 
   List<_Hit> _allFrom(CatalogState catalog) => [
-        for (final r in catalog.restaurants)
-          _Hit(
-            r.name,
-            r.cuisine,
-            r.image,
-            'Restaurant',
-            (c) => Navigator.of(c, rootNavigator: true).push(
-              MaterialPageRoute(
-                builder: (_) => RestaurantDetailScreen(restaurant: r),
-              ),
-            ),
+    for (final r in catalog.restaurants)
+      _Hit(
+        r.name,
+        r.cuisine,
+        r.image,
+        'Restaurant',
+        (c) => Navigator.of(c, rootNavigator: true).push(
+          MaterialPageRoute(
+            builder: (_) => RestaurantDetailScreen(restaurant: r),
           ),
-        for (final h in catalog.hotels)
-          _Hit(
-            h.name,
-            '${h.category} • ${h.location}',
-            h.image,
-            'Hotel',
-            (c) => Navigator.of(c, rootNavigator: true).push(
-              MaterialPageRoute(builder: (_) => HotelDetailScreen(hotel: h)),
-            ),
-          ),
-        for (final p in catalog.properties)
-          _Hit(
-            p.name,
-            p.location,
-            p.image,
-            'Property',
-            (c) => Navigator.of(c, rootNavigator: true).push(
-              MaterialPageRoute(
-                builder: (_) => PropertyDetailScreen(property: p),
-              ),
-            ),
-          ),
-        for (final s in catalog.providers)
-          _Hit(
-            s.name,
-            s.profession,
-            s.photo,
-            'Professional',
-            (c) => Navigator.of(c, rootNavigator: true).push(
-              MaterialPageRoute(builder: (_) => ProviderDetailScreen(pro: s)),
-            ),
-          ),
-      ];
+        ),
+      ),
+    for (final h in catalog.hotels)
+      _Hit(
+        h.name,
+        '${h.category} • ${h.location}',
+        h.image,
+        'Hotel',
+        (c) => Navigator.of(
+          c,
+          rootNavigator: true,
+        ).push(MaterialPageRoute(builder: (_) => HotelDetailScreen(hotel: h))),
+      ),
+    for (final p in catalog.properties)
+      _Hit(
+        p.name,
+        p.location,
+        p.image,
+        'Property',
+        (c) => Navigator.of(c, rootNavigator: true).push(
+          MaterialPageRoute(builder: (_) => PropertyDetailScreen(property: p)),
+        ),
+      ),
+    for (final s in catalog.providers)
+      _Hit(
+        s.name,
+        s.profession,
+        s.photo,
+        'Professional',
+        (c) => Navigator.of(
+          c,
+          rootNavigator: true,
+        ).push(MaterialPageRoute(builder: (_) => ProviderDetailScreen(pro: s))),
+      ),
+  ];
 
   List<_Hit> _resultsFrom(CatalogState catalog) {
     if (_query.trim().isEmpty) return const [];
     final q = _query.toLowerCase();
     return _allFrom(catalog)
-        .where((h) =>
-            h.title.toLowerCase().contains(q) ||
-            h.subtitle.toLowerCase().contains(q) ||
-            h.kind.toLowerCase().contains(q))
+        .where(
+          (h) =>
+              h.title.toLowerCase().contains(q) ||
+              h.subtitle.toLowerCase().contains(q) ||
+              h.kind.toLowerCase().contains(q),
+        )
         .toList();
   }
 
@@ -106,64 +108,64 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
           ),
           Expanded(
             child: _query.trim().isEmpty
-                ? _Suggestions(
-                    onPick: (v) => setState(() => _query = v),
-                  )
+                ? _Suggestions(onPick: (v) => setState(() => _query = v))
                 : results.isEmpty
-                    ? Center(
-                        child: Text('Nothing matched that.',
-                            style: TextStyle(color: AppColors.muted)),
-                      )
-                    : ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                        itemCount: results.length,
-                        separatorBuilder: (_, _) =>
-                            const SizedBox(height: 12),
-                        itemBuilder: (_, i) {
-                          final hit = results[i];
-                          return AppCard(
-                            padding: const EdgeInsets.all(12),
-                            onTap: () => hit.open(context),
-                            child: Row(
-                              children: [
-                                SizedBox(
-                                  width: 56,
-                                  height: 56,
-                                  child: AppImage(hit.image, radius: 12),
-                                ),
-                                const SizedBox(width: 14),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        hit.title,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                            fontSize: 15,
-                                            fontWeight: FontWeight.w700),
-                                      ),
-                                      const SizedBox(height: 3),
-                                      Text(
-                                        hit.subtitle,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                            fontSize: 12.5,
-                                            color: AppColors.muted),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Pill(hit.kind),
-                              ],
+                ? Center(
+                    child: Text(
+                      'Nothing matched that.',
+                      style: TextStyle(color: AppColors.muted),
+                    ),
+                  )
+                : ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                    itemCount: results.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 12),
+                    itemBuilder: (_, i) {
+                      final hit = results[i];
+                      return AppCard(
+                        padding: const EdgeInsets.all(12),
+                        onTap: () => hit.open(context),
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: 56,
+                              height: 56,
+                              child: AppImage(hit.image, radius: 12),
                             ),
-                          );
-                        },
-                      ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    hit.title,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    hit.subtitle,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 12.5,
+                                      color: AppColors.muted,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Pill(hit.kind),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
           ),
         ],
       ),

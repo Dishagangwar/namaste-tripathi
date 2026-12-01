@@ -43,9 +43,10 @@ class ProviderProfileScreen extends StatelessWidget {
                   child: Text(
                     p.business.businessName.characters.first,
                     style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.primary),
+                      fontSize: 24,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.primary,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -53,26 +54,39 @@ class ProviderProfileScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(p.business.businessName,
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 19,
-                              fontWeight: FontWeight.w700)),
+                      Text(
+                        p.business.businessName,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 19,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                       const SizedBox(height: 3),
-                      Text('${session.name} • ${p.business.category}',
-                          style: const TextStyle(
-                              color: Colors.white70, fontSize: 13)),
+                      Text(
+                        '${session.name} • ${p.business.category}',
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 13,
+                        ),
+                      ),
                       const SizedBox(height: 6),
                       Row(
                         children: [
-                          const Icon(Icons.star_rounded,
-                              size: 16, color: AppColors.star),
+                          const Icon(
+                            Icons.star_rounded,
+                            size: 16,
+                            color: AppColors.star,
+                          ),
                           const SizedBox(width: 4),
                           Text(
-                              '${p.averageRating.toStringAsFixed(1)} '
-                              '(${p.reviews.length} reviews)',
-                              style: const TextStyle(
-                                  color: Colors.white, fontSize: 13)),
+                            '${p.averageRating.toStringAsFixed(1)} '
+                            '(${p.reviews.length} reviews)',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 13,
+                            ),
+                          ),
                         ],
                       ),
                     ],
@@ -88,34 +102,50 @@ class ProviderProfileScreen extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
-                  leading: Icon(Icons.storefront_outlined,
-                      color: AppColors.primary),
-                  title: const Text('Business details',
-                      style: TextStyle(fontWeight: FontWeight.w600)),
+                  leading: Icon(
+                    Icons.storefront_outlined,
+                    color: AppColors.primary,
+                  ),
+                  title: const Text(
+                    'Business details',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
                   subtitle: Text(p.business.area),
-                  trailing: Icon(Icons.chevron_right_rounded,
-                      color: AppColors.faint),
-                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                    builder: (_) => BlocProvider.value(
-                      value: context.read<ProviderCubit>(),
-                      child: const _BusinessDetailsScreen(),
+                  trailing: Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppColors.faint,
+                  ),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => BlocProvider.value(
+                        value: context.read<ProviderCubit>(),
+                        child: const _BusinessDetailsScreen(),
+                      ),
                     ),
-                  )),
+                  ),
                 ),
                 const Divider(indent: 56, height: 1),
                 ListTile(
-                  leading: Icon(Icons.reviews_outlined,
-                      color: AppColors.primary),
-                  title: const Text('Customer reviews',
-                      style: TextStyle(fontWeight: FontWeight.w600)),
-                  trailing: Icon(Icons.chevron_right_rounded,
-                      color: AppColors.faint),
-                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                    builder: (_) => BlocProvider.value(
-                      value: context.read<ProviderCubit>(),
-                      child: const _ReviewsScreen(),
+                  leading: Icon(
+                    Icons.reviews_outlined,
+                    color: AppColors.primary,
+                  ),
+                  title: const Text(
+                    'Customer reviews',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  trailing: Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppColors.faint,
+                  ),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => BlocProvider.value(
+                        value: context.read<ProviderCubit>(),
+                        child: const _ReviewsScreen(),
+                      ),
                     ),
-                  )),
+                  ),
                 ),
               ],
             ),
@@ -127,25 +157,41 @@ class ProviderProfileScreen extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
-                  leading: Icon(Icons.support_agent_rounded,
-                      color: AppColors.primary),
-                  title: const Text('Help centre',
-                      style: TextStyle(fontWeight: FontWeight.w600)),
-                  trailing: Icon(Icons.chevron_right_rounded,
-                      color: AppColors.faint),
-                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                      builder: (_) => const HelpCentreScreen())),
+                  leading: Icon(
+                    Icons.support_agent_rounded,
+                    color: AppColors.primary,
+                  ),
+                  title: const Text(
+                    'Help centre',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  trailing: Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppColors.faint,
+                  ),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const HelpCentreScreen(),
+                    ),
+                  ),
                 ),
                 const Divider(indent: 56, height: 1),
                 ListTile(
-                  leading: Icon(Icons.description_outlined,
-                      color: AppColors.primary),
-                  title: const Text('Terms of service',
-                      style: TextStyle(fontWeight: FontWeight.w600)),
-                  trailing: Icon(Icons.chevron_right_rounded,
-                      color: AppColors.faint),
+                  leading: Icon(
+                    Icons.description_outlined,
+                    color: AppColors.primary,
+                  ),
+                  title: const Text(
+                    'Terms of service',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  trailing: Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppColors.faint,
+                  ),
                   onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(builder: (_) => LegalScreen.terms)),
+                    MaterialPageRoute<void>(builder: (_) => LegalScreen.terms),
+                  ),
                 ),
               ],
             ),
@@ -153,9 +199,9 @@ class ProviderProfileScreen extends StatelessWidget {
           const SizedBox(height: 18),
           OutlinedButton.icon(
             onPressed: () {
-              context
-                  .read<SessionBloc>()
-                  .add(const SessionRoleSelected(JoinRole.user));
+              context.read<SessionBloc>().add(
+                const SessionRoleSelected(JoinRole.user),
+              );
               Navigator.of(context).pushAndRemoveUntil(
                 MaterialPageRoute(builder: (_) => const MainShell()),
                 (_) => false,
@@ -164,7 +210,8 @@ class ProviderProfileScreen extends StatelessWidget {
             icon: const Icon(Icons.swap_horiz_rounded),
             label: const Text('Switch to user mode'),
             style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(52)),
+              minimumSize: const Size.fromHeight(52),
+            ),
           ),
           const SizedBox(height: 12),
           OutlinedButton(
@@ -195,14 +242,17 @@ class _Heading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(4, 6, 4, 10),
-        child: Text(text,
-            style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.4,
-                color: AppColors.muted)),
-      );
+    padding: const EdgeInsets.fromLTRB(4, 6, 4, 10),
+    child: Text(
+      text,
+      style: TextStyle(
+        fontSize: 12.5,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.4,
+        color: AppColors.muted,
+      ),
+    ),
+  );
 }
 
 class _BusinessDetailsScreen extends StatefulWidget {
@@ -234,12 +284,14 @@ class _BusinessDetailsScreenState extends State<_BusinessDetailsScreen> {
 
   void _save() {
     if (!_formKey.currentState!.validate()) return;
-    context.read<ProviderCubit>().updateBusiness(BusinessProfile(
-          businessName: _name.text.trim(),
-          category: _category.text.trim(),
-          about: _about.text.trim(),
-          area: _area.text.trim(),
-        ));
+    context.read<ProviderCubit>().updateBusiness(
+      BusinessProfile(
+        businessName: _name.text.trim(),
+        category: _category.text.trim(),
+        about: _about.text.trim(),
+        area: _area.text.trim(),
+      ),
+    );
     Navigator.pop(context);
     showAppSnack(context, 'Business details saved.');
   }
@@ -254,19 +306,22 @@ class _BusinessDetailsScreenState extends State<_BusinessDetailsScreen> {
           padding: const EdgeInsets.all(20),
           children: [
             TextFormField(
-                controller: _name,
-                decoration: const InputDecoration(labelText: 'Business name'),
-                validator: _required),
+              controller: _name,
+              decoration: const InputDecoration(labelText: 'Business name'),
+              validator: _required,
+            ),
             const SizedBox(height: 14),
             TextFormField(
-                controller: _category,
-                decoration: const InputDecoration(labelText: 'Category'),
-                validator: _required),
+              controller: _category,
+              decoration: const InputDecoration(labelText: 'Category'),
+              validator: _required,
+            ),
             const SizedBox(height: 14),
             TextFormField(
-                controller: _area,
-                decoration: const InputDecoration(labelText: 'Service area'),
-                validator: _required),
+              controller: _area,
+              decoration: const InputDecoration(labelText: 'Service area'),
+              validator: _required,
+            ),
             const SizedBox(height: 14),
             TextFormField(
               controller: _about,
@@ -276,8 +331,10 @@ class _BusinessDetailsScreenState extends State<_BusinessDetailsScreen> {
           ],
         ),
       ),
-      bottomNavigationBar:
-          BottomActionBar(actionLabel: 'Save changes', onAction: _save),
+      bottomNavigationBar: BottomActionBar(
+        actionLabel: 'Save changes',
+        onAction: _save,
+      ),
     );
   }
 }
@@ -304,27 +361,34 @@ class _ReviewsScreen extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: Text(r.customer,
-                          style: const TextStyle(
-                              fontWeight: FontWeight.w700, fontSize: 15)),
+                      child: Text(
+                        r.customer,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 15,
+                        ),
+                      ),
                     ),
                     for (var s = 0; s < 5; s++)
                       Icon(
-                          s < r.rating
-                              ? Icons.star_rounded
-                              : Icons.star_outline_rounded,
-                          size: 16,
-                          color: AppColors.star),
+                        s < r.rating
+                            ? Icons.star_rounded
+                            : Icons.star_outline_rounded,
+                        size: 16,
+                        color: AppColors.star,
+                      ),
                   ],
                 ),
                 const SizedBox(height: 4),
-                Text(r.when,
-                    style: TextStyle(
-                        fontSize: 12, color: AppColors.faint)),
+                Text(
+                  r.when,
+                  style: TextStyle(fontSize: 12, color: AppColors.faint),
+                ),
                 const SizedBox(height: 8),
-                Text(r.comment,
-                    style: TextStyle(
-                        fontSize: 13.5, color: AppColors.muted)),
+                Text(
+                  r.comment,
+                  style: TextStyle(fontSize: 13.5, color: AppColors.muted),
+                ),
               ],
             ),
           );

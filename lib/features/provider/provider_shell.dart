@@ -8,11 +8,17 @@ import 'provider_profile_screen.dart';
 import 'provider_services_screen.dart';
 
 const kProviderNav = <NavSpec>[
-  NavSpec('Dashboard', Icons.space_dashboard_outlined,
-      Icons.space_dashboard_rounded),
+  NavSpec(
+    'Dashboard',
+    Icons.space_dashboard_outlined,
+    Icons.space_dashboard_rounded,
+  ),
   NavSpec('Jobs', Icons.assignment_outlined, Icons.assignment_rounded),
-  NavSpec('Earnings', Icons.account_balance_wallet_outlined,
-      Icons.account_balance_wallet_rounded),
+  NavSpec(
+    'Earnings',
+    Icons.account_balance_wallet_outlined,
+    Icons.account_balance_wallet_rounded,
+  ),
   NavSpec('Services', Icons.handyman_outlined, Icons.handyman_rounded),
   NavSpec('Profile', Icons.person_outline_rounded, Icons.person_rounded),
 ];

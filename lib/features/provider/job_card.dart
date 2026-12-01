@@ -24,85 +24,104 @@ class JobCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: Text(job.service,
-                    style: const TextStyle(
-                        fontSize: 16, fontWeight: FontWeight.w700)),
+                child: Text(
+                  job.service,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
-              Text(rupees(job.amount),
-                  style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.primary)),
+              Text(
+                rupees(job.amount),
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.primary,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 4),
-          Text(job.customer,
-              style: TextStyle(fontSize: 13.5, color: AppColors.muted)),
+          Text(
+            job.customer,
+            style: TextStyle(fontSize: 13.5, color: AppColors.muted),
+          ),
           const SizedBox(height: 10),
           IconLabel(Icons.schedule_rounded, formatWhen(job.scheduledFor)),
           const SizedBox(height: 6),
           IconLabel(Icons.location_on_outlined, job.address),
           if (job.notes.isNotEmpty) ...[
             const SizedBox(height: 10),
-            Text('"${job.notes}"',
-                style: TextStyle(
-                    fontSize: 13,
-                    fontStyle: FontStyle.italic,
-                    color: AppColors.muted)),
+            Text(
+              '"${job.notes}"',
+              style: TextStyle(
+                fontSize: 13,
+                fontStyle: FontStyle.italic,
+                color: AppColors.muted,
+              ),
+            ),
           ],
           const SizedBox(height: 14),
           switch (job.status) {
             JobStatus.requested => Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () {
-                        cubit.decline(job.id);
-                        showAppSnack(context, 'Request declined.');
-                      },
-                      style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.danger),
-                      child: const Text('Decline'),
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () {
+                      cubit.decline(job.id);
+                      showAppSnack(context, 'Request declined.');
+                    },
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.danger,
                     ),
+                    child: const Text('Decline'),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: FilledButton(
-                      onPressed: () {
-                        cubit.accept(job.id);
-                        showAppSnack(context, 'Job accepted.');
-                      },
-                      child: const Text('Accept'),
-                    ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton(
+                    onPressed: () {
+                      cubit.accept(job.id);
+                      showAppSnack(context, 'Job accepted.');
+                    },
+                    child: const Text('Accept'),
                   ),
-                ],
-              ),
+                ),
+              ],
+            ),
             JobStatus.accepted => SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: () => cubit.start(job.id),
-                  child: const Text('Start job'),
-                ),
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: () => cubit.start(job.id),
+                child: const Text('Start job'),
               ),
+            ),
             JobStatus.inProgress => SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: () {
-                    cubit.complete(job.id);
-                    showAppSnack(
-                        context, '${rupees(job.amount)} added to earnings.');
-                  },
-                  child: const Text('Mark as completed'),
-                ),
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: () {
+                  cubit.complete(job.id);
+                  showAppSnack(
+                    context,
+                    '${rupees(job.amount)} added to earnings.',
+                  );
+                },
+                child: const Text('Mark as completed'),
               ),
-            JobStatus.completed => const Pill('Completed',
-                icon: Icons.check_circle_rounded,
-                bg: AppColors.successBg,
-                fg: AppColors.success),
-            JobStatus.declined => const Pill('Declined',
-                icon: Icons.cancel_rounded,
-                bg: Color(0xFFFDE2E2),
-                fg: AppColors.danger),
+            ),
+            JobStatus.completed => const Pill(
+              'Completed',
+              icon: Icons.check_circle_rounded,
+              bg: AppColors.successBg,
+              fg: AppColors.success,
+            ),
+            JobStatus.declined => const Pill(
+              'Declined',
+              icon: Icons.cancel_rounded,
+              bg: Color(0xFFFDE2E2),
+              fg: AppColors.danger,
+            ),
           },
         ],
       ),
