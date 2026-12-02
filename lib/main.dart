@@ -60,7 +60,9 @@ class NamasteTripathiApp extends StatelessWidget {
         BlocProvider(create: (_) => BookingsBloc()),
         BlocProvider(create: (_) => OrdersBloc()),
         BlocProvider(create: (_) => RidesBloc()),
-        BlocProvider(create: (_) => ProviderCubit()),
+        BlocProvider(
+          create: (_) => ProviderCubit(source: Backend.provider()),
+        ),
         BlocProvider(lazy: false, create: (_) => PreferencesCubit()..load()),
         // lazy: false matters here -- a lazy bloc would not be built until
         // the home screen first read it, so the fetch would start after
