@@ -13,12 +13,15 @@ import 'package:namaste_tripathi/bloc/provider/provider_cubit.dart';
 import 'package:namaste_tripathi/bloc/session/session_bloc.dart';
 import 'package:namaste_tripathi/core/theme.dart';
 import 'package:namaste_tripathi/data/provider_models.dart';
+import 'package:namaste_tripathi/data/repositories.dart';
 import 'package:namaste_tripathi/features/auth/role_screen.dart';
 import 'package:namaste_tripathi/features/provider/provider_shell.dart';
 import 'package:namaste_tripathi/features/shell/main_shell.dart';
 
 void main() {
   final fixed = DateTime(2026, 11, 28, 12);
+
+  providerSourceTests();
 
   group('ProviderCubit', () {
     ProviderCubit make() => ProviderCubit(clock: () => fixed);
@@ -187,5 +190,91 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Tile repair'), findsOneWidget);
     expect(find.textContaining('90 min'), findsOneWidget);
+  });
+}
+
+class _FakeSource implements ProviderSource {
+  _FakeSource([this.workspace]);
+
+  final ProviderWorkspace? workspace;
+  final calls = <String>[];
+
+  @override
+  Future<ProviderWorkspace?> fetch() async => workspace;
+
+  @override
+  Future<void> saveBusiness(
+    BusinessProfile business, {
+    required bool available,
+  }) async => calls.add('business:${business.businessName}:$available');
+
+  @override
+  Future<OfferedService?> addService(OfferedService service) async {
+    calls.add('add:${service.name}');
+    return service.copyWith(id: 'db-1');
+  }
+
+  @override
+  Future<void> updateService(OfferedService service) async =>
+      calls.add('update:${service.id}');
+
+  @override
+  Future<void> removeService(String id) async => calls.add('remove:$id');
+
+  @override
+  Future<void> setJobStatus(
+    String id,
+    JobStatus status, {
+    DateTime? completedAt,
+  }) async => calls.add('job:$id:${status.name}');
+}
+
+void providerSourceTests() {
+  group('ProviderCubit with a source', () {
+    test('load replaces the sample with the provider\'s own workspace', () async {
+      final source = _FakeSource(
+        const ProviderWorkspace(
+          business: BusinessProfile(
+            businessName: 'Real Co',
+            category: 'Cleaning',
+            about: '',
+            area: '',
+          ),
+          available: false,
+          services: [],
+          jobs: [],
+        ),
+      );
+      final c = ProviderCubit(source: source);
+      await c.load();
+      expect(c.state.business.businessName, 'Real Co');
+      expect(c.state.available, isFalse);
+      expect(c.state.jobs, isEmpty);
+    });
+
+    test('a failed read keeps the sample on screen', () async {
+      final c = ProviderCubit(source: _FakeSource());
+      final before = c.state;
+      await c.load();
+      expect(c.state, before);
+    });
+
+    test('actions are written through and a new service gets its db id', () async {
+      final source = _FakeSource();
+      final c = ProviderCubit(source: source);
+      c.accept('j1');
+      c.setAvailable(false);
+      await c.addService('Painting', 100, 30);
+      expect(c.state.services.last.id, 'db-1');
+      c.updateService(c.state.services.last.copyWith(price: 120));
+      c.removeService('db-1');
+      expect(source.calls, [
+        'job:j1:accepted',
+        'business:Tripathi Home Care:false',
+        'add:Painting',
+        'update:db-1',
+        'remove:db-1',
+      ]);
+    });
   });
 }
