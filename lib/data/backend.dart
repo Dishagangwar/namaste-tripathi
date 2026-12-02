@@ -8,6 +8,7 @@ import 'remote/catalog_repository.dart';
 import 'remote/config_repository.dart';
 import 'remote/favourites_repository.dart';
 import 'remote/orders_repository.dart';
+import 'remote/provider_repository.dart';
 import 'remote/rides_repository.dart';
 import '../core/supabase_config.dart';
 import 'remote/supabase_service.dart';
@@ -109,6 +110,11 @@ class Backend {
 
   static OrdersSource orders() =>
       isDemo ? ApiOrdersRepository(client) : const OrdersRepository();
+
+  /// Null in demo mode: the provider workspace then stays on its in-memory
+  /// sample, exactly as before.
+  static ProviderSource? provider() =>
+      isDemo ? null : const ProviderRepository();
 
   static RidesSource rides() =>
       isDemo ? ApiRidesRepository(client) : const RidesRepository();
