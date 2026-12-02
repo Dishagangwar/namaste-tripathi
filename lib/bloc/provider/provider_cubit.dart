@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/provider_models.dart';
+import '../../data/repositories.dart';
 
 class ProviderState extends Equatable {
   const ProviderState({
@@ -71,26 +72,64 @@ class ProviderState extends Equatable {
 
 /// Everything the service-provider side of the app works with.
 ///
-/// There is no provider backend yet, so this starts from a sample workload
-/// (see [ProviderCubit.sample]) and every action changes it in memory. When
-/// a backend exists, this is the one place that needs to talk to it.
+/// With a [ProviderSource] (Supabase), [load] replaces the sample with the
+/// signed-in provider's own business, services and jobs, and every action is
+/// shown straight away and then written through. Without one -- the demo
+/// backend, a build with no key, tests -- it runs on the in-memory sample.
 class ProviderCubit extends Cubit<ProviderState> {
-  ProviderCubit({DateTime Function()? clock})
+  ProviderCubit({DateTime Function()? clock, this._source})
     : _now = clock ?? DateTime.now,
       super(_seed((clock ?? DateTime.now)()));
 
   final DateTime Function() _now;
+  final ProviderSource? _source;
 
-  void setAvailable(bool value) => emit(state.copyWith(available: value));
+  /// Ids the cubit invented while the database has not answered yet.
+  static const _localPrefix = 'svc-';
+  bool _isLocal(String id) => id.startsWith(_localPrefix);
 
-  void _setStatus(String id, JobStatus status, {DateTime? completedAt}) => emit(
-    state.copyWith(
-      jobs: [
-        for (final j in state.jobs)
-          j.id == id ? j.copyWith(status: status, completedAt: completedAt) : j,
-      ],
-    ),
+  /// Reads the provider's workspace. A failed read keeps what is on screen.
+  Future<void> load() async {
+    final source = _source;
+    if (source == null) return;
+    final workspace = await source.fetch();
+    if (workspace == null || isClosed) return;
+    emit(
+      ProviderState(
+        available: workspace.available,
+        business: workspace.business,
+        services: workspace.services,
+        jobs: workspace.jobs,
+        // Reviews of a provider belong to the public directory listing, not
+        // to this workspace, so a real account starts without any.
+        reviews: const [],
+      ),
+    );
+  }
+
+  void _saveBusiness() => _source?.saveBusiness(
+    state.business,
+    available: state.available,
   );
+
+  void setAvailable(bool value) {
+    emit(state.copyWith(available: value));
+    _saveBusiness();
+  }
+
+  void _setStatus(String id, JobStatus status, {DateTime? completedAt}) {
+    emit(
+      state.copyWith(
+        jobs: [
+          for (final j in state.jobs)
+            j.id == id
+                ? j.copyWith(status: status, completedAt: completedAt)
+                : j,
+        ],
+      ),
+    );
+    _source?.setJobStatus(id, status, completedAt: completedAt);
+  }
 
   void accept(String id) => _setStatus(id, JobStatus.accepted);
   void decline(String id) => _setStatus(id, JobStatus.declined);
@@ -98,34 +137,52 @@ class ProviderCubit extends Cubit<ProviderState> {
   void complete(String id) =>
       _setStatus(id, JobStatus.completed, completedAt: _now());
 
-  void addService(String name, double price, int minutes) => emit(
-    state.copyWith(
-      services: [
-        ...state.services,
-        OfferedService(
-          id: 'svc-${_now().microsecondsSinceEpoch}',
-          name: name.trim(),
-          price: price,
-          minutes: minutes,
-        ),
-      ],
-    ),
-  );
+  Future<void> addService(String name, double price, int minutes) async {
+    final local = OfferedService(
+      id: '$_localPrefix${_now().microsecondsSinceEpoch}',
+      name: name.trim(),
+      price: price,
+      minutes: minutes,
+    );
+    emit(state.copyWith(services: [...state.services, local]));
 
-  void updateService(OfferedService service) => emit(
-    state.copyWith(
-      services: [
-        for (final s in state.services) s.id == service.id ? service : s,
-      ],
-    ),
-  );
+    // Swap in the stored row so later edits address the database id.
+    final stored = await _source?.addService(local);
+    if (stored == null || isClosed) return;
+    emit(
+      state.copyWith(
+        services: [
+          for (final s in state.services)
+            s.id == local.id ? stored.copyWith(active: s.active) : s,
+        ],
+      ),
+    );
+  }
 
-  void removeService(String id) => emit(
-    state.copyWith(services: state.services.where((s) => s.id != id).toList()),
-  );
+  void updateService(OfferedService service) {
+    emit(
+      state.copyWith(
+        services: [
+          for (final s in state.services) s.id == service.id ? service : s,
+        ],
+      ),
+    );
+    if (!_isLocal(service.id)) _source?.updateService(service);
+  }
 
-  void updateBusiness(BusinessProfile business) =>
-      emit(state.copyWith(business: business));
+  void removeService(String id) {
+    emit(
+      state.copyWith(
+        services: state.services.where((s) => s.id != id).toList(),
+      ),
+    );
+    if (!_isLocal(id)) _source?.removeService(id);
+  }
+
+  void updateBusiness(BusinessProfile business) {
+    emit(state.copyWith(business: business));
+    _saveBusiness();
+  }
 
   static ProviderState _seed(DateTime now) {
     DateTime at(int dayOffset, int hour) =>
