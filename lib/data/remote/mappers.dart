@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme.dart';
 import '../icon_registry.dart';
 import '../models.dart';
+import '../provider_models.dart';
 
 /// Row -> model translation for every Supabase table.
 ///
@@ -409,3 +410,71 @@ AppConfig appConfigFromRow(Map<String, dynamic> row, AppConfig fallback) {
     travelerTip: tip ?? fallback.travelerTip,
   );
 }
+
+// ------------------------------------------------------- provider workspace
+
+const _jobStatusWire = {
+  JobStatus.requested: 'requested',
+  JobStatus.accepted: 'accepted',
+  JobStatus.inProgress: 'in_progress',
+  JobStatus.completed: 'completed',
+  JobStatus.declined: 'declined',
+};
+
+String jobStatusToWire(JobStatus status) => _jobStatusWire[status]!;
+
+JobStatus jobStatusFromWire(String? wire) => _jobStatusWire.entries
+    .firstWhere(
+      (e) => e.value == wire,
+      orElse: () => const MapEntry(JobStatus.requested, 'requested'),
+    )
+    .key;
+
+DateTime _time(Map<String, dynamic> row, String key) =>
+    DateTime.tryParse(str(row, key))?.toLocal() ?? DateTime.now();
+
+BusinessProfile businessFromRow(Map<String, dynamic> row) => BusinessProfile(
+  businessName: str(row, 'business_name'),
+  category: str(row, 'category'),
+  about: str(row, 'about'),
+  area: str(row, 'area'),
+);
+
+/// `user_id` is left to the column default (`auth.uid()`); on upsert the
+/// conflict target is that same column.
+Map<String, dynamic> businessToRow(BusinessProfile b, bool available) => {
+  'business_name': b.businessName,
+  'category': b.category,
+  'about': b.about,
+  'area': b.area,
+  'available': available,
+};
+
+OfferedService offeredServiceFromRow(Map<String, dynamic> row) =>
+    OfferedService(
+      id: str(row, 'id'),
+      name: str(row, 'name'),
+      price: dbl(row, 'price'),
+      minutes: integer(row, 'minutes', 60),
+      active: boolean(row, 'active', true),
+    );
+
+/// No `id` or `provider_id`: the database assigns both.
+Map<String, dynamic> offeredServiceToRow(OfferedService s) => {
+  'name': s.name,
+  'price': s.price,
+  'minutes': s.minutes,
+  'active': s.active,
+};
+
+JobRequest jobFromRow(Map<String, dynamic> row) => JobRequest(
+  id: str(row, 'id'),
+  customer: str(row, 'customer_name'),
+  service: str(row, 'service'),
+  scheduledFor: _time(row, 'scheduled_for'),
+  address: str(row, 'address'),
+  amount: dbl(row, 'amount'),
+  notes: str(row, 'notes'),
+  status: jobStatusFromWire(strOrNull(row, 'status')),
+  completedAt: row['completed_at'] == null ? null : _time(row, 'completed_at'),
+);
