@@ -1,4 +1,5 @@
 import 'models.dart';
+import 'provider_models.dart';
 import 'remote/catalog_repository.dart' show CatalogData;
 
 export 'remote/catalog_repository.dart' show CatalogData;
@@ -111,4 +112,42 @@ abstract interface class OrdersSource {
 abstract interface class RidesSource {
   Future<List<Ride>?> fetch();
   Future<Ride?> book(Ride ride);
+}
+
+/// Everything the service-provider workspace shows, as one read.
+class ProviderWorkspace {
+  const ProviderWorkspace({
+    required this.business,
+    required this.available,
+    required this.services,
+    required this.jobs,
+  });
+
+  final BusinessProfile business;
+  final bool available;
+  final List<OfferedService> services;
+  final List<JobRequest> jobs;
+}
+
+/// The signed-in provider's business, services and jobs.
+///
+/// Writes are fire-and-forget from the cubit's point of view: it has already
+/// shown the change, so a failure is logged by the implementation rather than
+/// thrown into the UI.
+abstract interface class ProviderSource {
+  /// Null means there was nothing to read from -- keep what is on screen.
+  Future<ProviderWorkspace?> fetch();
+
+  Future<void> saveBusiness(BusinessProfile business, {required bool available});
+
+  /// Returns the stored service, carrying its database id, or null.
+  Future<OfferedService?> addService(OfferedService service);
+  Future<void> updateService(OfferedService service);
+  Future<void> removeService(String id);
+
+  Future<void> setJobStatus(
+    String id,
+    JobStatus status, {
+    DateTime? completedAt,
+  });
 }
