@@ -60,12 +60,13 @@ class OfferedService {
   final bool active;
 
   OfferedService copyWith({
+    String? id,
     String? name,
     double? price,
     int? minutes,
     bool? active,
   }) => OfferedService(
-    id: id,
+    id: id ?? this.id,
     name: name ?? this.name,
     price: price ?? this.price,
     minutes: minutes ?? this.minutes,
