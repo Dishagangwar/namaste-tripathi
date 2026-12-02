@@ -8,6 +8,7 @@ import 'package:namaste_tripathi/core/theme.dart';
 import 'package:namaste_tripathi/data/icon_registry.dart';
 import 'package:namaste_tripathi/data/mock_data.dart';
 import 'package:namaste_tripathi/data/models.dart';
+import 'package:namaste_tripathi/data/provider_models.dart';
 import 'package:namaste_tripathi/data/remote/catalog_repository.dart';
 import 'package:namaste_tripathi/data/remote/mappers.dart';
 
@@ -411,6 +412,62 @@ void main() {
 
       await sub.cancel();
       await bloc.close();
+    });
+  });
+
+  group('provider workspace rows', () {
+    test('every job status survives the wire and back', () {
+      for (final status in JobStatus.values) {
+        expect(jobStatusFromWire(jobStatusToWire(status)), status);
+      }
+      expect(jobStatusToWire(JobStatus.inProgress), 'in_progress');
+      expect(jobStatusFromWire('nonsense'), JobStatus.requested);
+    });
+
+    test('a job row parses, including a completed time', () {
+      final job = jobFromRow({
+        'id': 'abc',
+        'customer_name': 'Aarav',
+        'service': 'Leak repair',
+        'scheduled_for': '2026-12-02T10:30:00Z',
+        'address': 'B-14',
+        'amount': '450.00',
+        'status': 'completed',
+        'completed_at': '2026-12-02T12:00:00Z',
+      });
+      expect(job.customer, 'Aarav');
+      expect(job.amount, 450);
+      expect(job.status, JobStatus.completed);
+      expect(job.completedAt, isNotNull);
+    });
+
+    test('a service and a business round-trip through their payloads', () {
+      const service = OfferedService(
+        id: 'x',
+        name: 'Fan fitting',
+        price: 300,
+        minutes: 45,
+        active: false,
+      );
+      expect(offeredServiceToRow(service), {
+        'name': 'Fan fitting',
+        'price': 300.0,
+        'minutes': 45,
+        'active': false,
+      });
+      final back = offeredServiceFromRow({'id': 'x', ...offeredServiceToRow(service)});
+      expect(back.active, isFalse);
+      expect(back.minutes, 45);
+
+      const business = BusinessProfile(
+        businessName: 'Co',
+        category: 'Cleaning',
+        about: 'a',
+        area: 'b',
+      );
+      final row = businessToRow(business, false);
+      expect(row['available'], isFalse);
+      expect(businessFromRow(row).businessName, 'Co');
     });
   });
 }
