@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../bloc/provider/provider_cubit.dart';
 import '../shell/main_shell.dart';
 import 'provider_dashboard_screen.dart';
 import 'provider_earnings_screen.dart';
@@ -35,6 +37,13 @@ class ProviderShell extends StatefulWidget {
 
 class ProviderShellState extends State<ProviderShell> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // Pull the signed-in provider's own workspace; a no-op without Supabase.
+    context.read<ProviderCubit>().load();
+  }
 
   static ProviderShellState of(BuildContext context) =>
       context.findAncestorStateOfType<ProviderShellState>()!;
