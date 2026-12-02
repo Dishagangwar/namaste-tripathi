@@ -78,6 +78,7 @@ A build with no key skips verification entirely, so the screens stay walkable.
 | `profiles` | Profile, home greeting | the signed-in user |
 | `bookings` | My Bookings | the signed-in user |
 | `favourites` | Saved / Favourites | the signed-in user |
+| `provider_businesses`, `provider_services`, `provider_jobs` | Service-provider workspace | the signed-in provider (customers can read and raise their own jobs) |
 
 Catalogue tables grant `select` to `anon` and `authenticated` and nothing
 else. `profiles`, `bookings` and `favourites` are row-level isolated: a row is
