@@ -4,10 +4,10 @@ A Flutter rebuild of the city super-app from the reference recording — food
 delivery, hotel booking, real estate, bike taxi and a service-provider
 directory, all behind one OTP sign-in.
 
-The catalogue, sign-in and bookings are backed by **Supabase**. The app also
-ships with the full catalogue bundled in `lib/data/mock_data.dart`, and falls
-back to it whenever Supabase is not configured or not reachable -- so every
-flow stays clickable end to end with no key at all.
+**Supabase** is the only backend: catalogue, sign-in and everything the user
+saves. There is no demo mode and no bundled sample data in the app. A build
+without a key shows a setup error, and a server that cannot be reached shows a
+retry screen.
 
 ## Running it
 
@@ -16,7 +16,7 @@ flutter pub get
 flutter run --dart-define=SUPABASE_PUBLISHABLE_KEY=<your key>
 ```
 
-Without the key the app runs on the bundled catalogue. Tested on
+The key is required. Tested on
 Flutter 3.47 / Dart 3.13. iOS, Android and web targets are generated.
 
 ## Supabase
@@ -63,8 +63,6 @@ provider under Authentication > Providers > Phone. Until one is attached:
   with a fixed code; or
 - **local** -- `supabase start` picks up `[auth.sms.test_otp]` in
   `supabase/config.toml` (`+91 99999 99999` / `123456`).
-
-A build with no key skips verification entirely, so the screens stay walkable.
 
 ### What lives where
 
@@ -153,8 +151,10 @@ assets/
   images/      59 bundled photos, referenced by lib/data/images.dart
 lib/
   core/        theme tokens, shared widgets, app state, Supabase config
-  data/        models, bundled catalogue, photo catalogue, icon registry
+  data/        models, repository interfaces, photo catalogue, icon registry
     remote/      Supabase client, repositories, row mappers
+test/
+  support/     fake server and sample data, used by tests only
 supabase/
   migrations/  schema, RLS policies, sign-up trigger
   seed.sql     the catalogue as SQL
@@ -170,10 +170,8 @@ supabase/
     bookings/ offers/ profile/
 ```
 
-State is plain `ChangeNotifier` + `provider`: `SessionState`, `CartState`,
-`FavouritesState`, `BookingsState`, `CatalogState`. Screens read the catalogue
-through `CatalogState` rather than the `k...` lists, which is what lets the
-dashboard be the source of truth; the lists remain as the offline fallback.
+State is `flutter_bloc`. Screens read the catalogue through `CatalogBloc`, so
+the database is the source of truth.
 
 ## Notes
 
@@ -190,9 +188,8 @@ dashboard be the source of truth; the lists remain as the offline fallback.
   grouping (1,20,000 rather than 120,000).
 - The cart does real coupon maths against the minimum-order rule, so totals
   differ slightly from the fixed numbers shown in the recording.
-- Every Supabase call is wrapped: a failure logs and falls back rather than
-  throwing into the widget tree. `test/supabase_mapping_test.dart` pins the
-  row mapping and the fallback; `test/supabase_seed_test.dart` fails the build
+- Supabase failures are logged. A failed catalogue or config load shows a
+  retry screen. `test/supabase_mapping_test.dart` pins the row mapping; `test/supabase_seed_test.dart` fails the build
   if the seed points at a missing asset, an unregistered icon, or a table no
   migration creates.
 - Images are still bundled assets, and the seed stores those same asset paths.
