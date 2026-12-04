@@ -41,7 +41,9 @@ class ProviderProfileScreen extends StatelessWidget {
                   radius: 30,
                   backgroundColor: Colors.white,
                   child: Text(
-                    p.business.businessName.characters.first,
+                    p.business.businessName.isEmpty
+                        ? '?'
+                        : p.business.businessName.characters.first,
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,

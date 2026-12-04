@@ -36,10 +36,12 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
     final config = context.watch<ConfigBloc>().state;
     final rides = context.watch<RidesBloc>().state;
 
-    // Served by `/config`, so the fares and ETAs can change without a
-    // release. The list is never empty -- it falls back to the bundled
-    // classes -- but the index is clamped in case it shrinks underneath us.
+    // Served from the database, so fares and ETAs can change without a
+    // release. The index is clamped in case the list shrinks underneath us.
     final options = config.rideOptions;
+    if (options.isEmpty) {
+      return const Center(child: CircularProgressIndicator());
+    }
     final selected = _selectedRide.clamp(0, options.length - 1);
 
     return SafeArea(
