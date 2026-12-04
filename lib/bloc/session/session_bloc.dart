@@ -10,9 +10,7 @@ part 'session_state.dart';
 /// Sign-in and the profile that belongs to it.
 ///
 /// Two ways in: Google through the native account picker, and phone OTP where
-/// an SMS provider is configured. A build with no Supabase key runs against
-/// the demo backend, which grants a session without any console setup -- but
-/// it says so rather than reporting a sign-in that did not happen.
+/// an SMS provider is configured.
 class SessionBloc extends Bloc<SessionEvent, SessionState> {
   SessionBloc({AuthSource? auth})
     : auth = auth ?? Backend.auth(),
@@ -57,7 +55,6 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
     emit(switch (result.outcome) {
       SignInOutcome.signedIn => state.copyWith(
         status: SessionStatus.authenticated,
-        signedInWithDemoBackend: result.isDemo,
       ),
       // Back to idle with no message: the account sheet was dismissed.
       SignInOutcome.cancelled => state.copyWith(
