@@ -1,15 +1,13 @@
 part of 'catalog_bloc.dart';
 
-enum CatalogStatus { initial, loading, ready }
+enum CatalogStatus { initial, loading, ready, failed }
 
 /// The browsable catalogue.
 ///
-/// Never empty: it starts on the catalogue bundled with the app so the first
-/// frame has something to paint, then swaps in the Supabase rows. [isLive]
-/// says which of the two is on screen.
+/// Empty until Supabase answers. [isLive] says whether it has.
 final class CatalogState extends Equatable {
-  CatalogState.bundled()
-    : this._fromData(CatalogData.bundled(), CatalogStatus.initial);
+  CatalogState.initial()
+    : this._fromData(const CatalogData.empty(), CatalogStatus.initial);
 
   const CatalogState({
     required this.status,
@@ -39,7 +37,7 @@ final class CatalogState extends Equatable {
   final List<Offer> offers;
   final List<Coupon> coupons;
 
-  /// True once these lists came from Supabase rather than the bundled data.
+  /// True once these lists came from Supabase.
   final bool isLive;
 
   bool get isLoading => status == CatalogStatus.loading;

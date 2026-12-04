@@ -10,13 +10,12 @@ part 'catalog_state.dart';
 
 /// Owns the catalogue for the whole app.
 ///
-/// The repository never throws and falls back to the bundled lists, so this
-/// bloc has no failure state to model -- the worst case is simply that
-/// `isLive` stays false.
+/// A failed read keeps whatever was already loaded; with nothing loaded the
+/// state is [CatalogStatus.failed] and the UI offers a retry.
 class CatalogBloc extends Bloc<CatalogEvent, CatalogState> {
   CatalogBloc({CatalogSource? repository})
     : repository = repository ?? Backend.catalog(),
-      super(CatalogState.bundled()) {
+      super(CatalogState.initial()) {
     on<CatalogRequested>(_onRequested);
     on<CatalogRefreshed>(_onRefreshed);
   }
@@ -39,8 +38,12 @@ class CatalogBloc extends Bloc<CatalogEvent, CatalogState> {
 
   Future<void> _load(Emitter<CatalogState> emit) async {
     emit(state.copyWith(status: CatalogStatus.loading));
-    final data = await repository.fetch();
-    _loadedOnce = true;
-    emit(CatalogState._fromData(data, CatalogStatus.ready));
+    try {
+      final data = await repository.fetch();
+      _loadedOnce = true;
+      emit(CatalogState._fromData(data, CatalogStatus.ready));
+    } catch (_) {
+      emit(state.copyWith(status: CatalogStatus.failed));
+    }
   }
 }
