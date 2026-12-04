@@ -26,8 +26,8 @@ class SupabaseConfig {
   static String get key =>
       _publishableKey.isNotEmpty ? _publishableKey : _anonKey;
 
-  /// False when the app was built without a usable key. Every repository
-  /// falls back to the bundled catalogue in that case, so the UI still runs.
+  /// False when the app was built without a usable key, in which case it
+  /// shows a setup error instead of starting.
   ///
   /// A key has to actually look like one: the checked-in launch config holds
   /// a `PASTE_YOUR_...` placeholder, and treating that as real would leave a

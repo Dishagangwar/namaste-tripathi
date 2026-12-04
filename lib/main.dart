@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,6 +12,7 @@ import 'bloc/preferences/preferences_cubit.dart';
 import 'bloc/provider/provider_cubit.dart';
 import 'bloc/rides/rides_bloc.dart';
 import 'bloc/session/session_bloc.dart';
+import 'core/supabase_config.dart';
 import 'core/theme.dart';
 import 'data/backend.dart';
 import 'data/remote/supabase_service.dart';
@@ -27,24 +27,36 @@ Future<void> main() async {
       statusBarBrightness: Brightness.light,
     ),
   );
-  // Never throws: without a key, or with the project unreachable, the app
-  // runs on the bundled catalogue instead of failing to start.
   await SupabaseService.initialize();
 
-  // Loud on purpose. A build that quietly lands on the demo backend looks
-  // exactly like a working one -- it signs you in, accepts bookings, and
-  // keeps none of it -- so the first line in the console says which it is.
-  if (kDebugMode) {
-    debugPrint('=' * 62);
-    debugPrint('  BACKEND: ${Backend.mode.name.toUpperCase()}');
-    debugPrint('  ${Backend.reason}');
-    if (Backend.isDemo) {
-      debugPrint('  Nothing you do will be saved to Supabase.');
-    }
-    debugPrint('=' * 62);
+  // The app has no offline stand-in: without Supabase it says why and stops.
+  if (!SupabaseService.isReady) {
+    runApp(const _SetupErrorApp());
+    return;
   }
 
   runApp(const NamasteTripathiApp());
+}
+
+/// Shown instead of the app when the build cannot reach Supabase at all.
+class _SetupErrorApp extends StatelessWidget {
+  const _SetupErrorApp();
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: Scaffold(
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Text(
+            'Namaste Tripathi could not start.\n\n${SupabaseConfig.diagnosis}',
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class NamasteTripathiApp extends StatelessWidget {
