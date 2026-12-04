@@ -1,6 +1,6 @@
 import '../mock_data.dart';
-import '../models.dart';
-import '../remote/mappers.dart';
+import 'package:namaste_tripathi/data/models.dart';
+import 'package:namaste_tripathi/data/remote/mappers.dart';
 
 /// The types Retrofit deserialises into.
 ///
