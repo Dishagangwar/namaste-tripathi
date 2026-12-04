@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:namaste_tripathi/data/api/api_client.dart';
-import 'package:namaste_tripathi/data/api/api_repositories.dart';
-import 'package:namaste_tripathi/data/api/demo_backend.dart';
+import 'support/api/api_client.dart';
+import 'support/api/api_repositories.dart';
+import 'support/api/demo_backend.dart';
 import 'package:namaste_tripathi/data/models.dart';
 
 /// The demo backend driven through real Dio, with no mocks: these are the
@@ -124,10 +124,6 @@ void main() {
       expect(result.isSignedIn, isTrue);
       expect(result.isCancelled, isFalse);
       expect(auth.isSignedIn, isTrue);
-
-      // And it admits what it is. Without this the demo backend is a
-      // convincing impersonation of a working Google integration.
-      expect(result.isDemo, isTrue);
 
       // And it is a real session as far as the rest of the backend cares.
       expect((await auth.fetchProfile())?['full_name'], 'Demo User');

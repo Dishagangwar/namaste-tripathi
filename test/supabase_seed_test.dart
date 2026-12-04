@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:namaste_tripathi/data/icon_registry.dart';
-import 'package:namaste_tripathi/data/mock_data.dart';
+import 'support/mock_data.dart';
 import 'package:namaste_tripathi/data/models.dart';
 
 /// The seed is hand-written SQL, so nothing in the build checks it against

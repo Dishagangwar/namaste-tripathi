@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:namaste_tripathi/data/api/wire.dart';
+import 'support/api/wire.dart';
 import 'package:namaste_tripathi/data/models.dart';
 
 /// The types Retrofit deserialises into.

@@ -8,8 +8,8 @@ import 'dart:async' as _i5;
 
 import 'package:dio/dio.dart' as _i3;
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:namaste_tripathi/data/api/api_service.dart' as _i4;
-import 'package:namaste_tripathi/data/api/wire.dart' as _i2;
+import 'support/api/api_service.dart' as _i4;
+import 'support/api/wire.dart' as _i2;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values

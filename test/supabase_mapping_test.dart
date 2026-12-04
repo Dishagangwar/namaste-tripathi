@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:namaste_tripathi/bloc/catalog/catalog_bloc.dart';
-import 'package:namaste_tripathi/data/backend.dart';
 import 'package:namaste_tripathi/core/google_auth_config.dart';
 import 'package:namaste_tripathi/core/supabase_config.dart';
 import 'package:namaste_tripathi/core/theme.dart';
 import 'package:namaste_tripathi/data/icon_registry.dart';
-import 'package:namaste_tripathi/data/mock_data.dart';
+import 'support/mock_data.dart';
 import 'package:namaste_tripathi/data/models.dart';
 import 'package:namaste_tripathi/data/provider_models.dart';
 import 'package:namaste_tripathi/data/remote/catalog_repository.dart';
@@ -272,25 +271,6 @@ void main() {
     });
   });
 
-  group('backend choice', () {
-    tearDown(Backend.reset);
-
-    test('it says why it picked what it picked', () {
-      // Without a key compiled in, a test build falls back to demo.
-      Backend.reset();
-      expect(Backend.isDemo, isTrue);
-      // The message has to name the missing define, not just say
-      // "unconfigured": that vagueness cost three separate bug hunts.
-      expect(Backend.reason, contains('no BACKEND define'));
-      expect(Backend.reason, contains('SUPABASE_PUBLISHABLE_KEY'));
-    });
-
-    test('a forced mode says it was forced', () {
-      Backend.mode = BackendMode.supabase;
-      expect(Backend.reason, contains('forced'));
-    });
-  });
-
   group('Google client IDs', () {
     test('a real client ID is accepted', () {
       expect(
@@ -348,69 +328,19 @@ void main() {
     });
   });
 
-  group('catalogue fallback', () {
-    // This group is about the Supabase path specifically; without pinning
-    // it, a keyless checkout now resolves to the demo backend instead.
-    setUp(() => Backend.mode = BackendMode.supabase);
-    tearDown(Backend.reset);
-
-    test('the bundled snapshot matches the shipped lists', () {
-      final bundled = CatalogData.bundled();
-
-      expect(bundled.fromRemote, isFalse);
-      expect(bundled.restaurants, same(kRestaurants));
-      expect(bundled.hotels, same(kHotels));
-      expect(bundled.properties, same(kProperties));
-      expect(bundled.providers, same(kProviders));
-      expect(bundled.offers, same(kOffers));
-      expect(bundled.coupons, same(kCoupons));
+  group('without Supabase', () {
+    test('the catalogue read fails instead of inventing content', () async {
+      await expectLater(const CatalogRepository().fetch(), throwsStateError);
     });
 
-    test('the bloc opens on bundled data, before any event', () {
-      final state = CatalogBloc().state;
+    test('the bloc opens empty and reports a failed load', () async {
+      final bloc = CatalogBloc(repository: const CatalogRepository());
+      expect(bloc.state.restaurants, isEmpty);
 
-      expect(state.status, CatalogStatus.initial);
-      expect(state.isLive, isFalse);
-      expect(state.restaurants, isNotEmpty);
-      expect(state.restaurantById('r1')?.name, 'The Obsidian Grill');
-      expect(state.restaurantById('nope'), isNull);
-      expect(state.hotelById('h1'), isNotNull);
-      expect(state.propertyById('pr7')?.forRent, isTrue);
-      expect(state.providerById('sp1')?.category, 'Electricians');
-    });
-
-    test('an unreachable project leaves the UI on bundled data', () async {
-      // No key is compiled into the test binary, so the repository takes the
-      // offline path rather than attempting a request.
-      final bloc = CatalogBloc()..add(const CatalogRequested());
-      await bloc.stream.firstWhere((s) => s.status == CatalogStatus.ready);
-
-      expect(bloc.state.isLoading, isFalse);
+      bloc.add(const CatalogRequested());
+      await bloc.stream.firstWhere((s) => s.status == CatalogStatus.failed);
       expect(bloc.state.isLive, isFalse);
-      expect(bloc.state.restaurants, isNotEmpty);
-      expect(bloc.state.offers, isNotEmpty);
-      await bloc.close();
-    });
-
-    test('CatalogRequested loads once; CatalogRefreshed always re-fetches',
-        () async {
-      final bloc = CatalogBloc();
-      final seen = <CatalogStatus>[];
-      final sub = bloc.stream.listen((s) => seen.add(s.status));
-
-      bloc.add(const CatalogRequested());
-      await bloc.stream.firstWhere((s) => s.status == CatalogStatus.ready);
-
-      // The second request is swallowed, so no further loading state.
-      bloc.add(const CatalogRequested());
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      expect(seen.where((s) => s == CatalogStatus.loading).length, 1);
-
-      bloc.add(const CatalogRefreshed());
-      await bloc.stream.firstWhere((s) => s.status == CatalogStatus.ready);
-      expect(seen.where((s) => s == CatalogStatus.loading).length, 2);
-
-      await sub.cancel();
+      expect(bloc.state.restaurants, isEmpty);
       await bloc.close();
     });
   });
