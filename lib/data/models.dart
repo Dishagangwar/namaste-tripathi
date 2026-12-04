@@ -455,6 +455,16 @@ class AppConfig {
     required this.travelerTip,
   });
 
+  /// Nothing loaded yet.
+  static const empty = AppConfig(
+    categories: [],
+    wideCategory: ServiceCategory('', '', Icons.more_horiz),
+    savedPlaces: [],
+    rideOptions: [],
+    filters: {},
+    travelerTip: '',
+  );
+
   final List<ServiceCategory> categories;
   final ServiceCategory wideCategory;
   final List<SavedPlace> savedPlaces;
