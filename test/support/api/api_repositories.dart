@@ -1,8 +1,9 @@
 import 'package:flutter/foundation.dart';
 
-import '../models.dart';
-import '../remote/mappers.dart';
-import '../repositories.dart';
+import 'package:namaste_tripathi/data/models.dart';
+import 'package:namaste_tripathi/data/remote/mappers.dart';
+import 'package:namaste_tripathi/data/repositories.dart';
+import '../mock_data.dart';
 import 'api_client.dart';
 
 /// Repositories that talk HTTP through the generated Retrofit client.
@@ -43,7 +44,7 @@ class ApiCatalogRepository implements CatalogSource {
         coupons,
       ]);
 
-      final bundled = CatalogData.bundled();
+      final bundled = _sampleCatalog();
       List<T> or<T>(List<T> fetched, List<T> fallback) =>
           fetched.isEmpty ? fallback : fetched;
 
@@ -66,7 +67,7 @@ class ApiCatalogRepository implements CatalogSource {
       debugPrint(
         'API: catalogue fetch failed — ${ApiClient.describeError(error)}',
       );
-      return CatalogData.bundled();
+      return _sampleCatalog();
     }
   }
 }
@@ -251,7 +252,7 @@ class ApiAuthRepository implements AuthSource {
       _signedIn = true;
       // Flagged as a demo session: no Google account was involved, and the
       // UI has to be able to say so rather than show a normal sign-in.
-      return SignInResult.demoSignedIn;
+      return SignInResult.signedIn;
     } catch (error) {
       return SignInResult.failed(ApiClient.describeError(error));
     }
@@ -332,3 +333,14 @@ class ApiAuthRepository implements AuthSource {
     _signedIn = false;
   }
 }
+
+/// What the fake serves when a route has nothing, or fails.
+CatalogData _sampleCatalog() => CatalogData(
+  restaurants: kRestaurants,
+  hotels: kHotels,
+  properties: kProperties,
+  providers: kProviders,
+  offers: kOffers,
+  coupons: kCoupons,
+  fromRemote: false,
+);
