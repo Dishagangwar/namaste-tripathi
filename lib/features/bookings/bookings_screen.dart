@@ -7,6 +7,7 @@ import '../../core/theme.dart';
 import '../../core/motion.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
+import 'booking_summary_screen.dart';
 
 class BookingsScreen extends StatefulWidget {
   const BookingsScreen({super.key});
@@ -19,8 +20,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
   @override
   void initState() {
     super.initState();
-    // Pulls this user's own bookings from Supabase; a no-op when signed out,
-    // which leaves the sample itinerary on screen.
+    // Pulls this user's own bookings from Supabase; a no-op when signed out.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) context.read<BookingsBloc>().add(const BookingsRequested());
     });
@@ -143,8 +143,7 @@ class _BookingCard extends StatelessWidget {
 
     return AppCard(
       padding: EdgeInsets.zero,
-      onTap: () =>
-          showAppSnack(context, '${booking.title} — ${booking.reference}'),
+      onTap: () => _open(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -248,8 +247,7 @@ class _BookingCard extends StatelessWidget {
                       ),
                     ),
                     FilledButton(
-                      onPressed: () =>
-                          showAppSnack(context, 'Opening ${booking.title}.'),
+                      onPressed: () => _open(context),
                       style: FilledButton.styleFrom(
                         minimumSize: const Size(132, 46),
                         shape: RoundedRectangleBorder(
@@ -271,10 +269,17 @@ class _BookingCard extends StatelessWidget {
     );
   }
 
+  void _open(BuildContext context) =>
+      Navigator.of(context, rootNavigator: true).push(
+        MaterialPageRoute<void>(
+          builder: (_) => BookingSummaryScreen(booking: booking),
+        ),
+      );
+
   static IconData _kindIcon(String kind) => switch (kind) {
     'Luxury Stay' => Icons.king_bed_rounded,
     'Wellness' => Icons.spa_rounded,
-    'Dining' => Icons.restaurant_rounded,
+    'Dining' || 'Food Order' => Icons.restaurant_rounded,
     'Property Visit' => Icons.home_work_rounded,
     _ => Icons.handyman_rounded,
   };
