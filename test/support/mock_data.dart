@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'images.dart';
-import 'models.dart';
+import 'package:namaste_tripathi/data/images.dart';
+import 'package:namaste_tripathi/data/models.dart';
 
 // ---------------------------------------------------------------- categories
 const kCategories = <ServiceCategory>[
