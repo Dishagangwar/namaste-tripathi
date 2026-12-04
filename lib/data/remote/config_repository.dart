@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 
-import '../mock_data.dart';
 import '../models.dart';
 import '../repositories.dart';
 import 'mappers.dart';
@@ -11,7 +10,7 @@ import 'supabase_service.dart';
 ///
 /// Five small tables rather than one, because each is edited separately in
 /// the dashboard. They are assembled into the one [AppConfig] the app reads,
-/// which keeps the shape identical to the demo backend's `/config` payload.
+/// which one parser reads.
 class ConfigRepository implements ConfigSource {
   const ConfigRepository();
 
@@ -59,8 +58,6 @@ class ConfigRepository implements ConfigSource {
         settings[map['key']?.toString() ?? ''] = map['value']?.toString() ?? '';
       }
 
-      // Rebuilt into the wire shape `/config` serves so one parser covers
-      // both backends.
       return appConfigFromRow({
         'categories': [
           for (final row in results[0]) Map<String, dynamic>.from(row as Map),
@@ -73,7 +70,7 @@ class ConfigRepository implements ConfigSource {
         ],
         'filters': filters,
         'traveler_tip': settings['traveler_tip'],
-      }, kBundledConfig);
+      }, AppConfig.empty);
     } catch (error) {
       debugPrint('Supabase: config fetch failed — $error');
       return null;
