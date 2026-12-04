@@ -3,10 +3,11 @@ part of 'bookings_bloc.dart';
 enum BookingsStatus { initial, loading, ready }
 
 final class BookingsState extends Equatable {
-  BookingsState({List<Booking>? items, this.status = BookingsStatus.initial})
-    : items = items ?? List.unmodifiable(kBookings);
+  const BookingsState({
+    this.items = const [],
+    this.status = BookingsStatus.initial,
+  });
 
-  /// The sample itinerary, shown until the user's own bookings load.
   final List<Booking> items;
   final BookingsStatus status;
 
