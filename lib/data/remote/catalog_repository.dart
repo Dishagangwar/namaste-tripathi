@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 
-import '../mock_data.dart';
 import '../models.dart';
 import '../repositories.dart';
 import 'mappers.dart';
@@ -19,15 +18,14 @@ class CatalogData {
     required this.fromRemote,
   });
 
-  /// The catalogue bundled with the app, used until Supabase answers and
-  /// whenever it cannot be reached.
-  CatalogData.bundled()
-    : restaurants = kRestaurants,
-      hotels = kHotels,
-      properties = kProperties,
-      providers = kProviders,
-      offers = kOffers,
-      coupons = kCoupons,
+  /// Nothing loaded yet.
+  const CatalogData.empty()
+    : restaurants = const [],
+      hotels = const [],
+      properties = const [],
+      providers = const [],
+      offers = const [],
+      coupons = const [],
       fromRemote = false;
 
   final List<Restaurant> restaurants;
@@ -37,7 +35,7 @@ class CatalogData {
   final List<Offer> offers;
   final List<Coupon> coupons;
 
-  /// True when these lists came from Supabase rather than the bundled data.
+  /// True when these lists came from Supabase.
   final bool fromRemote;
 }
 
@@ -53,11 +51,13 @@ class CatalogRepository implements CatalogSource {
       'id, name, cuisine, rating, delivery_time, cost_for_two, image, tags, '
       'free_delivery, badge, sort_order';
 
-  /// Fetches the whole catalogue. Returns the bundled catalogue if Supabase
-  /// is not configured, is unreachable, or returns nothing usable.
+  /// Fetches the whole catalogue. Throws if Supabase cannot be read, so the
+  /// app can say so instead of showing stand-in content.
   @override
   Future<CatalogData> fetch() async {
-    if (!SupabaseService.isReady) return CatalogData.bundled();
+    if (!SupabaseService.isReady) {
+      throw StateError('Supabase is not configured.');
+    }
 
     try {
       final client = SupabaseService.client;
@@ -96,13 +96,6 @@ class CatalogRepository implements CatalogSource {
       final reviewRows = _rows(results[6]);
       final offerRows = _rows(results[7]);
       final couponRows = _rows(results[8]);
-
-      // An empty catalogue almost always means the seed has not been run
-      // yet; showing the bundled data beats showing empty screens.
-      if (restaurantRows.isEmpty && hotelRows.isEmpty && propertyRows.isEmpty) {
-        debugPrint('Supabase: catalogue is empty — run supabase/seed.sql.');
-        return CatalogData.bundled();
-      }
 
       final menuByRestaurant = <String, List<MenuItem>>{};
       for (final row in menuRows) {
@@ -148,28 +141,19 @@ class CatalogRepository implements CatalogSource {
           ),
       ];
 
-      final bundled = CatalogData.bundled();
       return CatalogData(
-        restaurants: restaurants.isEmpty ? bundled.restaurants : restaurants,
-        hotels: hotelRows.isEmpty
-            ? bundled.hotels
-            : [for (final row in hotelRows) hotelFromRow(row)],
-        properties: propertyRows.isEmpty
-            ? bundled.properties
-            : [for (final row in propertyRows) propertyFromRow(row)],
-        providers: providers.isEmpty ? bundled.providers : providers,
-        offers: offerRows.isEmpty
-            ? bundled.offers
-            : [for (final row in offerRows) offerFromRow(row)],
-        coupons: couponRows.isEmpty
-            ? bundled.coupons
-            : [for (final row in couponRows) couponFromRow(row)],
+        restaurants: restaurants,
+        hotels: [for (final row in hotelRows) hotelFromRow(row)],
+        properties: [for (final row in propertyRows) propertyFromRow(row)],
+        providers: providers,
+        offers: [for (final row in offerRows) offerFromRow(row)],
+        coupons: [for (final row in couponRows) couponFromRow(row)],
         fromRemote: true,
       );
     } catch (error, stack) {
       debugPrint('Supabase: catalogue fetch failed — $error');
       debugPrintStack(stackTrace: stack);
-      return CatalogData.bundled();
+      rethrow;
     }
   }
 
