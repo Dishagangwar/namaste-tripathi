@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../icon_registry.dart';
+import 'package:namaste_tripathi/data/icon_registry.dart';
 import '../mock_data.dart';
-import '../models.dart';
-import '../remote/mappers.dart' show orderStatusToWire;
+import 'package:namaste_tripathi/data/models.dart';
+import 'package:namaste_tripathi/data/remote/mappers.dart' show orderStatusToWire;
 
 /// The payloads the demo backend serves.
 ///
