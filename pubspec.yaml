@@ -35,13 +35,11 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   bloc: ^9.0.1
-  dio: ^5.7.0
   flutter_bloc: ^9.1.1
   equatable: ^2.0.7
   google_fonts: ^6.3.0
   supabase_flutter: ^2.8.0
   google_sign_in: ^7.2.0
-  retrofit: ^4.10.0
   google_maps_flutter: ^2.19.0
   geolocator: ^14.1.2
   geocoding: ^5.0.1
@@ -50,6 +48,9 @@ dependencies:
   path_provider: ^2.1.6
 
 dev_dependencies:
+  # Used by the fake server in test/support only.
+  dio: ^5.7.0
+  retrofit: ^4.10.0
   flutter_test:
     sdk: flutter
   mockito: ^5.4.6
