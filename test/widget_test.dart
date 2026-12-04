@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'support/demo_sources.dart';
 import 'package:namaste_tripathi/bloc/bookings/bookings_bloc.dart';
 import 'package:namaste_tripathi/bloc/cart/cart_bloc.dart';
 import 'package:namaste_tripathi/bloc/config/config_bloc.dart';
@@ -9,7 +10,7 @@ import 'package:namaste_tripathi/bloc/rides/rides_bloc.dart';
 import 'package:namaste_tripathi/bloc/session/session_bloc.dart';
 import 'package:namaste_tripathi/core/theme.dart';
 import 'package:namaste_tripathi/data/backend.dart';
-import 'package:namaste_tripathi/data/mock_data.dart';
+import 'support/mock_data.dart';
 import 'package:namaste_tripathi/data/payments.dart';
 import 'package:namaste_tripathi/features/biketaxi/bike_taxi_screen.dart';
 import 'package:namaste_tripathi/features/food/payment_screen.dart';
@@ -18,8 +19,8 @@ import 'package:namaste_tripathi/main.dart';
 void main() {
   // These cover the widgets, not a backend. Supabase mode short-circuits
   // without a key, so nothing is fetched and no timer is left pending.
-  setUp(() => Backend.mode = BackendMode.supabase);
-  tearDown(Backend.reset);
+  setUp(() => Backend.sources = const BackendSources());
+  tearDown(() => Backend.sources = DemoSources());
 
   testWidgets('onboarding shows the sign-in options', (tester) async {
     await tester.pumpWidget(const NamasteTripathiApp());
@@ -160,7 +161,10 @@ void main() {
       MultiBlocProvider(
         providers: [
           BlocProvider.value(value: rides),
-          BlocProvider(create: (_) => ConfigBloc()),
+          BlocProvider(
+            create: (_) => ConfigBloc(repository: DemoSources().config())
+              ..add(const ConfigRequested()),
+          ),
           BlocProvider(create: (_) => SessionBloc()),
         ],
         child: MaterialApp(
@@ -169,6 +173,8 @@ void main() {
         ),
       ),
     );
+    // Long enough for the fake server's simulated latency.
+    await tester.pump(const Duration(seconds: 2));
     await tester.pump();
 
     // No destination yet, so the saved places are offered.

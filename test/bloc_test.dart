@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'support/demo_sources.dart';
 import 'package:namaste_tripathi/bloc/cart/cart_bloc.dart';
-import 'package:namaste_tripathi/data/api/api_client.dart';
-import 'package:namaste_tripathi/data/api/demo_backend.dart';
+import 'support/api/api_client.dart';
+import 'support/api/demo_backend.dart';
 import 'package:namaste_tripathi/data/backend.dart';
 import 'package:namaste_tripathi/bloc/favourites/favourites_bloc.dart';
 import 'package:namaste_tripathi/bloc/session/session_bloc.dart';
 import 'package:namaste_tripathi/bloc/config/config_bloc.dart';
 import 'package:namaste_tripathi/bloc/orders/orders_bloc.dart';
 import 'package:namaste_tripathi/bloc/rides/rides_bloc.dart';
-import 'package:namaste_tripathi/data/mock_data.dart';
+import 'support/mock_data.dart';
 import 'package:namaste_tripathi/data/models.dart';
 import 'package:namaste_tripathi/data/repositories.dart';
 
@@ -137,10 +138,9 @@ void main() {
     // Against the demo backend, with the simulated network removed so the
     // tests do not sit waiting on it.
     setUp(() {
-      Backend.mode = BackendMode.demo;
-      Backend.client = ApiClient.demo(latency: Duration.zero);
+      Backend.sources = DemoSources(ApiClient.demo(latency: Duration.zero));
     });
-    tearDown(Backend.reset);
+    tearDown(() => Backend.sources = DemoSources());
 
     test('holds the typed number and country code', () async {
       final bloc = SessionBloc()
@@ -247,29 +247,6 @@ void main() {
       await bloc.close();
     });
 
-    test('a demo session is marked as one', () async {
-      // The bug this guards: the demo backend signs you in instantly with no
-      // Google sheet, and that was indistinguishable from the real thing all
-      // the way to the role screen.
-      final bloc = SessionBloc(auth: _FakeAuth(SignInResult.demoSignedIn))
-        ..add(const GoogleSignInRequested());
-
-      await bloc.stream
-          .firstWhere((s) => s.status == SessionStatus.authenticated);
-      expect(bloc.state.signedInWithDemoBackend, isTrue);
-      await bloc.close();
-    });
-
-    test('a real session is not marked as a demo one', () async {
-      final bloc = SessionBloc(auth: _FakeAuth(SignInResult.signedIn))
-        ..add(const GoogleSignInRequested());
-
-      await bloc.stream
-          .firstWhere((s) => s.status == SessionStatus.authenticated);
-      expect(bloc.state.signedInWithDemoBackend, isFalse);
-      await bloc.close();
-    });
-
     test("a failure carries the reason it was given", () async {
       final bloc = SessionBloc(
         auth: _FakeAuth(SignInResult.failed('This app is not registered.')),
@@ -304,26 +281,19 @@ void main() {
   });
 
   group('ConfigBloc', () {
-    test('starts on the bundled taxonomy, before anything is fetched', () {
+    test('starts empty, before anything is fetched', () {
       final state = ConfigBloc(repository: _FakeConfig(null)).state;
 
-      expect(state.categories, isNotEmpty);
-      expect(state.wideCategory.id, 'providers');
-      expect(state.rideOptions, isNotEmpty);
-      expect(state.savedPlaces, isNotEmpty);
-      expect(state.travelerTip, isNotEmpty);
+      expect(state.categories, isEmpty);
+      expect(state.rideOptions, isEmpty);
       expect(state.fromRemote, isFalse);
     });
 
-    test('a backend that cannot answer leaves the bundled values standing',
-        () async {
+    test('a backend that cannot answer is reported as a failure', () async {
       final bloc = ConfigBloc(repository: _FakeConfig(null))
         ..add(const ConfigRequested());
-      await bloc.stream.firstWhere((s) => s.status == ConfigStatus.ready);
+      await bloc.stream.firstWhere((s) => s.status == ConfigStatus.failed);
 
-      // The screens must never be left with empty chip rows or no tiles.
-      expect(bloc.state.categories, isNotEmpty);
-      expect(bloc.state.filtersFor(FilterGroup.cuisine), isNotEmpty);
       expect(bloc.state.fromRemote, isFalse);
       await bloc.close();
     });

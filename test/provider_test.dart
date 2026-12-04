@@ -18,13 +18,18 @@ import 'package:namaste_tripathi/features/auth/role_screen.dart';
 import 'package:namaste_tripathi/features/provider/provider_shell.dart';
 import 'package:namaste_tripathi/features/shell/main_shell.dart';
 
+import 'support/provider_sample.dart';
+
 void main() {
   final fixed = DateTime(2026, 11, 28, 12);
 
   providerSourceTests();
 
   group('ProviderCubit', () {
-    ProviderCubit make() => ProviderCubit(clock: () => fixed);
+    ProviderCubit make() => ProviderCubit(
+      clock: () => fixed,
+      initial: sampleProviderState(fixed),
+    );
 
     test('accepting, starting and completing a job moves it through', () {
       final c = make();
@@ -89,15 +94,23 @@ void main() {
   Widget app(Widget home, {SessionBloc? session}) => MultiBlocProvider(
     providers: [
       BlocProvider(create: (_) => session ?? SessionBloc()),
-      BlocProvider(create: (_) => ProviderCubit()),
+      BlocProvider(
+        create: (_) => ProviderCubit(
+          initial: sampleProviderState(DateTime.now()),
+        ),
+      ),
       // What the customer app reads once it is on screen.
       BlocProvider(create: (_) => CartBloc()),
       BlocProvider(create: (_) => FavouritesBloc()),
       BlocProvider(create: (_) => BookingsBloc()),
       BlocProvider(create: (_) => OrdersBloc()),
       BlocProvider(create: (_) => RidesBloc()),
-      BlocProvider(create: (_) => CatalogBloc()),
-      BlocProvider(create: (_) => ConfigBloc()),
+      BlocProvider(
+        create: (_) => CatalogBloc()..add(const CatalogRequested()),
+      ),
+      BlocProvider(
+        create: (_) => ConfigBloc()..add(const ConfigRequested()),
+      ),
       BlocProvider(create: (_) => PreferencesCubit()),
     ],
     child: MaterialApp(theme: buildAppTheme(), home: home),
@@ -252,16 +265,23 @@ void providerSourceTests() {
       expect(c.state.jobs, isEmpty);
     });
 
-    test('a failed read keeps the sample on screen', () async {
-      final c = ProviderCubit(source: _FakeSource());
+    test('a failed read keeps what is there and says so', () async {
+      final c = ProviderCubit(
+        source: _FakeSource(),
+        initial: sampleProviderState(DateTime(2026, 11, 28)),
+      );
       final before = c.state;
       await c.load();
-      expect(c.state, before);
+      expect(c.state.jobs, before.jobs);
+      expect(c.state.loadFailed, isTrue);
     });
 
     test('actions are written through and a new service gets its db id', () async {
       final source = _FakeSource();
-      final c = ProviderCubit(source: source);
+      final c = ProviderCubit(
+        source: source,
+        initial: sampleProviderState(DateTime(2026, 11, 28)),
+      );
       c.accept('j1');
       c.setAvailable(false);
       await c.addService('Painting', 100, 30);
