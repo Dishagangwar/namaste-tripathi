@@ -4,10 +4,8 @@ import 'remote/catalog_repository.dart' show CatalogData;
 
 export 'remote/catalog_repository.dart' show CatalogData;
 
-/// What the blocs depend on, so neither transport is baked into them.
-///
-/// Two implementations exist: the Supabase ones in `remote/`, and the HTTP
-/// ones in `api/` that talk to the demo backend.
+/// What the blocs depend on. The app implements these in `remote/`; tests
+/// stand in fakes.
 
 abstract interface class CatalogSource {
   Future<CatalogData> fetch();
@@ -36,26 +34,14 @@ abstract interface class FavouritesSource {
 enum SignInOutcome { signedIn, cancelled, failed }
 
 class SignInResult {
-  const SignInResult(this.outcome, {this.message, this.isDemo = false});
+  const SignInResult(this.outcome, {this.message});
 
   final SignInOutcome outcome;
 
   /// Set only when [outcome] is [SignInOutcome.failed].
   final String? message;
 
-  /// True when no real provider was involved and the session came from the
-  /// in-app demo backend.
-  ///
-  /// This exists because a fake sign-in that looks identical to a real one
-  /// is how an afternoon gets lost: the Google button appeared to work, went
-  /// straight to the next screen, and nothing had authenticated.
-  final bool isDemo;
-
   static const signedIn = SignInResult(SignInOutcome.signedIn);
-  static const demoSignedIn = SignInResult(
-    SignInOutcome.signedIn,
-    isDemo: true,
-  );
   static const cancelled = SignInResult(SignInOutcome.cancelled);
 
   factory SignInResult.failed(String message) =>
