@@ -3,10 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/catalog/catalog_bloc.dart';
 import '../../bloc/favourites/favourites_bloc.dart';
+import '../../bloc/orders/orders_bloc.dart';
 import '../../bloc/session/session_bloc.dart';
 
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import '../../data/models.dart';
 import '../offers/offers_screen.dart';
 import '../profile/help_centre_screen.dart';
 import '../profile/payment_methods_screen.dart';
@@ -19,98 +21,83 @@ class FoodOrdersScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final past = context
-        .watch<CatalogBloc>()
-        .state
-        .restaurants
-        .take(3)
-        .toList();
+    // The signed-in user's own orders, newest first.
+    final orders = context.watch<OrdersBloc>().state.items;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Your Orders')),
-      body: ListView.separated(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-        itemCount: past.length,
-        separatorBuilder: (_, _) => const SizedBox(height: 14),
-        itemBuilder: (_, i) {
-          final r = past[i];
-          final delivered = i > 0;
-          return AppCard(
-            padding: const EdgeInsets.all(14),
+      body: orders.isEmpty
+          ? Center(
+              child: Text(
+                'No orders yet.',
+                style: TextStyle(color: AppColors.muted),
+              ),
+            )
+          : ListView.separated(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+              itemCount: orders.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 14),
+              itemBuilder: (_, i) => _OrderCard(order: orders[i]),
+            ),
+    );
+  }
+}
+
+class _OrderCard extends StatelessWidget {
+  const _OrderCard({required this.order});
+
+  final FoodOrder order;
+
+  static const _statusLabels = {
+    OrderStatus.placed: 'Placed',
+    OrderStatus.preparing: 'Preparing',
+    OrderStatus.onTheWay: 'On the way',
+    OrderStatus.delivered: 'Delivered',
+    OrderStatus.cancelled: 'Cancelled',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final delivered = order.status == OrderStatus.delivered;
+    final items = order.itemCount;
+
+    return AppCard(
+      padding: const EdgeInsets.all(14),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 56,
+            height: 56,
+            child: AppImage(order.image, radius: 12),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Row(
-                  children: [
-                    SizedBox(
-                      width: 56,
-                      height: 56,
-                      child: AppImage(r.image, radius: 12),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            r.name,
-                            style: const TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            '${r.menu.first.name} × 1',
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              color: AppColors.muted,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Pill(
-                      delivered ? 'Delivered' : 'On the way',
-                      bg: delivered
-                          ? AppColors.successBg
-                          : AppColors.tintSurface,
-                      fg: delivered ? AppColors.success : AppColors.primary,
-                    ),
-                  ],
+                Text(
+                  order.restaurantName,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 12),
-                  child: Divider(),
-                ),
-                Row(
-                  children: [
-                    Text(
-                      rupees(r.menu.first.price),
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const Spacer(),
-                    OutlinedButton(
-                      onPressed: () =>
-                          showAppSnack(context, 'Reordering from ${r.name}.'),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.primary,
-                        side: BorderSide(color: AppColors.primary),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      child: const Text('Reorder'),
-                    ),
-                  ],
+                const SizedBox(height: 4),
+                Text(
+                  '$items ${items == 1 ? 'item' : 'items'} • '
+                  '${rupees(order.total)}',
+                  style: TextStyle(fontSize: 12.5, color: AppColors.muted),
                 ),
               ],
             ),
-          );
-        },
+          ),
+          Pill(
+            _statusLabels[order.status]!,
+            bg: delivered ? AppColors.successBg : AppColors.tintSurface,
+            fg: delivered ? AppColors.success : AppColors.primary,
+          ),
+        ],
       ),
     );
   }
