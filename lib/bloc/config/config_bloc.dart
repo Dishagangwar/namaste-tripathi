@@ -2,7 +2,6 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
 import '../../data/backend.dart';
-import '../../data/mock_data.dart';
 import '../../data/models.dart';
 import '../../data/repositories.dart';
 
@@ -12,9 +11,7 @@ part 'config_state.dart';
 /// The app's taxonomy: service tiles, filter chips, saved addresses, ride
 /// classes and editorial copy.
 ///
-/// It starts on the bundled values rather than empty, so every screen that
-/// reads it renders correctly on the first frame and the fetch only ever
-/// refines what is already there. Nothing here is user-specific, so it loads
+/// Empty until Supabase answers. Nothing here is user-specific, so it loads
 /// before sign-in.
 class ConfigBloc extends Bloc<ConfigEvent, ConfigState> {
   ConfigBloc({ConfigSource? repository})
@@ -32,13 +29,15 @@ class ConfigBloc extends Bloc<ConfigEvent, ConfigState> {
     if (state.isLoading) return;
     emit(state.copyWith(status: ConfigStatus.loading));
     final remote = await repository.fetch();
-    // null means there was nothing to read from, so the bundled taxonomy
-    // stands rather than the screens going blank.
+    // null means there was nothing to read from: keep anything already
+    // loaded, otherwise report the failure so the UI can offer a retry.
     emit(
       ConfigState(
         config: remote ?? state.config,
-        status: ConfigStatus.ready,
-        fromRemote: remote != null,
+        status: remote != null || state.fromRemote
+            ? ConfigStatus.ready
+            : ConfigStatus.failed,
+        fromRemote: remote != null || state.fromRemote,
       ),
     );
   }

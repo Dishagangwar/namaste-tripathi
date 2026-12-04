@@ -1,10 +1,10 @@
 part of 'config_bloc.dart';
 
-enum ConfigStatus { initial, loading, ready }
+enum ConfigStatus { initial, loading, ready, failed }
 
 final class ConfigState extends Equatable {
   const ConfigState({
-    this.config = kBundledConfig,
+    this.config = AppConfig.empty,
     this.status = ConfigStatus.initial,
     this.fromRemote = false,
   });
@@ -12,7 +12,7 @@ final class ConfigState extends Equatable {
   final AppConfig config;
   final ConfigStatus status;
 
-  /// True once the backend has answered, as opposed to the bundled defaults.
+  /// True once the backend has answered.
   final bool fromRemote;
 
   bool get isLoading => status == ConfigStatus.loading;
