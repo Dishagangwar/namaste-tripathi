@@ -7,6 +7,7 @@ import '../home/home_screen.dart';
 import '../offers/offers_screen.dart';
 import '../profile/profile_screen.dart';
 import '../realestate/realestate_shell.dart';
+import 'load_gate.dart';
 import 'services_tab.dart';
 
 /// The five-tab container. Category tiles on Home switch to the Services tab
@@ -50,15 +51,17 @@ class MainShellState extends State<MainShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        index: _index,
-        children: [
-          const HomeScreen(),
-          ServicesTab(module: _module, onClose: closeModule),
-          const BookingsScreen(),
-          const OffersScreen(),
-          const ProfileScreen(),
-        ],
+      body: LoadGate(
+        child: IndexedStack(
+          index: _index,
+          children: [
+            const HomeScreen(),
+            ServicesTab(module: _module, onClose: closeModule),
+            const BookingsScreen(),
+            const OffersScreen(),
+            const ProfileScreen(),
+          ],
+        ),
       ),
       bottomNavigationBar: AppBottomNav(
         index: _index,
