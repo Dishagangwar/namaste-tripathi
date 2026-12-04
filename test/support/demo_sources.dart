@@ -1,0 +1,29 @@
+import 'package:namaste_tripathi/data/backend.dart';
+import 'package:namaste_tripathi/data/repositories.dart';
+
+import 'api/api_client.dart';
+import 'api/api_repositories.dart';
+
+/// Fake sources for tests: dio talking to the in-process demo server.
+class DemoSources extends BackendSources {
+  DemoSources([ApiClient? client]) : client = client ?? ApiClient.demo();
+
+  final ApiClient client;
+
+  @override
+  CatalogSource catalog() => ApiCatalogRepository(client);
+  @override
+  BookingsSource bookings() => ApiBookingsRepository(client);
+  @override
+  FavouritesSource favourites() => ApiFavouritesRepository(client);
+  @override
+  AuthSource auth() => ApiAuthRepository(client);
+  @override
+  ConfigSource config() => ApiConfigRepository(client);
+  @override
+  OrdersSource orders() => ApiOrdersRepository(client);
+  @override
+  RidesSource rides() => ApiRidesRepository(client);
+  @override
+  ProviderSource? provider() => null;
+}
