@@ -345,6 +345,24 @@ void main() {
     });
   });
 
+  test('an order sends its reference to the database', () {
+    const order = FoodOrder(
+      id: 'local-1',
+      restaurantId: 'r1',
+      restaurantName: 'x',
+      image: '',
+      lines: [],
+      subtotal: 0,
+      deliveryFee: 0,
+      taxes: 0,
+      discount: 0,
+      total: 0,
+      paymentMethod: 'gpay',
+      reference: '#FD-123',
+    );
+    expect(orderToRow(order)['reference'], '#FD-123');
+  });
+
   group('provider workspace rows', () {
     test('every job status survives the wire and back', () {
       for (final status in JobStatus.values) {
