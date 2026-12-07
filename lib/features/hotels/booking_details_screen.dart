@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/bookings/bookings_bloc.dart';
+import '../../bloc/session/session_bloc.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
@@ -31,7 +32,7 @@ class BookingDetailsScreen extends StatefulWidget {
 
 class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _first = TextEditingController(text: 'Darsh');
+  late final _first = TextEditingController(text: _knownName());
   final _last = TextEditingController();
   final _email = TextEditingController();
   final _phone = TextEditingController();
@@ -45,6 +46,12 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       c.dispose();
     }
     super.dispose();
+  }
+
+  /// The signed-in user's name, or empty so the guest types their own.
+  String _knownName() {
+    final name = context.read<SessionBloc>().state.name;
+    return name == SessionState.guestName ? '' : name;
   }
 
   String _fmt(DateTime d) {
