@@ -37,10 +37,13 @@ final class SessionState extends Equatable {
     this.role = JoinRole.user,
     this.location = 'Home',
     this.address = 'Diya Green City, Rajnagar Extension',
-    this.name = 'Darsh',
+    this.name = SessionState.guestName,
     this.status = SessionStatus.idle,
     this.errorMessage,
   });
+
+  /// Shown until the profile supplies a real name.
+  static const guestName = 'Guest';
 
   final String phone;
   final String countryCode;

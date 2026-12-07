@@ -212,7 +212,7 @@ void main() {
       bloc.add(const SessionSignedOut());
       await bloc.stream.firstWhere((s) => s.location == 'Home');
 
-      expect(bloc.state.name, 'Darsh');
+      expect(bloc.state.name, SessionState.guestName);
       expect(bloc.state.location, 'Home');
       await bloc.close();
     });
