@@ -168,6 +168,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
     }
 
     final now = DateTime.now();
+    // Shared by the order and its booking, so the two can be matched up.
+    final reference = '#FD-${now.millisecondsSinceEpoch.toString().substring(5)}';
     final order = FoodOrder(
       // A local id so the optimistic copy can be found and replaced by the
       // stored row, which arrives with the server's own id and reference.
@@ -192,6 +194,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       paymentMethod: _selected,
       couponCode: cart.coupon?.code,
       instructions: cart.instructions.toList(),
+      reference: reference,
       placedAt: now,
     );
 
@@ -213,6 +216,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           status: BookingStatus.processing,
           image: order.image,
           location: context.read<SessionBloc>().state.address,
+          reference: reference,
         ),
       ),
     );
