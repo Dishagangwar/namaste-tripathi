@@ -143,3 +143,99 @@ create trigger rides_price
   for each row execute function public.price_ride();
 
 drop policy if exists rides_update_own on public.rides;
+
+-- ------------------------------------------------------------ provider jobs
+
+-- A provider may log their own jobs, but not attach a customer account to
+-- them. A customer may only raise a job in their own name, with someone else.
+drop policy if exists "customer raises job" on public.provider_jobs;
+create policy "customer raises job" on public.provider_jobs
+  for insert to authenticated
+  with check (
+    (customer_id = (select auth.uid())
+       and provider_id <> (select auth.uid())
+       and status = 'requested')
+    or (provider_id = (select auth.uid()) and customer_id is null)
+  );
+
+-- Security definer: a customer cannot read the provider's service list, but
+-- the price of their request has to come from it.
+create or replace function public.guard_provider_job()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  listed numeric;
+begin
+  if auth.uid() is null then
+    return new;
+  end if;
+
+  if tg_op = 'INSERT' then
+    if new.customer_id = auth.uid() and new.provider_id <> auth.uid() then
+      select price into listed from public.provider_services
+        where provider_id = new.provider_id
+          and name = new.service and active
+        order by created_at limit 1;
+      if not found then
+        raise exception 'This provider does not offer that service'
+          using errcode = 'check_violation';
+      end if;
+      new.amount := listed;
+      new.completed_at := null;
+    end if;
+    return new;
+  end if;
+
+  -- Who the job is for, and between whom, never changes.
+  if new.provider_id is distinct from old.provider_id
+     or (new.customer_id is distinct from old.customer_id
+         -- Account deletion clears the customer; allow only that.
+         and new.customer_id is not null) then
+    raise exception 'A job cannot be reassigned'
+      using errcode = 'check_violation';
+  end if;
+
+  -- What a customer asked for, and its price, are fixed.
+  if old.customer_id is not null
+     and (new.amount is distinct from old.amount
+          or new.service is distinct from old.service) then
+    raise exception 'A customer request cannot be rewritten'
+      using errcode = 'check_violation';
+  end if;
+
+  if new.status is distinct from old.status then
+    if not (
+      (old.status = 'requested' and new.status in ('accepted', 'declined'))
+      or (old.status = 'accepted' and new.status = 'in_progress')
+      or (old.status = 'in_progress' and new.status = 'completed')
+    ) then
+      raise exception 'A job cannot go from % to %', old.status, new.status
+        using errcode = 'check_violation';
+    end if;
+    -- Earnings are counted from this, so the server stamps it.
+    if new.status = 'completed' then
+      new.completed_at := now();
+    end if;
+  elsif new.completed_at is distinct from old.completed_at then
+    raise exception 'The completion time cannot be edited'
+      using errcode = 'check_violation';
+  end if;
+
+  return new;
+end;
+$$;
+
+drop trigger if exists provider_jobs_guard on public.provider_jobs;
+create trigger provider_jobs_guard
+  before insert or update on public.provider_jobs
+  for each row execute function public.guard_provider_job();
+
+-- --------------------------------------------------------- function access
+
+-- Trigger functions are never meant to be called over the API. This also
+-- clears the advisor warning on the older sign-up function.
+revoke execute on function public.guard_provider_job() from public, anon, authenticated;
+revoke execute on function public.handle_new_user()    from public, anon, authenticated;
