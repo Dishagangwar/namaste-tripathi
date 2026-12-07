@@ -295,6 +295,7 @@ Map<String, dynamic> orderToRow(FoodOrder order) => {
   'coupon_code': order.couponCode,
   'instructions': order.instructions,
   'status': orderStatusToWire(order.status),
+  'reference': order.reference,
 };
 
 // ---------------------------------------------------------------- rides
