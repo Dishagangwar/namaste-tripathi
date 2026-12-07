@@ -1,0 +1,100 @@
+-- Namaste Tripathi — the database decides prices and statuses
+--
+-- Until now a signed-in client could send any total or fare, mark its own
+-- order delivered, and create a provider job in someone else's name. These
+-- triggers and policy changes take those decisions away from the app.
+--
+-- The triggers act only on requests made as a signed-in user. The dashboard
+-- and service-role jobs (auth.uid() is null) are left alone.
+
+-- ------------------------------------------------------------------- orders
+
+-- Rebuilds the bill from the menu. Only item ids and quantities are taken
+-- from the client. The arithmetic mirrors CartState in the app: a ₹50
+-- delivery fee, 9% tax rounded to the rupee, and the coupon rules.
+create or replace function public.price_order()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+declare
+  shop        public.restaurants%rowtype;
+  item        public.menu_items%rowtype;
+  coupon      public.coupons%rowtype;
+  line        jsonb;
+  qty         integer;
+  new_lines   jsonb := '[]'::jsonb;
+  sub         numeric := 0;
+  fee         numeric := 50;
+  off         numeric := 0;
+begin
+  if auth.uid() is null then
+    return new;
+  end if;
+
+  select * into shop from public.restaurants where id = new.restaurant_id;
+  if not found then
+    raise exception 'Unknown restaurant' using errcode = 'check_violation';
+  end if;
+
+  if jsonb_typeof(new.lines) is distinct from 'array'
+     or jsonb_array_length(new.lines) = 0 then
+    raise exception 'An order needs at least one item'
+      using errcode = 'check_violation';
+  end if;
+
+  for line in select * from jsonb_array_elements(new.lines) loop
+    select * into item from public.menu_items
+      where id = line ->> 'item_id' and restaurant_id = shop.id;
+    if not found then
+      raise exception 'Item % is not on this menu', line ->> 'item_id'
+        using errcode = 'check_violation';
+    end if;
+
+    qty := (line ->> 'quantity')::integer;
+    if qty is null or qty < 1 or qty > 50 then
+      raise exception 'Quantity must be between 1 and 50'
+        using errcode = 'check_violation';
+    end if;
+
+    sub := sub + item.price * qty;
+    new_lines := new_lines || jsonb_build_object(
+      'item_id', item.id, 'name', item.name,
+      'quantity', qty, 'price', item.price);
+  end loop;
+
+  -- An unknown code earns nothing rather than failing the order.
+  select * into coupon from public.coupons where code = new.coupon_code;
+  if found and sub >= coupon.min_order then
+    off := case when coupon.percent > 0
+                then sub * coupon.percent / 100
+                else coupon.flat end;
+    if coupon.code = 'FREEDEL' then
+      fee := 0;
+    end if;
+  else
+    new.coupon_code := null;
+  end if;
+
+  new.user_id         := auth.uid();
+  new.restaurant_name := shop.name;
+  new.image           := shop.image;
+  new.lines           := new_lines;
+  new.subtotal        := sub;
+  new.delivery_fee    := fee;
+  new.taxes           := round(sub * 0.09);
+  new.discount        := off;
+  new.total           := greatest(sub + fee + round(sub * 0.09) - off, 0);
+  new.status          := 'placed';
+  new.created_at      := now();
+  return new;
+end;
+$$;
+
+drop trigger if exists orders_price on public.orders;
+create trigger orders_price
+  before insert on public.orders
+  for each row execute function public.price_order();
+
+-- A placed order is a record. Status changes come from the server side.
+drop policy if exists orders_update_own on public.orders;
