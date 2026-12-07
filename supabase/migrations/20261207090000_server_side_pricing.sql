@@ -98,3 +98,48 @@ create trigger orders_price
 
 -- A placed order is a record. Status changes come from the server side.
 drop policy if exists orders_update_own on public.orders;
+
+-- -------------------------------------------------------------------- rides
+
+-- The fare comes from the rate table: ₹15 flag-down (RideOption.baseFare)
+-- plus the per-km price. The distance is still the client's estimate, so it
+-- is only bounds-checked until a routing service can supply it.
+create or replace function public.price_ride()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+declare
+  option public.ride_options%rowtype;
+begin
+  if auth.uid() is null then
+    return new;
+  end if;
+
+  select * into option from public.ride_options where id = new.option_id;
+  if not found then
+    raise exception 'Unknown ride type' using errcode = 'check_violation';
+  end if;
+
+  if new.distance_km is null
+     or new.distance_km <= 0 or new.distance_km > 100 then
+    raise exception 'Distance must be between 0 and 100 km'
+      using errcode = 'check_violation';
+  end if;
+
+  new.user_id    := auth.uid();
+  new.ride_type  := option.title;
+  new.eta        := option.eta;
+  new.fare       := round(option.price_per_km * new.distance_km) + 15;
+  new.status     := 'searching';
+  new.created_at := now();
+  return new;
+end;
+$$;
+
+drop trigger if exists rides_price on public.rides;
+create trigger rides_price
+  before insert on public.rides
+  for each row execute function public.price_ride();
+
+drop policy if exists rides_update_own on public.rides;
