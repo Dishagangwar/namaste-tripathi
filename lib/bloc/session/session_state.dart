@@ -40,7 +40,17 @@ final class SessionState extends Equatable {
     this.name = SessionState.guestName,
     this.status = SessionStatus.idle,
     this.errorMessage,
+    this.latitude,
+    this.longitude,
+    this.addressChosen = false,
   });
+
+  /// Coordinates of [address], when it was picked on the map.
+  final double? latitude;
+  final double? longitude;
+
+  /// False while [address] is still the placeholder.
+  final bool addressChosen;
 
   /// Shown until the profile supplies a real name.
   static const guestName = 'Guest';
@@ -72,7 +82,14 @@ final class SessionState extends Equatable {
     SessionStatus? status,
     String? errorMessage,
     bool clearError = false,
+    double? latitude,
+    double? longitude,
+    bool? addressChosen,
   }) => SessionState(
+    // A new address replaces the coordinates, even with none.
+    latitude: address != null ? latitude : this.latitude,
+    longitude: address != null ? longitude : this.longitude,
+    addressChosen: addressChosen ?? this.addressChosen,
     phone: phone ?? this.phone,
     countryCode: countryCode ?? this.countryCode,
     role: role ?? this.role,
@@ -93,5 +110,8 @@ final class SessionState extends Equatable {
     name,
     status,
     errorMessage,
+    latitude,
+    longitude,
+    addressChosen,
   ];
 }
