@@ -1,4 +1,5 @@
 import 'models.dart';
+import 'places.dart';
 import 'provider_models.dart';
 import 'remote/catalog_repository.dart' show CatalogData;
 
@@ -136,4 +137,10 @@ abstract interface class ProviderSource {
     JobStatus status, {
     DateTime? completedAt,
   });
+}
+
+/// Real restaurants near a point or matching a term.
+abstract interface class PlacesSource {
+  /// Null means the search could not be made.
+  Future<List<NearbyRestaurant>?> search({String query, GeoPoint? near});
 }
