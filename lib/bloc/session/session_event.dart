@@ -55,12 +55,21 @@ final class SessionRoleSelected extends SessionEvent {
 }
 
 final class SessionLocationChanged extends SessionEvent {
-  const SessionLocationChanged(this.label, this.address);
+  const SessionLocationChanged(
+    this.label,
+    this.address, {
+    this.latitude,
+    this.longitude,
+  });
   final String label;
   final String address;
 
+  /// Known only when the spot was picked on the map.
+  final double? latitude;
+  final double? longitude;
+
   @override
-  List<Object?> get props => [label, address];
+  List<Object?> get props => [label, address, latitude, longitude];
 }
 
 final class SessionNameChanged extends SessionEvent {
