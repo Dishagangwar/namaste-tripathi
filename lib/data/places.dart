@@ -48,3 +48,6 @@ class NearbyRestaurant {
   final String? photoUrl;
   final String? photoCredit;
 }
+
+/// A point on the map.
+typedef GeoPoint = ({double latitude, double longitude});
