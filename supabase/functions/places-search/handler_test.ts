@@ -52,3 +52,25 @@ Deno.test("a missing key and bad input are refused", async () => {
   equal((await handle(post({ latitude: 999 }), deps())).status, 400);
   equal(calls.length, 0);
 });
+
+Deno.test("a location searches nearby; a term searches by text", async () => {
+  const response = await handle(post(here), deps());
+  const text = await response.text();
+  equal(calls[0].url.endsWith("places:searchNearby"), true);
+  equal(text.includes("secret-key"), false);
+  equal(JSON.parse(text).places[0].photoUrl, "https://img.example/1");
+  equal(JSON.parse(text).places[0].name, "Cafe");
+
+  await handle(post({ query: "  dosa  " }), deps());
+  equal(calls[0].url.endsWith("places:searchText"), true);
+  equal(calls[0].body?.textQuery, "dosa");
+  equal(calls[0].body?.locationBias, undefined);
+});
+
+Deno.test("a Google failure becomes a 502", async () => {
+  const d = deps({
+    fetch: (() =>
+      Promise.resolve(new Response("no", { status: 403 }))) as typeof fetch,
+  });
+  equal((await handle(post(here), d)).status, 502);
+});
