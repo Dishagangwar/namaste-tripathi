@@ -1,4 +1,5 @@
 import 'package:namaste_tripathi/data/backend.dart';
+import 'package:namaste_tripathi/data/places.dart';
 import 'package:namaste_tripathi/data/repositories.dart';
 
 import 'api/api_client.dart';
@@ -26,4 +27,16 @@ class DemoSources extends BackendSources {
   RidesSource rides() => ApiRidesRepository(client);
   @override
   ProviderSource? provider() => null;
+  @override
+  PlacesSource places() => const _NoPlaces();
+}
+
+class _NoPlaces implements PlacesSource {
+  const _NoPlaces();
+
+  @override
+  Future<List<NearbyRestaurant>?> search({
+    String query = '',
+    GeoPoint? near,
+  }) async => const [];
 }
