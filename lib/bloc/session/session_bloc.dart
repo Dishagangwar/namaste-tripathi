@@ -113,7 +113,15 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
     SessionLocationChanged event,
     Emitter<SessionState> emit,
   ) async {
-    emit(state.copyWith(location: event.label, address: event.address));
+    emit(
+      state.copyWith(
+        location: event.label,
+        address: event.address,
+        latitude: event.latitude,
+        longitude: event.longitude,
+        addressChosen: true,
+      ),
+    );
     await auth.saveProfile(locationLabel: event.label, address: event.address);
   }
 
@@ -151,6 +159,10 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
         },
         location: label.isNotEmpty ? label : null,
         address: addr.isNotEmpty ? addr : null,
+        // Keep a pin dropped this session if the address is unchanged.
+        latitude: addr == state.address ? state.latitude : null,
+        longitude: addr == state.address ? state.longitude : null,
+        addressChosen: addr.isNotEmpty ? true : null,
       ),
     );
   }
