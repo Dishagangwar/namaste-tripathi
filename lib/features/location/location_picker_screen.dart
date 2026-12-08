@@ -131,7 +131,14 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
   }
 
   void _confirm() {
-    context.read<SessionBloc>().add(SessionLocationChanged(_label, _address));
+    context.read<SessionBloc>().add(
+      SessionLocationChanged(
+        _label,
+        _address,
+        latitude: _center.latitude,
+        longitude: _center.longitude,
+      ),
+    );
     Navigator.pop(context);
   }
 
