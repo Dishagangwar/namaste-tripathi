@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../bloc/nearby/nearby_cubit.dart';
 import '../../core/theme.dart';
@@ -113,6 +114,12 @@ class _PlaceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AppCard(
     padding: const EdgeInsets.all(12),
+    onTap: () => Navigator.of(context, rootNavigator: true).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            NearbyRestaurantScreen(place: place, distance: distance),
+      ),
+    ),
     child: Row(
       children: [
         SizedBox(
@@ -146,6 +153,72 @@ class _PlaceCard extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Details and directions. No cart: there is no menu for these places.
+class NearbyRestaurantScreen extends StatelessWidget {
+  const NearbyRestaurantScreen({super.key, required this.place, this.distance});
+
+  final NearbyRestaurant place;
+  final String? distance;
+
+  Future<void> _directions(BuildContext context) async {
+    final uri = Uri.tryParse(place.mapsUrl);
+    var opened = false;
+    if (uri != null && uri.hasScheme) {
+      try {
+        opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      } catch (_) {
+        opened = false;
+      }
+    }
+    if (!opened && context.mounted) {
+      showAppSnack(context, 'Could not open Google Maps.');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Restaurant')),
+    body: ListView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      children: [
+        SizedBox(
+          height: 210,
+          child: AppImage(place.photoUrl ?? '', radius: AppRadius.card),
+        ),
+        if (place.photoCredit != null) ...[
+          const SizedBox(height: 4),
+          Text(
+            'Photo: ${place.photoCredit}',
+            style: TextStyle(fontSize: 11, color: AppColors.muted),
+          ),
+        ],
+        const SizedBox(height: 16),
+        Text(
+          place.name,
+          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 6),
+        Text(_summary(place, distance)),
+        const SizedBox(height: 6),
+        Text(place.address, style: TextStyle(color: AppColors.muted)),
+        const SizedBox(height: 18),
+        FilledButton.icon(
+          onPressed: () => _directions(context),
+          icon: const Icon(Icons.directions_rounded),
+          label: const Text('Directions'),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          'Online ordering is not available for this restaurant.\n'
+          '$_attribution',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 12, color: AppColors.muted),
         ),
       ],
     ),
