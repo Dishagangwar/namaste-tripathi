@@ -9,7 +9,7 @@ import '../../core/widgets.dart';
 import '../../data/places.dart';
 
 /// Google requires its data to be credited wherever it is shown.
-const _attribution = 'Restaurant data from Google Maps';
+const _attribution = 'Data from Google Maps';
 
 String _plural(PlaceKind kind) =>
     kind == PlaceKind.hotel ? 'hotels' : 'restaurants';
@@ -232,7 +232,8 @@ class NearbyPlaceScreen extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Text(
-          'Online ordering is not available for this restaurant.\n'
+          '${kind == PlaceKind.hotel ? 'Booking' : 'Online ordering'} is not '
+          'available for this ${kind.label.toLowerCase()}.\n'
           '$_attribution',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 12, color: AppColors.muted),

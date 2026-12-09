@@ -58,7 +58,7 @@ void main() {
     ]);
     await tester.pumpAndSettle();
 
-    expect(find.text('Restaurant data from Google Maps'), findsOneWidget);
+    expect(find.text('Data from Google Maps'), findsOneWidget);
     await tester.tap(find.textContaining('A Very Long'));
     await tester.pumpAndSettle();
 
