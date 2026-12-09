@@ -23,12 +23,16 @@ class NearbyState extends Equatable {
   List<Object?> get props => [status, places, origin];
 }
 
-/// Real restaurants around the user, or matching what they typed.
+/// Real places (restaurants or hotels) around the user, or matching what they typed.
 class NearbyCubit extends Cubit<NearbyState> {
-  NearbyCubit({required this.source, required this.locate})
-    : super(const NearbyState());
+  NearbyCubit({
+    required this.source,
+    required this.locate,
+    this.kind = PlaceKind.restaurant,
+  }) : super(const NearbyState());
 
   final PlacesSource source;
+  final PlaceKind kind;
   final Future<GeoPoint?> Function() locate;
 
   int _latest = 0;
@@ -48,7 +52,7 @@ class NearbyCubit extends Cubit<NearbyState> {
       return;
     }
 
-    final places = await source.search(query: query, near: origin);
+    final places = await source.search(kind: kind, query: query, near: origin);
     if (stale()) return;
     emit(
       places == null
