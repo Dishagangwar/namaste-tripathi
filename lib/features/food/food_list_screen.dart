@@ -9,7 +9,7 @@ import '../../bloc/nearby/nearby_cubit.dart';
 import '../../bloc/session/session_bloc.dart';
 import '../../data/backend.dart';
 import '../../data/locate.dart';
-import 'nearby_restaurants.dart';
+import '../shell/nearby_places.dart';
 import '../../core/theme.dart';
 import '../../core/motion.dart';
 import '../../core/widgets.dart';
@@ -133,7 +133,7 @@ class _FoodListScreenState extends State<FoodListScreen> {
             Expanded(
               child: BlocProvider.value(
                 value: _placesCubit(),
-                child: NearbyRestaurants(
+                child: NearbyPlaces(
                   onRetry: () => _placesCubit().search(_query.trim()),
                 ),
               ),

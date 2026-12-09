@@ -8,7 +8,7 @@ import 'package:namaste_tripathi/bloc/session/session_bloc.dart';
 import 'package:namaste_tripathi/data/places.dart';
 import 'package:namaste_tripathi/data/repositories.dart';
 import 'package:namaste_tripathi/core/theme.dart';
-import 'package:namaste_tripathi/features/food/nearby_restaurants.dart';
+import 'package:namaste_tripathi/features/shell/nearby_places.dart';
 
 const GeoPoint _here = (latitude: 28.7, longitude: 77.4);
 
@@ -43,7 +43,7 @@ void main() {
         home: Scaffold(
           body: BlocProvider.value(
             value: cubit,
-            child: NearbyRestaurants(onRetry: () {}),
+            child: NearbyPlaces(onRetry: () {}),
           ),
         ),
       ),

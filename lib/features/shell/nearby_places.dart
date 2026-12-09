@@ -32,8 +32,8 @@ String _summary(NearbyPlace p, [String? distance]) => [
   if (p.openNow != null) p.openNow! ? 'Open now' : 'Closed',
 ].join(' • ');
 
-class NearbyRestaurants extends StatelessWidget {
-  const NearbyRestaurants({super.key, required this.onRetry});
+class NearbyPlaces extends StatelessWidget {
+  const NearbyPlaces({super.key, required this.onRetry});
 
   final VoidCallback onRetry;
 
@@ -117,7 +117,7 @@ class _PlaceCard extends StatelessWidget {
     onTap: () => Navigator.of(context, rootNavigator: true).push(
       MaterialPageRoute<void>(
         builder: (_) =>
-            NearbyRestaurantScreen(place: place, distance: distance),
+            NearbyPlaceScreen(place: place, distance: distance),
       ),
     ),
     child: Row(
@@ -160,8 +160,8 @@ class _PlaceCard extends StatelessWidget {
 }
 
 /// Details and directions. No cart: there is no menu for these places.
-class NearbyRestaurantScreen extends StatelessWidget {
-  const NearbyRestaurantScreen({super.key, required this.place, this.distance});
+class NearbyPlaceScreen extends StatelessWidget {
+  const NearbyPlaceScreen({super.key, required this.place, this.distance});
 
   final NearbyPlace place;
   final String? distance;
