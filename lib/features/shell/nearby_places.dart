@@ -11,6 +11,9 @@ import '../../data/places.dart';
 /// Google requires its data to be credited wherever it is shown.
 const _attribution = 'Restaurant data from Google Maps';
 
+String _plural(PlaceKind kind) =>
+    kind == PlaceKind.hotel ? 'hotels' : 'restaurants';
+
 String? _distance(GeoPoint? from, NearbyPlace place) {
   final latitude = place.latitude;
   final longitude = place.longitude;
@@ -33,9 +36,14 @@ String _summary(NearbyPlace p, [String? distance]) => [
 ].join(' • ');
 
 class NearbyPlaces extends StatelessWidget {
-  const NearbyPlaces({super.key, required this.onRetry});
+  const NearbyPlaces({
+    super.key,
+    required this.onRetry,
+    this.kind = PlaceKind.restaurant,
+  });
 
   final VoidCallback onRetry;
+  final PlaceKind kind;
 
   @override
   Widget build(BuildContext context) {
@@ -48,11 +56,11 @@ class NearbyPlaces extends StatelessWidget {
         onRetry: onRetry,
       ),
       NearbyStatus.failed => _Message(
-        'Could not load restaurants right now.',
+        'Could not load ${_plural(kind)} right now.',
         onRetry: onRetry,
       ),
-      NearbyStatus.ready when state.places.isEmpty => const _Message(
-        'No restaurants found.',
+      NearbyStatus.ready when state.places.isEmpty => _Message(
+        'No ${_plural(kind)} found.',
       ),
       NearbyStatus.ready => ListView.separated(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -70,6 +78,7 @@ class NearbyPlaces extends StatelessWidget {
           }
           final place = state.places[i];
           return _PlaceCard(
+            kind: kind,
             place: place,
             distance: _distance(state.origin, place),
           );
@@ -106,8 +115,9 @@ class _Message extends StatelessWidget {
 }
 
 class _PlaceCard extends StatelessWidget {
-  const _PlaceCard({required this.place, this.distance});
+  const _PlaceCard({required this.kind, required this.place, this.distance});
 
+  final PlaceKind kind;
   final NearbyPlace place;
   final String? distance;
 
@@ -117,7 +127,7 @@ class _PlaceCard extends StatelessWidget {
     onTap: () => Navigator.of(context, rootNavigator: true).push(
       MaterialPageRoute<void>(
         builder: (_) =>
-            NearbyPlaceScreen(place: place, distance: distance),
+            NearbyPlaceScreen(kind: kind, place: place, distance: distance),
       ),
     ),
     child: Row(
@@ -159,10 +169,17 @@ class _PlaceCard extends StatelessWidget {
   );
 }
 
-/// Details and directions. No cart: there is no menu for these places.
+/// Details and directions. Nothing to order or book: Google has no menu or
+/// room availability for these places.
 class NearbyPlaceScreen extends StatelessWidget {
-  const NearbyPlaceScreen({super.key, required this.place, this.distance});
+  const NearbyPlaceScreen({
+    super.key,
+    required this.kind,
+    required this.place,
+    this.distance,
+  });
 
+  final PlaceKind kind;
   final NearbyPlace place;
   final String? distance;
 
@@ -183,7 +200,7 @@ class NearbyPlaceScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Restaurant')),
+    appBar: AppBar(title: Text(kind.label)),
     body: ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
