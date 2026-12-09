@@ -58,7 +58,7 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
   // Every search is billed, so only signed-in users may make one.
   const authorization = req.headers.get("Authorization") ?? "";
   if (!authorization || !(await deps.isSignedIn(authorization))) {
-    return reply(401, { error: "Sign in to search nearby restaurants" });
+    return reply(401, { error: "Sign in to search nearby places" });
   }
   if (!deps.apiKey) return reply(503, { error: "Places is not configured" });
 
@@ -126,7 +126,7 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
         rating: p.rating ?? null,
         ratingCount: p.userRatingCount ?? 0,
         openNow: p.currentOpeningHours?.openNow ?? null,
-        category: p.primaryTypeDisplayName?.text ?? "Restaurant",
+        category: p.primaryTypeDisplayName?.text ?? KINDS[kind],
         mapsUrl: p.googleMapsUri ?? "",
         photoUrl: photo ? await photoUrl(photo.name, deps) : null,
         photoCredit: photo?.authorAttributions?.[0]?.displayName ?? null,
