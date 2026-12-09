@@ -67,6 +67,15 @@ Deno.test("a location searches nearby; a term searches by text", async () => {
   equal(calls[0].body?.locationBias, undefined);
 });
 
+Deno.test("hotels are searched as lodging; unknown kinds fall back", async () => {
+  await handle(post({ ...here, kind: "lodging" }), deps());
+  equal(calls[0].body?.includedTypes, ["lodging"]);
+  await handle(post({ query: "inn", kind: "lodging" }), deps());
+  equal(calls[0].body?.includedType, "lodging");
+  await handle(post({ ...here, kind: "casino" }), deps());
+  equal(calls[0].body?.includedTypes, ["restaurant"]);
+});
+
 Deno.test("a Google failure becomes a 502", async () => {
   const d = deps({
     fetch: (() =>
