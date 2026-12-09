@@ -23,8 +23,11 @@ class _Source implements PlacesSource {
   final pending = <String, Completer<List<NearbyPlace>?>>{};
 
   @override
-  Future<List<NearbyPlace>?> search({String query = '', GeoPoint? near}) =>
-      (pending[query] = Completer()).future;
+  Future<List<NearbyPlace>?> search({
+    PlaceKind kind = PlaceKind.restaurant,
+    String query = '',
+    GeoPoint? near,
+  }) => (pending[query] = Completer()).future;
 }
 
 void main() {
