@@ -21,13 +21,17 @@ NearbyPlace _place(String name) => NearbyPlace.fromJson({
 
 class _Source implements PlacesSource {
   final pending = <String, Completer<List<NearbyPlace>?>>{};
+  final kinds = <PlaceKind>[];
 
   @override
   Future<List<NearbyPlace>?> search({
     PlaceKind kind = PlaceKind.restaurant,
     String query = '',
     GeoPoint? near,
-  }) => (pending[query] = Completer()).future;
+  }) {
+    kinds.add(kind);
+    return (pending[query] = Completer()).future;
+  }
 }
 
 void main() {
@@ -64,6 +68,44 @@ void main() {
 
     expect(find.text('Directions'), findsOneWidget);
     expect(find.textContaining('Online ordering is not'), findsOneWidget);
+  });
+
+  testWidgets('a hotel says booking is unavailable and asks as a hotel', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(380, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final source = _Source();
+    final cubit = NearbyCubit(
+      source: source,
+      kind: PlaceKind.hotel,
+      locate: () async => _here,
+    );
+    addTearDown(cubit.close);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildAppTheme(),
+        home: Scaffold(
+          body: BlocProvider.value(
+            value: cubit,
+            child: NearbyPlaces(kind: PlaceKind.hotel, onRetry: () {}),
+          ),
+        ),
+      ),
+    );
+    cubit.search();
+    await tester.pump();
+    expect(source.kinds, [PlaceKind.hotel]);
+    source.pending['']!.complete([_place('Grand Stay')]);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Grand Stay'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Booking is not available'), findsOneWidget);
+    expect(find.textContaining('Online ordering'), findsNothing);
   });
 
   test('a slow earlier search does not overwrite a newer one', () async {
