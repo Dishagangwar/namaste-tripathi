@@ -1,5 +1,16 @@
-/// A real restaurant from Google Places. Discovery only: there is no menu to
-/// order from. Held in memory and never stored, as Google's terms require.
+/// What to look for. [apiType] is the Google Places type sent to the server.
+enum PlaceKind {
+  restaurant('restaurant', 'Restaurant'),
+  hotel('lodging', 'Hotel');
+
+  const PlaceKind(this.apiType, this.label);
+  final String apiType;
+  final String label;
+}
+
+/// A real restaurant or hotel from Google Places. Discovery only: there is no
+/// menu or room to book. Held in memory and never stored, as Google's terms
+/// require.
 class NearbyPlace {
   const NearbyPlace({
     required this.id,
