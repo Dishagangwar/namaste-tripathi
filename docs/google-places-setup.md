@@ -1,7 +1,9 @@
 # Google Places setup
 
-Food Delivery > **Nearby** shows real restaurants from Google. It is for
-discovery only: there are no menus, so nothing can be ordered from them.
+Food Delivery > **Nearby** and Hotels > **Nearby** show real places from
+Google. They are for discovery only: there are no menus or rooms to book, so
+nothing can be ordered or reserved from them. Prices are not shown, because
+Places does not provide them.
 
 ```
 app -> places-search Edge Function -> Places API (New)
