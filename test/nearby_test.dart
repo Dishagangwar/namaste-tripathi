@@ -12,7 +12,7 @@ import 'package:namaste_tripathi/features/food/nearby_restaurants.dart';
 
 const GeoPoint _here = (latitude: 28.7, longitude: 77.4);
 
-NearbyRestaurant _place(String name) => NearbyRestaurant.fromJson({
+NearbyPlace _place(String name) => NearbyPlace.fromJson({
   'id': name,
   'name': name,
   'rating': 4,
@@ -20,10 +20,10 @@ NearbyRestaurant _place(String name) => NearbyRestaurant.fromJson({
 });
 
 class _Source implements PlacesSource {
-  final pending = <String, Completer<List<NearbyRestaurant>?>>{};
+  final pending = <String, Completer<List<NearbyPlace>?>>{};
 
   @override
-  Future<List<NearbyRestaurant>?> search({String query = '', GeoPoint? near}) =>
+  Future<List<NearbyPlace>?> search({String query = '', GeoPoint? near}) =>
       (pending[query] = Completer()).future;
 }
 

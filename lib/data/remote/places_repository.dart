@@ -9,7 +9,7 @@ class PlacesRepository implements PlacesSource {
   const PlacesRepository();
 
   @override
-  Future<List<NearbyRestaurant>?> search({
+  Future<List<NearbyPlace>?> search({
     String query = '',
     GeoPoint? near,
   }) async {
@@ -27,7 +27,7 @@ class PlacesRepository implements PlacesSource {
       );
       return [
         for (final p in (response.data as Map)['places'] as List)
-          NearbyRestaurant.fromJson(Map<String, dynamic>.from(p as Map)),
+          NearbyPlace.fromJson(Map<String, dynamic>.from(p as Map)),
       ];
     } catch (error) {
       debugPrint('Supabase: places search failed — $error');

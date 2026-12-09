@@ -142,5 +142,5 @@ abstract interface class ProviderSource {
 /// Real restaurants near a point or matching a term.
 abstract interface class PlacesSource {
   /// Null means the search could not be made.
-  Future<List<NearbyRestaurant>?> search({String query, GeoPoint? near});
+  Future<List<NearbyPlace>?> search({String query, GeoPoint? near});
 }

@@ -11,7 +11,7 @@ import '../../data/places.dart';
 /// Google requires its data to be credited wherever it is shown.
 const _attribution = 'Restaurant data from Google Maps';
 
-String? _distance(GeoPoint? from, NearbyRestaurant place) {
+String? _distance(GeoPoint? from, NearbyPlace place) {
   final latitude = place.latitude;
   final longitude = place.longitude;
   if (from == null || latitude == null || longitude == null) return null;
@@ -26,7 +26,7 @@ String? _distance(GeoPoint? from, NearbyRestaurant place) {
       : '${(metres / 1000).toStringAsFixed(1)} km';
 }
 
-String _summary(NearbyRestaurant p, [String? distance]) => [
+String _summary(NearbyPlace p, [String? distance]) => [
   if (p.rating != null) '★ ${p.rating} (${p.ratingCount})',
   ?distance,
   if (p.openNow != null) p.openNow! ? 'Open now' : 'Closed',
@@ -108,7 +108,7 @@ class _Message extends StatelessWidget {
 class _PlaceCard extends StatelessWidget {
   const _PlaceCard({required this.place, this.distance});
 
-  final NearbyRestaurant place;
+  final NearbyPlace place;
   final String? distance;
 
   @override
@@ -163,7 +163,7 @@ class _PlaceCard extends StatelessWidget {
 class NearbyRestaurantScreen extends StatelessWidget {
   const NearbyRestaurantScreen({super.key, required this.place, this.distance});
 
-  final NearbyRestaurant place;
+  final NearbyPlace place;
   final String? distance;
 
   Future<void> _directions(BuildContext context) async {

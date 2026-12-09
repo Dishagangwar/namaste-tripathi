@@ -14,7 +14,7 @@ class NearbyState extends Equatable {
   });
 
   final NearbyStatus status;
-  final List<NearbyRestaurant> places;
+  final List<NearbyPlace> places;
 
   /// Where the search was centred, for showing distances.
   final GeoPoint? origin;

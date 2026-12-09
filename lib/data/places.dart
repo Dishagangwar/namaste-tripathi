@@ -1,7 +1,7 @@
 /// A real restaurant from Google Places. Discovery only: there is no menu to
 /// order from. Held in memory and never stored, as Google's terms require.
-class NearbyRestaurant {
-  const NearbyRestaurant({
+class NearbyPlace {
+  const NearbyPlace({
     required this.id,
     required this.name,
     required this.address,
@@ -16,10 +16,10 @@ class NearbyRestaurant {
     this.photoCredit,
   });
 
-  factory NearbyRestaurant.fromJson(Map<String, dynamic> json) {
+  factory NearbyPlace.fromJson(Map<String, dynamic> json) {
     String text(String key) => json[key]?.toString() ?? '';
     double? number(String key) => (json[key] as num?)?.toDouble();
-    return NearbyRestaurant(
+    return NearbyPlace(
       id: text('id'),
       name: text('name'),
       address: text('address'),

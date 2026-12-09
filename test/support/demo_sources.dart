@@ -35,7 +35,7 @@ class _NoPlaces implements PlacesSource {
   const _NoPlaces();
 
   @override
-  Future<List<NearbyRestaurant>?> search({
+  Future<List<NearbyPlace>?> search({
     String query = '',
     GeoPoint? near,
   }) async => const [];
