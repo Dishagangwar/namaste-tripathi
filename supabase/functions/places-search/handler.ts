@@ -1,4 +1,4 @@
-// Restaurant discovery through the Google Places API (New).
+// Restaurant and hotel discovery through the Google Places API (New).
 //
 // The Places key stays here, in a function secret; the app never sees it.
 // Results are passed straight through and never stored, as Google's terms
@@ -8,6 +8,12 @@ const PLACES = "https://places.googleapis.com/v1";
 // Each result costs a further photo request, so keep the page small.
 const MAX_RESULTS = 10;
 const RADIUS_METRES = 5000;
+
+// What the app may ask for, and the label used when Google gives none.
+const KINDS: Record<string, string> = {
+  restaurant: "Restaurant",
+  lodging: "Hotel",
+};
 
 const FIELDS = [
   "id",
@@ -63,6 +69,9 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
     return reply(400, { error: "Body must be JSON" });
   }
 
+  const kind = typeof input?.kind === "string" && input.kind in KINDS
+    ? input.kind
+    : "restaurant";
   const query = typeof input?.query === "string"
     ? input.query.trim().slice(0, 100)
     : "";
@@ -77,13 +86,13 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
   const [method, body] = query
     ? ["searchText", {
       textQuery: query,
-      includedType: "restaurant",
+      includedType: kind,
       pageSize: MAX_RESULTS,
       // A bias, not a limit: "pizza in Delhi" still works from elsewhere.
       ...(circle ? { locationBias: { circle } } : {}),
     }]
     : ["searchNearby", {
-      includedTypes: ["restaurant"],
+      includedTypes: [kind],
       maxResultCount: MAX_RESULTS,
       rankPreference: "DISTANCE",
       locationRestriction: { circle },
