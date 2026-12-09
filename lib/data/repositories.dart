@@ -125,7 +125,10 @@ abstract interface class ProviderSource {
   /// Null means there was nothing to read from -- keep what is on screen.
   Future<ProviderWorkspace?> fetch();
 
-  Future<void> saveBusiness(BusinessProfile business, {required bool available});
+  Future<void> saveBusiness(
+    BusinessProfile business, {
+    required bool available,
+  });
 
   /// Returns the stored service, carrying its database id, or null.
   Future<OfferedService?> addService(OfferedService service);
@@ -139,8 +142,12 @@ abstract interface class ProviderSource {
   });
 }
 
-/// Real restaurants near a point or matching a term.
+/// Real restaurants or hotels near a point or matching a term.
 abstract interface class PlacesSource {
   /// Null means the search could not be made.
-  Future<List<NearbyPlace>?> search({String query, GeoPoint? near});
+  Future<List<NearbyPlace>?> search({
+    PlaceKind kind,
+    String query,
+    GeoPoint? near,
+  });
 }

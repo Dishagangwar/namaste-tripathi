@@ -10,6 +10,7 @@ class PlacesRepository implements PlacesSource {
 
   @override
   Future<List<NearbyPlace>?> search({
+    PlaceKind kind = PlaceKind.restaurant,
     String query = '',
     GeoPoint? near,
   }) async {
@@ -18,6 +19,7 @@ class PlacesRepository implements PlacesSource {
       final response = await SupabaseService.client.functions.invoke(
         'places-search',
         body: {
+          'kind': kind.apiType,
           if (query.isNotEmpty) 'query': query,
           if (near != null) ...{
             'latitude': near.latitude,
