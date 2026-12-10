@@ -101,3 +101,28 @@ drop trigger if exists properties_prepare on public.properties;
 create trigger properties_prepare
   before insert on public.properties
   for each row execute function public.prepare_listing();
+
+-- ------------------------------------------------------------ owner contact
+
+-- Kept apart from the catalogue, which anyone can read without signing in.
+create table if not exists public.property_contacts (
+  property_id text primary key
+                references public.properties (id) on delete cascade,
+  phone       text not null check (phone ~ '^\+?[0-9][0-9 -]{6,17}$')
+);
+
+alter table public.property_contacts enable row level security;
+revoke all on public.property_contacts from anon;
+
+drop policy if exists "signed-in users read contacts" on public.property_contacts;
+create policy "signed-in users read contacts" on public.property_contacts
+  for select to authenticated
+  using (exists (select 1 from public.properties p
+                   where p.id = property_id));
+
+drop policy if exists "owner adds contact" on public.property_contacts;
+create policy "owner adds contact" on public.property_contacts
+  for insert to authenticated
+  with check (exists (select 1 from public.properties p
+                        where p.id = property_id
+                          and p.owner_id = (select auth.uid())));
