@@ -33,3 +33,71 @@ drop policy if exists properties_delete_own on public.properties;
 create policy properties_delete_own on public.properties
   for delete to authenticated
   using (owner_id = (select auth.uid()));
+
+-- The app supplies the facts; the database decides everything else.
+create or replace function public.prepare_listing()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null then
+    return new;
+  end if;
+
+  if (select count(*) from public.properties
+        where owner_id = auth.uid()) >= 10 then
+    raise exception 'You can have at most 10 listings'
+      using errcode = 'check_violation';
+  end if;
+
+  new.name        := trim(new.name);
+  new.location    := trim(new.location);
+  new.description := trim(new.description);
+
+  if length(new.name) not between 3 and 100
+     or length(new.location) not between 3 and 200
+     or length(new.description) > 2000 then
+    raise exception 'Check the title, location and description'
+      using errcode = 'check_violation';
+  end if;
+
+  if new.beds not between 0 and 20 or new.baths not between 0 and 20
+     or new.area not between 1 and 1000000 then
+    raise exception 'Check the rooms and area'
+      using errcode = 'check_violation';
+  end if;
+
+  if (new.for_rent and new.monthly_rent <= 0)
+     or (not new.for_rent and new.price <= 0) then
+    raise exception 'A listing needs a price'
+      using errcode = 'check_violation';
+  end if;
+
+  if cardinality(new.gallery) not between 1 and 6
+     or exists (select 1 from unnest(new.gallery) as g
+                  where g is null or g not like 'https://%') then
+    raise exception 'A listing needs one to six photos'
+      using errcode = 'check_violation';
+  end if;
+
+  new.id            := gen_random_uuid()::text;
+  new.owner_id      := auth.uid();
+  new.published     := true;
+  new.created_at    := now();
+  new.image         := new.gallery[1];
+  new.configuration := '';
+  new.price         := case when new.for_rent then 0 else new.price end;
+  new.monthly_rent  := case when new.for_rent then new.monthly_rent else 0 end;
+  new.tags          := array[
+    case when new.for_rent then 'For Rent' else 'For Sale' end, 'New', 'All'];
+  -- Newest first, ahead of anything curated.
+  new.sort_order    := -(extract(epoch from now())::bigint / 60);
+  return new;
+end;
+$$;
+
+drop trigger if exists properties_prepare on public.properties;
+create trigger properties_prepare
+  before insert on public.properties
+  for each row execute function public.prepare_listing();
