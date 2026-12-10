@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../bloc/catalog/catalog_bloc.dart';
 import '../../bloc/favourites/favourites_bloc.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import '../../data/backend.dart';
 import '../../data/models.dart';
 import 'schedule_visit_screen.dart';
 
@@ -11,10 +14,72 @@ class PropertyDetailScreen extends StatelessWidget {
   const PropertyDetailScreen({super.key, required this.property});
   final Property property;
 
+  Future<void> _call(BuildContext context) async {
+    final listings = Backend.listings();
+    if (listings.userId == null) {
+      showAppSnack(context, 'Sign in to contact the owner.');
+      return;
+    }
+    final phone = await listings.phoneFor(property.id);
+    var opened = false;
+    if (phone != null) {
+      try {
+        opened = await launchUrl(
+          Uri(scheme: 'tel', path: phone.replaceAll(RegExp('[ -]'), '')),
+        );
+      } catch (_) {
+        opened = false;
+      }
+    }
+    if (!opened && context.mounted) {
+      showAppSnack(
+        context,
+        phone == null ? 'Could not get the number.' : 'Call $phone',
+      );
+    }
+  }
+
+  Future<void> _remove(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Delete this listing?'),
+        content: const Text('It and its photos are removed for everyone.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Keep'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final removed = await Backend.listings().remove(property);
+    if (!context.mounted) return;
+    if (!removed) {
+      showAppSnack(context, 'Could not delete the listing.');
+      return;
+    }
+    context.read<CatalogBloc>().add(const CatalogRefreshed());
+    showAppSnack(context, 'Listing deleted.');
+    Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final favs = context.watch<FavouritesBloc>().state;
     final liked = favs.isPropertyFavourite(property.id);
+    final posted = property.ownerId.isNotEmpty;
+    final mine = posted && property.ownerId == Backend.listings().userId;
+    final priceLabel = property.forRent
+        ? 'Per month'
+        : posted
+        ? 'Price'
+        : 'Estimated price';
 
     return Scaffold(
       body: CustomScrollView(
@@ -108,7 +173,7 @@ class PropertyDetailScreen extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            'ESTIMATED PRICE',
+                            priceLabel.toUpperCase(),
                             style: TextStyle(
                               fontSize: 8.5,
                               letterSpacing: 0.6,
@@ -199,17 +264,30 @@ class PropertyDetailScreen extends StatelessWidget {
         ],
       ),
       bottomNavigationBar: BottomActionBar(
-        caption: property.forRent ? 'Per month' : 'Estimated price',
+        caption: priceLabel,
         value: property.forRent
             ? rupees(property.monthlyRent)
             : rupees(property.price),
-        actionLabel: 'Schedule Visit',
-        trailingIcon: Icons.event_available_rounded,
-        onAction: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => ScheduleVisitScreen(property: property),
-          ),
-        ),
+        // A posted property is arranged with its owner directly.
+        actionLabel: mine
+            ? 'Delete listing'
+            : posted
+            ? 'Call owner'
+            : 'Schedule Visit',
+        trailingIcon: mine
+            ? Icons.delete_outline_rounded
+            : posted
+            ? Icons.call_rounded
+            : Icons.event_available_rounded,
+        onAction: () => mine
+            ? _remove(context)
+            : posted
+            ? _call(context)
+            : Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => ScheduleVisitScreen(property: property),
+                ),
+              ),
       ),
     );
   }
