@@ -139,6 +139,7 @@ Property propertyFromRow(Map<String, dynamic> row) => Property(
   forRent: boolean(row, 'for_rent'),
   monthlyRent: integer(row, 'monthly_rent'),
   configuration: str(row, 'configuration'),
+  ownerId: str(row, 'owner_id'),
 );
 
 // ---------------------------------------------------------------- providers

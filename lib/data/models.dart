@@ -139,6 +139,7 @@ class Property {
     this.forRent = false,
     this.monthlyRent = 0,
     this.configuration = '',
+    this.ownerId = '',
   });
 
   final String id;
@@ -155,6 +156,9 @@ class Property {
   final bool forRent;
   final int monthlyRent;
   final String configuration;
+
+  /// Who posted it. Empty for curated entries.
+  final String ownerId;
 }
 
 class ServicePro {
