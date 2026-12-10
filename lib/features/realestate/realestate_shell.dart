@@ -10,6 +10,7 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../shell/main_shell.dart';
+import 'list_property_screen.dart';
 import 'property_detail_screen.dart';
 import 'schedule_visit_screen.dart';
 
@@ -23,6 +24,9 @@ const kRealEstateNav = <NavSpec>[
   ),
   NavSpec('Profile', Icons.person_outline_rounded, Icons.person_rounded),
 ];
+
+void _openListingForm(BuildContext context) => Navigator.of(context)
+    .push(MaterialPageRoute<void>(builder: (_) => const ListPropertyScreen()));
 
 class RealEstateShell extends StatefulWidget {
   const RealEstateShell({super.key, this.initialIndex = 0});
@@ -39,10 +43,10 @@ class _RealEstateShellState extends State<RealEstateShell> {
   Widget build(BuildContext context) {
     final catalog = context.watch<CatalogBloc>().state;
     // The Schedule tab opens on a showcase listing; whichever listing the
-    // catalogue puts first stands in when `pr5` is not there.
-    final showcase =
-        catalog.propertyById('pr5') ??
-        (catalog.properties.isNotEmpty ? catalog.properties.first : null);
+    // catalogue puts first stands in when `pr5` is not there. Owner listings
+    // are left out: their visits are arranged by phone.
+    final curated = catalog.properties.where((p) => p.ownerId.isEmpty);
+    final showcase = catalog.propertyById('pr5') ?? curated.firstOrNull;
 
     return Scaffold(
       body: IndexedStack(
@@ -55,7 +59,7 @@ class _RealEstateShellState extends State<RealEstateShell> {
           else
             Center(
               child: Text(
-                'No listings yet.',
+                'Open a listing to contact its owner.',
                 style: TextStyle(color: AppColors.muted),
               ),
             ),
@@ -118,9 +122,9 @@ class _ExploreTabState extends State<_ExploreTab> {
                   ),
                 ),
                 IconButton(
-                  onPressed: () =>
-                      showAppSnack(context, 'Try the search box below.'),
-                  icon: const Icon(Icons.search_rounded, size: 26),
+                  onPressed: () => _openListingForm(context),
+                  tooltip: 'List your property',
+                  icon: const Icon(Icons.add_home_outlined, size: 26),
                 ),
               ],
             ),
@@ -141,12 +145,28 @@ class _ExploreTabState extends State<_ExploreTab> {
           ),
           const SizedBox(height: 8),
           Expanded(
-            child: ListView.separated(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-              itemCount: results.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 16),
-              itemBuilder: (_, i) => PropertyCard(property: results[i]),
-            ),
+            child: results.isEmpty
+                ? Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'No properties to show.',
+                          style: TextStyle(color: AppColors.muted),
+                        ),
+                        TextButton(
+                          onPressed: () => _openListingForm(context),
+                          child: const Text('List your property'),
+                        ),
+                      ],
+                    ),
+                  )
+                : ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                    itemCount: results.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 16),
+                    itemBuilder: (_, i) => PropertyCard(property: results[i]),
+                  ),
           ),
         ],
       ),
@@ -245,7 +265,11 @@ class PropertyCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          property.forRent ? 'PER MONTH' : 'ESTIMATED PRICE',
+                          property.forRent
+                              ? 'PER MONTH'
+                              : property.ownerId.isEmpty
+                              ? 'ESTIMATED PRICE'
+                              : 'PRICE',
                           style: TextStyle(
                             fontSize: 8.5,
                             letterSpacing: 0.6,
@@ -525,7 +549,7 @@ class _ReProfileTab extends StatelessWidget {
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        '${favs.propertyIds.length} saved • 1 visit booked',
+                        '${favs.propertyIds.length} saved',
                         style: TextStyle(fontSize: 13, color: AppColors.muted),
                       ),
                     ],
@@ -535,6 +559,14 @@ class _ReProfileTab extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: FilledButton.icon(
+              onPressed: () => _openListingForm(context),
+              icon: const Icon(Icons.add_home_outlined),
+              label: const Text('List your property'),
+            ),
+          ),
           for (final row in const [
             (Icons.gavel_rounded, 'Offers you have made'),
             (Icons.description_outlined, 'Documents'),
