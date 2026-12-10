@@ -5,6 +5,7 @@ import 'remote/bookings_repository.dart';
 import 'remote/catalog_repository.dart';
 import 'remote/config_repository.dart';
 import 'remote/favourites_repository.dart';
+import 'remote/listings_repository.dart';
 import 'remote/orders_repository.dart';
 import 'remote/places_repository.dart';
 import 'remote/provider_repository.dart';
@@ -24,6 +25,7 @@ class BackendSources {
   OrdersSource orders() => const OrdersRepository();
   RidesSource rides() => const RidesRepository();
   PlacesSource places() => const PlacesRepository();
+  ListingsSource listings() => const ListingsRepository();
   ProviderSource? provider() => const ProviderRepository();
 }
 
@@ -46,5 +48,6 @@ class Backend {
   static OrdersSource orders() => _sources.orders();
   static RidesSource rides() => _sources.rides();
   static PlacesSource places() => _sources.places();
+  static ListingsSource listings() => _sources.listings();
   static ProviderSource? provider() => _sources.provider();
 }
