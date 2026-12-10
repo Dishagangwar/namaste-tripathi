@@ -126,3 +126,31 @@ create policy "owner adds contact" on public.property_contacts
   with check (exists (select 1 from public.properties p
                         where p.id = property_id
                           and p.owner_id = (select auth.uid())));
+
+-- ------------------------------------------------------------------- photos
+
+-- Public to view; each user writes only inside a folder named after them.
+insert into storage.buckets
+  (id, name, public, file_size_limit, allowed_mime_types)
+values
+  ('property-photos', 'property-photos', true, 5242880,
+   array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do nothing;
+
+drop policy if exists "owner uploads photos" on storage.objects;
+create policy "owner uploads photos" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'property-photos'
+              and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "owner sees own photos" on storage.objects;
+create policy "owner sees own photos" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'property-photos'
+         and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "owner removes photos" on storage.objects;
+create policy "owner removes photos" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'property-photos'
+         and (storage.foldername(name))[1] = (select auth.uid())::text);
