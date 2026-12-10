@@ -1,4 +1,6 @@
 import 'package:namaste_tripathi/data/backend.dart';
+import 'package:namaste_tripathi/data/listings.dart';
+import 'package:namaste_tripathi/data/models.dart';
 import 'package:namaste_tripathi/data/places.dart';
 import 'package:namaste_tripathi/data/repositories.dart';
 
@@ -29,6 +31,8 @@ class DemoSources extends BackendSources {
   ProviderSource? provider() => null;
   @override
   PlacesSource places() => const _NoPlaces();
+  @override
+  ListingsSource listings() => const _NoListings();
 }
 
 class _NoPlaces implements PlacesSource {
@@ -40,4 +44,17 @@ class _NoPlaces implements PlacesSource {
     String query = '',
     GeoPoint? near,
   }) async => const [];
+}
+
+class _NoListings implements ListingsSource {
+  const _NoListings();
+
+  @override
+  String? get userId => null;
+  @override
+  Future<String?> publish(ListingDraft draft) async => 'Not available.';
+  @override
+  Future<bool> remove(Property property) async => false;
+  @override
+  Future<String?> phoneFor(String propertyId) async => null;
 }
