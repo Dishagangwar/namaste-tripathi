@@ -62,18 +62,19 @@ class HomeScreen extends StatelessWidget {
           // rentals, which an edited dashboard can easily produce.
           if (rentals.isNotEmpty)
             SliverToBoxAdapter(child: _RentalStrip(property: rentals.first)),
-          SliverToBoxAdapter(
-            child: _Carousel(
-              title: 'Top Properties for Sale',
-              onSeeAll: () => shell.openModule('realestate'),
-              height: 252,
-              children: catalog.properties
-                  .where((p) => !p.forRent)
-                  .take(5)
-                  .map((p) => _PropertyMini(property: p))
-                  .toList(),
+          if (catalog.properties.any((p) => !p.forRent))
+            SliverToBoxAdapter(
+              child: _Carousel(
+                title: 'Top Properties for Sale',
+                onSeeAll: () => shell.openModule('realestate'),
+                height: 252,
+                children: catalog.properties
+                    .where((p) => !p.forRent)
+                    .take(5)
+                    .map((p) => _PropertyMini(property: p))
+                    .toList(),
+              ),
             ),
-          ),
           const SliverToBoxAdapter(child: SizedBox(height: 26)),
         ],
       ),
