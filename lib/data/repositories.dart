@@ -1,3 +1,4 @@
+import 'listings.dart';
 import 'models.dart';
 import 'places.dart';
 import 'provider_models.dart';
@@ -150,4 +151,18 @@ abstract interface class PlacesSource {
     String query,
     GeoPoint? near,
   });
+}
+
+/// Properties posted by their owners.
+abstract interface class ListingsSource {
+  /// The signed-in user, or null.
+  String? get userId;
+
+  /// Null on success, otherwise what to tell the user.
+  Future<String?> publish(ListingDraft draft);
+
+  Future<bool> remove(Property property);
+
+  /// The owner's number. Only signed-in users get one.
+  Future<String?> phoneFor(String propertyId);
 }
