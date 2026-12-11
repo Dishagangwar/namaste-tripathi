@@ -433,7 +433,7 @@ class _SearchingSheet extends StatelessWidget {
                 const SizedBox(height: 8),
                 if (booked != null)
                   Text(
-                    '${booked.eta} • ${rupees(booked.fare)} to '
+                    '${booked.distanceKm} km • ${rupees(booked.fare)} to '
                     '${booked.toAddress}',
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -604,7 +604,7 @@ class _RideTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    '${ride.subtitle} • ${ride.eta}',
+                    ride.subtitle,
                     style: TextStyle(fontSize: 12, color: AppColors.muted),
                   ),
                 ],
