@@ -3,6 +3,7 @@ import 'package:namaste_tripathi/data/listings.dart';
 import 'package:namaste_tripathi/data/models.dart';
 import 'package:namaste_tripathi/data/places.dart';
 import 'package:namaste_tripathi/data/repositories.dart';
+import 'package:namaste_tripathi/data/route_estimate.dart';
 
 import 'api/api_client.dart';
 import 'api/api_repositories.dart';
@@ -33,6 +34,8 @@ class DemoSources extends BackendSources {
   PlacesSource places() => const _NoPlaces();
   @override
   ListingsSource listings() => const _NoListings();
+  @override
+  RoutesSource routes() => const _FixedRoute();
 }
 
 class _NoPlaces implements PlacesSource {
@@ -57,4 +60,18 @@ class _NoListings implements ListingsSource {
   Future<bool> remove(Property property) async => false;
   @override
   Future<String?> phoneFor(String propertyId) async => null;
+}
+
+/// Every destination is the same short trip.
+class _FixedRoute implements RoutesSource {
+  const _FixedRoute();
+
+  @override
+  Future<RouteResult> estimate({
+    required GeoPoint origin,
+    required String destination,
+  }) async => (
+    estimate: const RouteEstimate(distanceKm: 7.4, minutes: 18),
+    notFound: false,
+  );
 }
