@@ -3,9 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/config/config_bloc.dart';
 import '../../bloc/rides/rides_bloc.dart';
+import '../../bloc/route/route_cubit.dart';
 import '../../bloc/session/session_bloc.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import '../../data/backend.dart';
+import '../../data/locate.dart';
 import '../../data/models.dart';
 import '../shell/services_tab.dart';
 
@@ -20,18 +23,38 @@ class BikeTaxiScreen extends StatefulWidget {
 class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
   final _destination = TextEditingController();
   int _selectedRide = 0;
-  final double _distanceKm = 7.4;
+  late final _route = RouteCubit(source: Backend.routes());
 
   @override
   void dispose() {
     _destination.dispose();
+    _route.close();
     super.dispose();
   }
+
+  /// Asked for only when the destination is finished: each one is billed.
+  void _estimate() {
+    if (!_hasDestination) return;
+    FocusScope.of(context).unfocus();
+    _route.request(
+      _destination.text.trim(),
+      () => locateForSearch(context.read<SessionBloc>().state),
+    );
+  }
+
+  /// Until an address is chosen, rides start from where the phone is.
+  static String _pickup(SessionState session) =>
+      session.addressChosen ? session.address : 'Your current location';
 
   bool get _hasDestination => _destination.text.trim().isNotEmpty;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => BlocProvider.value(
+    value: _route,
+    child: Builder(builder: _body),
+  );
+
+  Widget _body(BuildContext context) {
     final session = context.watch<SessionBloc>().state;
     final config = context.watch<ConfigBloc>().state;
     final rides = context.watch<RidesBloc>().state;
@@ -43,6 +66,8 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
       return const Center(child: CircularProgressIndicator());
     }
     final selected = _selectedRide.clamp(0, options.length - 1);
+    final route = context.watch<RouteCubit>().state;
+    final trip = route.estimate;
 
     return SafeArea(
       bottom: false,
@@ -65,7 +90,7 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
                 const SizedBox(width: 14),
                 Expanded(
                   child: Text(
-                    session.address,
+                    _pickup(session),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -103,7 +128,12 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
                 const SizedBox(height: 14),
                 TextField(
                   controller: _destination,
-                  onChanged: (_) => setState(() {}),
+                  textInputAction: TextInputAction.search,
+                  onChanged: (_) {
+                    _route.reset();
+                    setState(() {});
+                  },
+                  onSubmitted: (_) => _estimate(),
                   decoration: InputDecoration(
                     hintText: 'Enter Destination...',
                     prefixIcon: Icon(
@@ -115,6 +145,7 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
                             icon: const Icon(Icons.close_rounded, size: 19),
                             onPressed: () {
                               _destination.clear();
+                              _route.reset();
                               setState(() {});
                             },
                           )
@@ -151,7 +182,9 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
                       },
                     ),
                 ],
-                if (_hasDestination) ...[
+                if (_hasDestination && trip == null)
+                  _RouteNotice(status: route.status, onRequest: _estimate),
+                if (_hasDestination && trip != null) ...[
                   const SizedBox(height: 22),
                   Row(
                     children: [
@@ -164,7 +197,7 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
                       ),
                       const Spacer(),
                       Text(
-                        '$_distanceKm km',
+                        '${trip.distanceKm} km • about ${trip.minutes} min',
                         style: TextStyle(fontSize: 13, color: AppColors.muted),
                       ),
                     ],
@@ -175,12 +208,18 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
                       padding: const EdgeInsets.only(bottom: 12),
                       child: _RideTile(
                         ride: options[i],
-                        fare: options[i].fareFor(_distanceKm),
+                        fare: options[i].fareFor(trip.distanceKm),
                         selected: selected == i,
                         onTap: () => setState(() => _selectedRide = i),
                       ),
                     ),
-                ] else ...[
+                  Text(
+                    'Route from Google Maps. Two-wheeler directions are in '
+                    'beta.',
+                    style: TextStyle(fontSize: 11.5, color: AppColors.muted),
+                  ),
+                ],
+                if (!_hasDestination) ...[
                   const SizedBox(height: 26),
                   const Text(
                     'Other Services',
@@ -261,12 +300,13 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
               ],
             ),
           ),
-          if (_hasDestination && options.isNotEmpty)
+          if (_hasDestination && trip != null)
             BottomActionBar(
               caption: options[selected].title,
-              value: rupees(options[selected].fareFor(_distanceKm)),
+              value: rupees(options[selected].fareFor(trip.distanceKm)),
               actionLabel: 'Confirm ride',
-              onAction: () => _confirm(context, options[selected]),
+              onAction: () =>
+                  _confirm(context, options[selected], trip.distanceKm),
             ),
         ],
       ),
@@ -276,16 +316,16 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
   /// Books the ride, then opens the search sheet on it. The sheet follows
   /// the ride in [RidesBloc], so the reference number fills in when the
   /// write lands.
-  void _confirm(BuildContext context, RideOption option) {
+  void _confirm(BuildContext context, RideOption option, double distanceKm) {
     final now = DateTime.now();
     final ride = Ride(
       id: 'local-${now.microsecondsSinceEpoch}',
       optionId: option.id,
       rideType: option.title,
-      fromAddress: context.read<SessionBloc>().state.address,
+      fromAddress: _pickup(context.read<SessionBloc>().state),
       toAddress: _destination.text.trim(),
-      distanceKm: _distanceKm,
-      fare: option.fareFor(_distanceKm),
+      distanceKm: distanceKm,
+      fare: option.fareFor(distanceKm),
       eta: option.eta,
     );
 
@@ -300,6 +340,48 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
         ),
       ),
       builder: (_) => _SearchingSheet(option: option, localId: ride.id),
+    );
+  }
+}
+
+/// Stands where the ride choices will be until there is a distance to price.
+class _RouteNotice extends StatelessWidget {
+  const _RouteNotice({required this.status, required this.onRequest});
+
+  final RouteStatus status;
+  final VoidCallback onRequest;
+
+  @override
+  Widget build(BuildContext context) {
+    if (status == RouteStatus.loading) {
+      return const Padding(
+        padding: EdgeInsets.all(32),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+    final message = switch (status) {
+      RouteStatus.needsLocation => 'Choose a pickup address or allow location.',
+      RouteStatus.notFound => 'No route found. Try a fuller address.',
+      RouteStatus.tooFar =>
+        'That is over ${RouteCubit.maxKm} km, too far for a ride.',
+      RouteStatus.failed => 'Could not get a fare right now.',
+      _ => null,
+    };
+    return Padding(
+      padding: const EdgeInsets.only(top: 18),
+      child: Column(
+        children: [
+          if (message != null) ...[
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: AppColors.muted),
+            ),
+            const SizedBox(height: 10),
+          ],
+          FilledButton(onPressed: onRequest, child: const Text('See fare')),
+        ],
+      ),
     );
   }
 }

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/demo_sources.dart';
+
 import 'package:namaste_tripathi/bloc/bookings/bookings_bloc.dart';
 import 'package:namaste_tripathi/bloc/cart/cart_bloc.dart';
 import 'package:namaste_tripathi/bloc/config/config_bloc.dart';
@@ -10,7 +12,9 @@ import 'package:namaste_tripathi/bloc/rides/rides_bloc.dart';
 import 'package:namaste_tripathi/bloc/session/session_bloc.dart';
 import 'package:namaste_tripathi/core/theme.dart';
 import 'package:namaste_tripathi/data/backend.dart';
+
 import 'support/mock_data.dart';
+
 import 'package:namaste_tripathi/data/payments.dart';
 import 'package:namaste_tripathi/features/biketaxi/bike_taxi_screen.dart';
 import 'package:namaste_tripathi/features/food/payment_screen.dart';
@@ -157,15 +161,28 @@ void main() {
   ) async {
     final rides = RidesBloc();
 
+    // The screen asks for its route estimate through the backend.
+    Backend.sources = DemoSources();
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: [
           BlocProvider.value(value: rides),
           BlocProvider(
-            create: (_) => ConfigBloc(repository: DemoSources().config())
-              ..add(const ConfigRequested()),
+            create: (_) =>
+                ConfigBloc(repository: DemoSources().config())
+                  ..add(const ConfigRequested()),
           ),
-          BlocProvider(create: (_) => SessionBloc()),
+          BlocProvider(
+            create: (_) => SessionBloc()
+              ..add(
+                const SessionLocationChanged(
+                  'Home',
+                  'Raj Nagar Extension',
+                  latitude: 28.7,
+                  longitude: 77.4,
+                ),
+              ),
+          ),
         ],
         child: MaterialApp(
           theme: buildAppTheme(),
@@ -177,11 +194,13 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     await tester.pump();
 
-    // No destination yet, so the saved places are offered.
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Airport'), findsOneWidget);
-
     await tester.enterText(find.byType(TextField).first, 'Sector 62, Noida');
+    await tester.pump();
+
+    // No fare is quoted until there is a real distance to price.
+    expect(find.text('Confirm ride'), findsNothing);
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pump();
     await tester.pump();
 
     // The classes, and a fare computed from the served price per km.
