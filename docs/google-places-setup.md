@@ -27,4 +27,17 @@ many as 11 requests. There is no per-user rate limit yet.
 Results are never stored. Keep it that way, and keep the Google Maps credit on
 screen: both are conditions of Google's terms.
 
-Test the function with `deno test supabase/functions/places-search/`.
+## Bike taxi fares
+
+The bike taxi screen gets road distance and trip time from the `route-estimate`
+function. It uses the same key, so also enable **Routes API** and add it to the
+key's restrictions, then deploy:
+
+```bash
+supabase functions deploy route-estimate
+```
+
+Each "See fare" is one billed request. It uses two-wheeler routing, which
+Google bills at a higher rate and marks as beta.
+
+Test both functions with `deno test supabase/functions/`.
