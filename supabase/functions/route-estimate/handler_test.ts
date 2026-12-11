@@ -37,3 +37,18 @@ Deno.test("signed-out callers and bad input cost nothing", async () => {
   equal((await handle(post(ride), deps({}, { apiKey: "" }))).status, 503);
   equal(sent, undefined);
 });
+
+Deno.test("a route comes back as kilometres and minutes", async () => {
+  const response = await handle(
+    post(ride),
+    deps({ routes: [{ distanceMeters: 12345, duration: "1530s" }] }),
+  );
+  equal(await response.json(), { route: { distanceKm: 12.3, minutes: 26 } });
+  equal(sent?.travelMode, "TWO_WHEELER");
+  equal(sent?.destination, { address: "Sector 62" });
+});
+
+Deno.test("no route is not an error", async () => {
+  const response = await handle(post(ride), deps({}));
+  equal(await response.json(), { route: null });
+});
