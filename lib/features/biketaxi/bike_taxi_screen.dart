@@ -68,6 +68,8 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
     final selected = _selectedRide.clamp(0, options.length - 1);
     final route = context.watch<RouteCubit>().state;
     final trip = route.estimate;
+    final recent = <String>{for (final ride in rides.items) ride.toAddress}
+        .take(3);
 
     return SafeArea(
       bottom: false,
@@ -159,26 +161,24 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
                 ),
                 if (!_hasDestination) ...[
                   const SizedBox(height: 10),
-                  for (final place in config.savedPlaces)
+                  for (final address in recent)
                     ListTile(
                       contentPadding: EdgeInsets.zero,
-                      leading: SoftIconBox(place.icon, size: 40, iconSize: 18),
-                      title: Text(
-                        place.label,
-                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      leading: const SoftIconBox(
+                        Icons.history_rounded,
+                        size: 40,
+                        iconSize: 18,
                       ),
-                      subtitle: Text(
-                        place.address,
+                      title: Text(
+                        address,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          color: AppColors.muted,
-                        ),
+                        style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                       onTap: () {
-                        _destination.text = place.address;
+                        _destination.text = address;
                         setState(() {});
+                        _estimate();
                       },
                     ),
                 ],
