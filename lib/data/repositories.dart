@@ -2,6 +2,7 @@ import 'listings.dart';
 import 'models.dart';
 import 'places.dart';
 import 'provider_models.dart';
+import 'route_estimate.dart';
 import 'remote/catalog_repository.dart' show CatalogData;
 
 export 'remote/catalog_repository.dart' show CatalogData;
@@ -165,4 +166,12 @@ abstract interface class ListingsSource {
 
   /// The owner's number. Only signed-in users get one.
   Future<String?> phoneFor(String propertyId);
+}
+
+/// Road distance from a point to a typed destination.
+abstract interface class RoutesSource {
+  Future<RouteResult> estimate({
+    required GeoPoint origin,
+    required String destination,
+  });
 }
