@@ -10,6 +10,7 @@ import 'remote/orders_repository.dart';
 import 'remote/places_repository.dart';
 import 'remote/provider_repository.dart';
 import 'remote/rides_repository.dart';
+import 'remote/routes_repository.dart';
 import 'repositories.dart';
 
 /// Where the app's data comes from. There is one answer -- Supabase -- and
@@ -26,6 +27,7 @@ class BackendSources {
   RidesSource rides() => const RidesRepository();
   PlacesSource places() => const PlacesRepository();
   ListingsSource listings() => const ListingsRepository();
+  RoutesSource routes() => const RoutesRepository();
   ProviderSource? provider() => const ProviderRepository();
 }
 
@@ -49,5 +51,6 @@ class Backend {
   static RidesSource rides() => _sources.rides();
   static PlacesSource places() => _sources.places();
   static ListingsSource listings() => _sources.listings();
+  static RoutesSource routes() => _sources.routes();
   static ProviderSource? provider() => _sources.provider();
 }
