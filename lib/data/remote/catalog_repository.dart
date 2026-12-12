@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../models.dart';
+import '../provider_models.dart';
 import '../repositories.dart';
 import 'mappers.dart';
 import 'supabase_service.dart';
@@ -85,6 +86,22 @@ class CatalogRepository implements CatalogSource {
             .order('sort_order', ascending: true),
         client.from('offers').select().order('sort_order', ascending: true),
         client.from('coupons').select().order('sort_order', ascending: true),
+        // Providers who signed up in the app. Optional: without them the
+        // rest of the catalogue still loads.
+        _optional(
+          client
+              .from('provider_businesses')
+              .select()
+              .eq('available', true)
+              .neq('business_name', ''),
+        ),
+        _optional(
+          client
+              .from('provider_services')
+              .select()
+              .eq('active', true)
+              .order('created_at', ascending: true),
+        ),
       ]);
 
       final restaurantRows = _rows(results[0]);
@@ -96,6 +113,8 @@ class CatalogRepository implements CatalogSource {
       final reviewRows = _rows(results[6]);
       final offerRows = _rows(results[7]);
       final couponRows = _rows(results[8]);
+      final businessRows = _rows(results[9]);
+      final serviceRows = _rows(results[10]);
 
       final menuByRestaurant = <String, List<MenuItem>>{};
       for (final row in menuRows) {
@@ -141,11 +160,28 @@ class CatalogRepository implements CatalogSource {
           ),
       ];
 
+      final servicesByProvider = <String, List<OfferedService>>{};
+      for (final row in serviceRows) {
+        final parent = str(row, 'provider_id');
+        if (parent.isEmpty) continue;
+        servicesByProvider
+            .putIfAbsent(parent, () => <OfferedService>[])
+            .add(offeredServiceFromRow(row));
+      }
+
       return CatalogData(
         restaurants: restaurants,
         hotels: [for (final row in hotelRows) hotelFromRow(row)],
         properties: [for (final row in propertyRows) propertyFromRow(row)],
-        providers: providers,
+        // Real providers first.
+        providers: [
+          for (final row in businessRows)
+            listedProviderFromRow(
+              row,
+              servicesByProvider[str(row, 'user_id')] ?? const [],
+            ),
+          ...providers,
+        ],
         offers: [for (final row in offerRows) offerFromRow(row)],
         coupons: [for (final row in couponRows) couponFromRow(row)],
         fromRemote: true,
@@ -156,6 +192,9 @@ class CatalogRepository implements CatalogSource {
       rethrow;
     }
   }
+
+  Future<dynamic> _optional(Future<dynamic> query) =>
+      query.catchError((Object _) => <dynamic>[]);
 
   List<Map<String, dynamic>> _rows(dynamic result) {
     if (result is! List) return const [];
