@@ -4,6 +4,7 @@ import 'package:namaste_tripathi/data/models.dart';
 import 'package:namaste_tripathi/data/places.dart';
 import 'package:namaste_tripathi/data/repositories.dart';
 import 'package:namaste_tripathi/data/route_estimate.dart';
+import 'package:namaste_tripathi/data/service_requests.dart';
 
 import 'api/api_client.dart';
 import 'api/api_repositories.dart';
@@ -36,6 +37,8 @@ class DemoSources extends BackendSources {
   ListingsSource listings() => const _NoListings();
   @override
   RoutesSource routes() => const _FixedRoute();
+  @override
+  ServiceRequestsSource serviceRequests() => const _NoRequests();
 }
 
 class _NoPlaces implements PlacesSource {
@@ -74,4 +77,21 @@ class _FixedRoute implements RoutesSource {
     estimate: const RouteEstimate(distanceKm: 7.4, minutes: 18),
     notFound: false,
   );
+}
+
+class _NoRequests implements ServiceRequestsSource {
+  const _NoRequests();
+
+  @override
+  String? get userId => null;
+  @override
+  Future<String?> create({
+    required String providerId,
+    required String service,
+    required DateTime when,
+    required String address,
+    required String notes,
+  }) async => 'Not available.';
+  @override
+  Future<List<ServiceRequest>?> mine() async => const [];
 }
