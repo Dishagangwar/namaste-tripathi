@@ -60,7 +60,7 @@ class _ProvidersListScreenState extends State<ProvidersListScreen> {
             child: results.isEmpty
                 ? Center(
                     child: Text(
-                      'No professionals here yet.',
+                      'No providers here yet.',
                       style: TextStyle(color: AppColors.muted),
                     ),
                   )
@@ -95,7 +95,7 @@ class ProviderCard extends StatelessWidget {
           SizedBox(
             width: 92,
             height: 136,
-            child: AppImage(pro.photo, radius: 12),
+            child: ProviderPortrait(pro, radius: 12),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -116,23 +116,33 @@ class ProviderCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.star_rounded,
-                          size: 16,
-                          color: AppColors.star,
+                    if (pro.isListed)
+                      Text(
+                        'NEW',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.primary,
                         ),
-                        const SizedBox(width: 3),
-                        Text(
-                          pro.rating.toStringAsFixed(1),
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
+                      )
+                    else
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.star_rounded,
+                            size: 16,
+                            color: AppColors.star,
                           ),
-                        ),
-                      ],
-                    ),
+                          const SizedBox(width: 3),
+                          Text(
+                            pro.rating.toStringAsFixed(1),
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
                   ],
                 ),
                 const SizedBox(height: 3),
@@ -146,15 +156,25 @@ class ProviderCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-                IconLabel(
-                  Icons.work_outline_rounded,
-                  '${pro.years} Years Experience',
-                ),
-                const SizedBox(height: 5),
-                IconLabel(
-                  Icons.location_on_outlined,
-                  '${pro.distance} miles away',
-                ),
+                if (pro.isListed) ...[
+                  if (pro.services.isNotEmpty)
+                    IconLabel(
+                      Icons.currency_rupee_rounded,
+                      'From ${rupees(pro.services.map((s) => s.price).reduce((a, b) => a < b ? a : b).round())}',
+                    ),
+                  const SizedBox(height: 5),
+                  IconLabel(Icons.location_on_outlined, pro.operatingArea),
+                ] else ...[
+                  IconLabel(
+                    Icons.work_outline_rounded,
+                    '${pro.years} Years Experience',
+                  ),
+                  const SizedBox(height: 5),
+                  IconLabel(
+                    Icons.location_on_outlined,
+                    '${pro.distance} miles away',
+                  ),
+                ],
                 const SizedBox(height: 12),
                 FilledButton(
                   onPressed: () => _open(context),
