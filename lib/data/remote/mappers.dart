@@ -4,6 +4,7 @@ import '../../core/theme.dart';
 import '../icon_registry.dart';
 import '../models.dart';
 import '../provider_models.dart';
+import '../service_requests.dart';
 
 /// Row -> model translation for every Supabase table.
 ///
@@ -174,6 +175,16 @@ ServicePro listedProviderFromRow(
   services: services,
 );
 
+ServiceRequest serviceRequestFromRow(Map<String, dynamic> row) =>
+    ServiceRequest(
+      id: str(row, 'id'),
+      providerId: str(row, 'provider_id'),
+      service: str(row, 'service'),
+      scheduledFor: _time(row, 'scheduled_for'),
+      address: str(row, 'address'),
+      amount: dbl(row, 'amount'),
+      status: jobStatusFromWire(strOrNull(row, 'status')),
+    );
 
 Expertise expertiseFromRow(Map<String, dynamic> row) =>
     Expertise(str(row, 'label'), iconFromName(strOrNull(row, 'icon')));
