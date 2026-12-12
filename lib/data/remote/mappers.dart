@@ -144,6 +144,37 @@ Property propertyFromRow(Map<String, dynamic> row) => Property(
 
 // ---------------------------------------------------------------- providers
 
+/// A provider who signed up in the app: a business profile plus the services
+/// they list. They have no ratings, years or distance yet, so those are left
+/// at zero and the screens say "new" rather than show them.
+ServicePro listedProviderFromRow(
+  Map<String, dynamic> business,
+  List<OfferedService> services,
+) => ServicePro(
+  id: str(business, 'user_id'),
+  ownerId: str(business, 'user_id'),
+  name: str(business, 'business_name'),
+  profession: str(business, 'category'),
+  category: str(business, 'category'),
+  professionColor: colorFromHex(null),
+  rating: 0,
+  reviews: 0,
+  years: 0,
+  distance: 0,
+  photo: '',
+  about: str(business, 'about'),
+  expertise: [
+    for (final s in services) Expertise(s.name, iconFromName('handyman')),
+  ],
+  email: '',
+  phone: '',
+  office: '',
+  operatingArea: str(business, 'area'),
+  testimonials: const [],
+  services: services,
+);
+
+
 Expertise expertiseFromRow(Map<String, dynamic> row) =>
     Expertise(str(row, 'label'), iconFromName(strOrNull(row, 'icon')));
 
