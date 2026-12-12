@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../bloc/config/config_bloc.dart';
 import '../../bloc/provider/provider_cubit.dart';
 import '../../bloc/session/session_bloc.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import '../../data/models.dart';
 import '../../data/provider_models.dart';
 import '../auth/onboarding_screen.dart';
 import '../profile/help_centre_screen.dart';
@@ -268,14 +270,13 @@ class _BusinessDetailsScreenState extends State<_BusinessDetailsScreen> {
   final _formKey = GlobalKey<FormState>();
   late final BusinessProfile _b = context.read<ProviderCubit>().state.business;
   late final _name = TextEditingController(text: _b.businessName);
-  late final _category = TextEditingController(text: _b.category);
+  late String _category = _b.category;
   late final _area = TextEditingController(text: _b.area);
   late final _about = TextEditingController(text: _b.about);
 
   @override
   void dispose() {
     _name.dispose();
-    _category.dispose();
     _area.dispose();
     _about.dispose();
     super.dispose();
@@ -289,7 +290,7 @@ class _BusinessDetailsScreenState extends State<_BusinessDetailsScreen> {
     context.read<ProviderCubit>().updateBusiness(
       BusinessProfile(
         businessName: _name.text.trim(),
-        category: _category.text.trim(),
+        category: _category,
         about: _about.text.trim(),
         area: _area.text.trim(),
       ),
@@ -313,10 +314,23 @@ class _BusinessDetailsScreenState extends State<_BusinessDetailsScreen> {
               validator: _required,
             ),
             const SizedBox(height: 14),
-            TextFormField(
-              controller: _category,
+            // The same names customers filter by, so the listing is found.
+            DropdownButtonFormField<String>(
+              initialValue: _category.isEmpty ? null : _category,
               decoration: const InputDecoration(labelText: 'Category'),
-              validator: _required,
+              items: [
+                for (final c in {
+                  ...context
+                      .read<ConfigBloc>()
+                      .state
+                      .filtersFor(FilterGroup.provider)
+                      .where((c) => c != 'All Services'),
+                  if (_category.isNotEmpty) _category,
+                })
+                  DropdownMenuItem(value: c, child: Text(c)),
+              ],
+              onChanged: (v) => setState(() => _category = v ?? ''),
+              validator: (v) => v == null || v.isEmpty ? 'Required' : null,
             ),
             const SizedBox(height: 14),
             TextFormField(
