@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import '../../data/backend.dart';
 import '../../data/models.dart';
+import 'request_service_screen.dart';
 
 /// The provider's picture, or their initial when they have not added one.
 class ProviderPortrait extends StatelessWidget {
@@ -232,12 +234,33 @@ class ProviderDetailScreen extends StatelessWidget {
         ],
       ),
       bottomNavigationBar: BottomActionBar(
-        actionLabel: 'Request a callback',
-        trailingIcon: Icons.phone_in_talk_rounded,
-        onAction: () =>
-            showAppSnack(context, '${pro.name} will call you back shortly.'),
+        actionLabel: pro.isListed ? 'Request a service' : 'Request a callback',
+        trailingIcon: pro.isListed
+            ? Icons.handyman_rounded
+            : Icons.phone_in_talk_rounded,
+        onAction: () => pro.isListed
+            ? _request(context)
+            : showAppSnack(context, '${pro.name} will call you back shortly.'),
       ),
     );
+  }
+
+  Future<void> _request(BuildContext context) async {
+    final requests = Backend.serviceRequests();
+    if (requests.userId == null) {
+      showAppSnack(context, 'Sign in to send a request.');
+    } else if (requests.userId == pro.ownerId) {
+      showAppSnack(context, 'This is your own listing.');
+    } else if (!pro.services.any((s) => s.active)) {
+      showAppSnack(context, 'They have not listed any services yet.');
+    } else {
+      final sent = await Navigator.of(context).push<bool>(
+        MaterialPageRoute(builder: (_) => RequestServiceScreen(pro: pro)),
+      );
+      if (sent == true && context.mounted) {
+        showAppSnack(context, 'Request sent. Track it under My requests.');
+      }
+    }
   }
 }
 
