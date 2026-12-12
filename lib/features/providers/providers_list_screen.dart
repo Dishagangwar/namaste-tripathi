@@ -8,6 +8,7 @@ import '../../core/motion.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../shell/services_tab.dart';
+import 'my_requests_screen.dart';
 import 'provider_detail_screen.dart';
 
 class ProvidersListScreen extends StatefulWidget {
@@ -40,7 +41,19 @@ class _ProvidersListScreenState extends State<ProvidersListScreen> {
       bottom: false,
       child: Column(
         children: [
-          ModuleHeader(title: 'Service Providers', onBack: widget.onBack),
+          ModuleHeader(
+            title: 'Service Providers',
+            onBack: widget.onBack,
+            trailing: IconButton(
+              onPressed: () => Navigator.of(context, rootNavigator: true).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const MyRequestsScreen(),
+                ),
+              ),
+              tooltip: 'My requests',
+              icon: Icon(Icons.receipt_long_outlined, color: AppColors.primary),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
             child: AppSearchField(
