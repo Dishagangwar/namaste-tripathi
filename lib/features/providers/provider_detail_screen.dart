@@ -72,65 +72,68 @@ class ProviderDetailScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  AppCard(
-                    padding: const EdgeInsets.all(18),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Expertise',
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
+                  if (pro.isListed)
+                    _ServicesCard(pro: pro)
+                  else
+                    AppCard(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Expertise',
+                            style: TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 16),
-                        GridView.count(
-                          crossAxisCount: 3,
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          mainAxisSpacing: 12,
-                          crossAxisSpacing: 12,
-                          childAspectRatio: 1.05,
-                          children: [
-                            for (final e in pro.expertise)
-                              Container(
-                                decoration: BoxDecoration(
-                                  color: AppColors.tintSoft,
-                                  borderRadius: BorderRadius.circular(14),
-                                ),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      e.icon,
-                                      size: 22,
-                                      color: AppColors.primary,
-                                    ),
-                                    const SizedBox(height: 10),
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 4,
+                          const SizedBox(height: 16),
+                          GridView.count(
+                            crossAxisCount: 3,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            mainAxisSpacing: 12,
+                            crossAxisSpacing: 12,
+                            childAspectRatio: 1.05,
+                            children: [
+                              for (final e in pro.expertise)
+                                Container(
+                                  decoration: BoxDecoration(
+                                    color: AppColors.tintSoft,
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        e.icon,
+                                        size: 22,
+                                        color: AppColors.primary,
                                       ),
-                                      child: Text(
-                                        e.label,
-                                        textAlign: TextAlign.center,
-                                        maxLines: 2,
-                                        style: const TextStyle(
-                                          fontSize: 11,
-                                          height: 1.25,
-                                          fontWeight: FontWeight.w500,
+                                      const SizedBox(height: 10),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 4,
+                                        ),
+                                        child: Text(
+                                          e.label,
+                                          textAlign: TextAlign.center,
+                                          maxLines: 2,
+                                          style: const TextStyle(
+                                            fontSize: 11,
+                                            height: 1.25,
+                                            fontWeight: FontWeight.w500,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
-                              ),
-                          ],
-                        ),
-                      ],
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
                   const SizedBox(height: 16),
                   AppCard(
                     padding: const EdgeInsets.all(18),
@@ -147,34 +150,43 @@ class ProviderDetailScreen extends StatelessWidget {
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
-                            Row(
-                              children: [
-                                const Icon(
-                                  Icons.star_rounded,
-                                  size: 17,
-                                  color: AppColors.star,
-                                ),
-                                const SizedBox(width: 4),
-                                Text(
-                                  '${pro.rating} (${pro.reviews} reviews)',
-                                  style: const TextStyle(
-                                    fontSize: 13.5,
-                                    fontWeight: FontWeight.w600,
+                            if (!pro.isListed)
+                              Row(
+                                children: [
+                                  const Icon(
+                                    Icons.star_rounded,
+                                    size: 17,
+                                    color: AppColors.star,
                                   ),
-                                ),
-                              ],
-                            ),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    '${pro.rating} (${pro.reviews} reviews)',
+                                    style: const TextStyle(
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
                           ],
                         ),
                         const SizedBox(height: 16),
+                        if (pro.isListed)
+                          Text(
+                            'No reviews yet.',
+                            style: TextStyle(color: AppColors.muted),
+                          ),
                         for (final r in pro.testimonials)
                           _ReviewTile(review: r),
                       ],
                     ),
                   ),
                   const SizedBox(height: 16),
-                  _ContactCard(pro: pro),
-                  const SizedBox(height: 16),
+                  // Listed providers are reached through a request.
+                  if (!pro.isListed) ...[
+                    _ContactCard(pro: pro),
+                    const SizedBox(height: 16),
+                  ],
                   AppCard(
                     padding: const EdgeInsets.all(18),
                     child: Column(
@@ -227,6 +239,49 @@ class ProviderDetailScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+class _ServicesCard extends StatelessWidget {
+  const _ServicesCard({required this.pro});
+  final ServicePro pro;
+
+  @override
+  Widget build(BuildContext context) => AppCard(
+    padding: const EdgeInsets.all(18),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Services',
+          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 12),
+        if (pro.services.isEmpty)
+          Text(
+            'No services listed yet.',
+            style: TextStyle(color: AppColors.muted),
+          ),
+        for (final s in pro.services)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    s.name,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ),
+                Text(
+                  '${rupees(s.price.round())} • ${s.minutes} min',
+                  style: TextStyle(color: AppColors.muted),
+                ),
+              ],
+            ),
+          ),
+      ],
+    ),
+  );
 }
 
 class _Header extends StatelessWidget {
@@ -324,18 +379,30 @@ class _Header extends StatelessWidget {
                   spacing: 10,
                   runSpacing: 8,
                   children: [
-                    _GlassPill(
-                      icon: Icons.star_rounded,
-                      label: '${pro.rating} Rating',
-                    ),
-                    _GlassPill(
-                      icon: Icons.work_outline_rounded,
-                      label: '${pro.years}+ Yrs',
-                    ),
-                    _GlassPill(
-                      icon: Icons.location_on_outlined,
-                      label: '${pro.distance} mi',
-                    ),
+                    if (pro.isListed) ...[
+                      const _GlassPill(
+                        icon: Icons.fiber_new_rounded,
+                        label: 'New here',
+                      ),
+                      if (pro.operatingArea.isNotEmpty)
+                        _GlassPill(
+                          icon: Icons.location_on_outlined,
+                          label: pro.operatingArea,
+                        ),
+                    ] else ...[
+                      _GlassPill(
+                        icon: Icons.star_rounded,
+                        label: '${pro.rating} Rating',
+                      ),
+                      _GlassPill(
+                        icon: Icons.work_outline_rounded,
+                        label: '${pro.years}+ Yrs',
+                      ),
+                      _GlassPill(
+                        icon: Icons.location_on_outlined,
+                        label: '${pro.distance} mi',
+                      ),
+                    ],
                   ],
                 ),
               ),
