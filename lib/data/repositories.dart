@@ -3,6 +3,7 @@ import 'models.dart';
 import 'places.dart';
 import 'provider_models.dart';
 import 'route_estimate.dart';
+import 'service_requests.dart';
 import 'remote/catalog_repository.dart' show CatalogData;
 
 export 'remote/catalog_repository.dart' show CatalogData;
@@ -174,4 +175,22 @@ abstract interface class RoutesSource {
     required GeoPoint origin,
     required String destination,
   });
+}
+
+/// Requests a customer sends to listed providers.
+abstract interface class ServiceRequestsSource {
+  /// The signed-in user, or null.
+  String? get userId;
+
+  /// Null on success, otherwise what to tell the user.
+  Future<String?> create({
+    required String providerId,
+    required String service,
+    required DateTime when,
+    required String address,
+    required String notes,
+  });
+
+  /// Newest first, or null if they could not be read.
+  Future<List<ServiceRequest>?> mine();
 }
