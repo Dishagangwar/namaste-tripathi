@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'provider_models.dart';
+
 class ServiceCategory {
   const ServiceCategory(this.id, this.label, this.icon);
   final String id;
@@ -180,6 +182,8 @@ class ServicePro {
     required this.office,
     required this.operatingArea,
     required this.testimonials,
+    this.ownerId = '',
+    this.services = const [],
   });
 
   final String id;
@@ -199,6 +203,15 @@ class ServicePro {
   final String office;
   final String operatingArea;
   final List<Review> testimonials;
+
+  /// The provider's account, for someone who signed up in the app. Empty for
+  /// curated entries.
+  final String ownerId;
+
+  /// What they offer, and for how much. Only listed providers have these.
+  final List<OfferedService> services;
+
+  bool get isListed => ownerId.isNotEmpty;
 }
 
 class Expertise {
