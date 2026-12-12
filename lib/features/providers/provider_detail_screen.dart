@@ -4,6 +4,34 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 
+/// The provider's picture, or their initial when they have not added one.
+class ProviderPortrait extends StatelessWidget {
+  const ProviderPortrait(this.pro, {super.key, this.radius = 0});
+
+  final ServicePro pro;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    if (pro.photo.isNotEmpty) return AppImage(pro.photo, radius: radius);
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.tintSurface,
+        borderRadius: BorderRadius.circular(radius),
+      ),
+      alignment: Alignment.center,
+      child: Text(
+        pro.name.trim().isEmpty ? '?' : pro.name.trim().characters.first,
+        style: TextStyle(
+          fontSize: 32,
+          fontWeight: FontWeight.w800,
+          color: AppColors.primary,
+        ),
+      ),
+    );
+  }
+}
+
 class ProviderDetailScreen extends StatelessWidget {
   const ProviderDetailScreen({super.key, required this.pro});
   final ServicePro pro;
@@ -284,7 +312,7 @@ class _Header extends StatelessWidget {
                         shape: BoxShape.circle,
                         border: Border.all(color: Colors.white, width: 3),
                       ),
-                      child: ClipOval(child: AppImage(pro.photo)),
+                      child: ClipOval(child: ProviderPortrait(pro)),
                     ),
                   ],
                 ),
