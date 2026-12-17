@@ -567,38 +567,6 @@ class _ReProfileTab extends StatelessWidget {
               label: const Text('List your property'),
             ),
           ),
-          for (final row in const [
-            (Icons.gavel_rounded, 'Offers you have made'),
-            (Icons.description_outlined, 'Documents'),
-            (Icons.calculate_outlined, 'Mortgage calculator'),
-            (Icons.notifications_none_rounded, 'Alert preferences'),
-          ])
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: AppCard(
-                onTap: () => showAppSnack(context, '${row.$2} coming soon.'),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 14,
-                ),
-                child: Row(
-                  children: [
-                    Icon(row.$1, size: 21, color: AppColors.primary),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Text(
-                        row.$2,
-                        style: const TextStyle(
-                          fontSize: 14.5,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    Icon(Icons.chevron_right_rounded, color: AppColors.faint),
-                  ],
-                ),
-              ),
-            ),
         ],
       ),
     );
