@@ -152,34 +152,6 @@ class _PressScaleState extends State<PressScale> {
   }
 }
 
-/// Counts up from zero to [value] when first shown, and glides between
-/// values afterwards. [format] turns the in-between number into text.
-class CountUp extends StatelessWidget {
-  const CountUp({
-    super.key,
-    required this.value,
-    required this.format,
-    this.style,
-    this.duration = const Duration(milliseconds: 900),
-  });
-
-  final double value;
-  final String Function(double) format;
-  final TextStyle? style;
-  final Duration duration;
-
-  @override
-  Widget build(BuildContext context) {
-    if (reduceMotion(context)) return Text(format(value), style: style);
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: value),
-      duration: duration,
-      curve: Curves.easeOutCubic,
-      builder: (_, v, _) => Text(format(v), style: style),
-    );
-  }
-}
-
 /// Page transition for Android and other non-iOS platforms: the new page
 /// fades and rises a little while the page underneath eases back. iOS keeps
 /// the native swipe-back slide.
