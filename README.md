@@ -68,20 +68,20 @@ provider under Authentication > Providers > Phone. Until one is attached:
 
 | Table | Read by | Written by |
 | --- | --- | --- |
-| `restaurants`, `menu_items`, `coupons` | Food delivery | dashboard only |
-| `hotels` | Hotels | dashboard only |
-| `properties` | Real estate | dashboard only |
-| `service_providers`, `provider_expertise`, `provider_reviews` | Directory | dashboard only |
-| `offers` | Offers tab | dashboard only |
-| `profiles` | Profile, home greeting | the signed-in user |
-| `bookings` | My Bookings | the signed-in user |
-| `favourites` | Saved / Favourites | the signed-in user |
-| `provider_businesses`, `provider_services`, `provider_jobs` | Service-provider workspace | the signed-in provider (customers can read and raise their own jobs) |
+| `restaurants`, `menu_items`, `coupons`, `hotels`, `offers` | everyone | dashboard only |
+| `properties` | everyone (published ones) | owners, who can post and delete their own |
+| `property_contacts` | signed-in users | the listing's owner |
+| `provider_businesses`, `provider_services` | everyone (online businesses), and their owner | the owning provider |
+| `provider_jobs` | the provider and the customer on it | customers raise requests, the provider moves them on |
+| `profiles`, `bookings`, `favourites`, `orders`, `rides` | the signed-in user | the signed-in user |
 
-Catalogue tables grant `select` to `anon` and `authenticated` and nothing
-else. `profiles`, `bookings` and `favourites` are row-level isolated: a row is
-visible and writable only by the user who owns it. A trigger on `auth.users`
-creates the profile row at sign-up.
+Listing photos are in the public `property-photos` Storage bucket, where each
+user can only write inside their own folder. The seeded sample properties and
+professionals are hidden (`published = false`).
+
+Everything is protected by row level security. Order totals, ride fares and
+job prices are set by database triggers, not taken from the app. A trigger on
+`auth.users` creates the profile row at sign-up.
 
 Icons and brand colours cannot travel over the wire, so Supabase stores short
 names (`electrical_services`) and hex strings (`#0B4EA2`), which
