@@ -115,6 +115,7 @@ unknown name degrades to a neutral icon instead of crashing a detail screen.
 - Five-tab bottom bar: Home, Services, Bookings, Offers, Profile
 
 **Food delivery**
+- A *Nearby* tab of real restaurants (Hotels has one too), for discovery only
 - Restaurant list with cuisine filters, search and a top-rated sort
 - Restaurant detail: hero image, floating info card, coupons, pinned category
   chips, popular/recommended sections, the floating Menu button
@@ -134,20 +135,21 @@ unknown name degrades to a neutral icon instead of crashing a detail screen.
 
 **Real estate**
 - Its own shell with Explore / Favorites / Schedule / Profile
+- Owners list a property with photos; buyers call them from the listing
 - Property cards with beds, baths, area and a working favourite toggle
 - Property detail with a swipeable gallery and stat row
 - Schedule Visit: month-navigable calendar, morning/afternoon/evening slots,
   confirmation dialog, and the visit is added to My Bookings
 
 **Service providers**
-- Directory with trade filters and search
-- Partner detail: blue gradient header, about, expertise grid, reviews,
-  contact card and operating area
+- Directory of providers who signed up in the app, with trade filters and search
+- Partner page with their services and prices, a request form, and
+  *My requests* to follow each one
 
 **Bike taxi**
-- Pickup row, destination entry with saved places
-- Fare estimates per ride type (bike, e-rickshaw, parcel, cab) and a
-  searching-for-a-ride sheet
+- Pickup row, destination entry with recent destinations
+- Fares per ride type priced from the real road distance, and a
+  searching-for-a-ride sheet (there is no driver side yet)
 
 **Bookings, Offers, Profile**
 - Bookings with status badges and the Traveler Tip card
