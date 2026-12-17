@@ -71,6 +71,7 @@ class PaymentScreen extends StatefulWidget {
 
 class _PaymentScreenState extends State<PaymentScreen> {
   String _selected = 'gpay';
+  bool _busy = false;
 
   @override
   Widget build(BuildContext context) {
@@ -108,8 +109,14 @@ class _PaymentScreenState extends State<PaymentScreen> {
       bottomNavigationBar: BottomActionBar(
         caption: 'Total amount',
         value: rupees(cart.total),
-        actionLabel: 'Place Order',
-        onAction: () => _pay(context, cart),
+        actionLabel: _busy ? 'Placing order…' : 'Place Order',
+        onAction: () async {
+          // A second tap would pay and order twice.
+          if (_busy) return;
+          setState(() => _busy = true);
+          await _pay(context, cart);
+          if (mounted) setState(() => _busy = false);
+        },
       ),
     );
   }
