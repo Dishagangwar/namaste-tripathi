@@ -157,6 +157,45 @@ void main() {
     expect(cart.state.isEmpty, isFalse);
   });
 
+  testWidgets('a refused order keeps the basket and books nothing', (
+    tester,
+  ) async {
+    final cart = CartBloc();
+    final orders = OrdersBloc(repository: _RefusingOrders());
+    final bookings = BookingsBloc();
+    final restaurant = kRestaurants.first;
+    cart.add(CartItemAdded(restaurant.menu.first, restaurant));
+    await cart.stream.first;
+
+    await tester.pumpWidget(
+      MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: cart),
+          BlocProvider.value(value: orders),
+          BlocProvider.value(value: bookings),
+          BlocProvider(create: (_) => SessionBloc()),
+        ],
+        child: MaterialApp(
+          theme: buildAppTheme(),
+          home: const PaymentScreen(
+            gateway: MockPaymentGateway(delay: Duration.zero),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Place Order'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Pay ₹'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Could not place your order'), findsOneWidget);
+    expect(find.text('Order Placed\nSuccessfully!'), findsNothing);
+    expect(orders.state.items, isEmpty);
+    expect(bookings.state.items, isEmpty);
+    expect(cart.state.isEmpty, isFalse);
+  });
+
   testWidgets('the bike taxi screen reads its ride classes from config', (
     tester,
   ) async {
@@ -250,4 +289,12 @@ class _AcceptingOrders implements OrdersSource {
 
   @override
   Future<FoodOrder?> place(FoodOrder order) async => order;
+}
+
+class _RefusingOrders implements OrdersSource {
+  @override
+  Future<List<FoodOrder>?> fetch() async => null;
+
+  @override
+  Future<FoodOrder?> place(FoodOrder order) async => null;
 }
