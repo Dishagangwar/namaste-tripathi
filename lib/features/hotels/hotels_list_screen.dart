@@ -83,15 +83,7 @@ class _HotelsListScreenState extends State<HotelsListScreen> {
       bottom: false,
       child: Column(
         children: [
-          ModuleHeader(
-            title: 'Hotels & Stays',
-            onBack: widget.onBack,
-            trailing: IconButton(
-              onPressed: () =>
-                  showAppSnack(context, 'Map view is not wired up yet.'),
-              icon: Icon(Icons.map_outlined, color: AppColors.primary),
-            ),
-          ),
+          ModuleHeader(title: 'Hotels & Stays', onBack: widget.onBack),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
             child: AppSearchField(
