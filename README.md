@@ -64,6 +64,16 @@ provider under Authentication > Providers > Phone. Until one is attached:
 - **local** -- `supabase start` picks up `[auth.sms.test_otp]` in
   `supabase/config.toml` (`+91 99999 99999` / `123456`).
 
+### Server functions
+
+| Function | What it does |
+| --- | --- |
+| `places-search` | Nearby restaurants and hotels from Google Places |
+| `route-estimate` | Road distance and trip time for bike taxi fares |
+
+Both need a Google key held as a secret, and do nothing until it is set and
+they are deployed. See [docs/google-places-setup.md](docs/google-places-setup.md).
+
 ### What lives where
 
 | Table | Read by | Written by |
