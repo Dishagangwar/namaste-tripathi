@@ -7,6 +7,7 @@ import '../../core/theme.dart';
 import '../../core/motion.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
+import '../shell/catalog_refresh.dart';
 import '../shell/services_tab.dart';
 import 'my_requests_screen.dart';
 import 'provider_detail_screen.dart';
@@ -71,19 +72,24 @@ class _ProvidersListScreenState extends State<ProvidersListScreen> {
           const SizedBox(height: 8),
           Expanded(
             child: results.isEmpty
-                ? Center(
-                    child: Text(
-                      'No providers here yet.',
-                      style: TextStyle(color: AppColors.muted),
+                ? CatalogRefresh.empty(
+                    child: Center(
+                      child: Text(
+                        'No providers here yet.',
+                        style: TextStyle(color: AppColors.muted),
+                      ),
                     ),
                   )
-                : ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                    itemCount: results.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 14),
-                    itemBuilder: (_, i) => FadeSlideIn(
-                      index: i,
-                      child: ProviderCard(pro: results[i]),
+                : CatalogRefresh(
+                    child: ListView.separated(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                      itemCount: results.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 14),
+                      itemBuilder: (_, i) => FadeSlideIn(
+                        index: i,
+                        child: ProviderCard(pro: results[i]),
+                      ),
                     ),
                   ),
           ),
