@@ -1,3 +1,5 @@
+import 'package:namaste_tripathi/data/repositories.dart';
+import 'package:namaste_tripathi/data/models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -54,7 +56,8 @@ void main() {
     // queue, which never drains inside `testWidgets`' fake-async zone, so
     // awaiting it hangs the test rather than tidying up after it.
     final cart = CartBloc();
-    final orders = OrdersBloc();
+    // The screen waits for the order to be accepted before moving on.
+    final orders = OrdersBloc(repository: _AcceptingOrders());
     final bookings = BookingsBloc();
 
     final restaurant = kRestaurants.first;
@@ -89,8 +92,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    // The order is on the list before any write completes, and the tracker
-    // is showing it.
+    // The accepted order is on the list, and the tracker is showing it.
     expect(orders.state.items, hasLength(1));
     expect(orders.state.latest?.restaurantName, restaurant.name);
     expect(orders.state.latest?.lines.single.name, restaurant.menu.first.name);
@@ -106,8 +108,7 @@ void main() {
     // Let the replacement route finish before looking for the tracker.
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Order Placed\nSuccessfully!'), findsOneWidget);
-    // The order id shown is the local one until a write lands; in this test
-    // no backend answers, so it stays pending rather than inventing one.
+    // The reference shown is the one that was stored.
     expect(find.textContaining('ORDER ID:'), findsOneWidget);
 
     // The tracker nudges itself forward on a 6s timer; let it fire rather
@@ -241,4 +242,12 @@ void main() {
       reason: 'a build that cannot authenticate has to say so',
     );
   });
+}
+
+class _AcceptingOrders implements OrdersSource {
+  @override
+  Future<List<FoodOrder>?> fetch() async => null;
+
+  @override
+  Future<FoodOrder?> place(FoodOrder order) async => order;
 }

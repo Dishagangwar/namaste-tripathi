@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -151,7 +153,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       showAppSnack(context, result.failureReason ?? 'Payment failed.');
       return;
     }
-    _placeOrder(context, cart);
+    await _placeOrder(context, cart);
   }
 
   /// Turns the basket into an order, sends it, and leaves for the tracker.
@@ -159,7 +161,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   /// The order is built before the cart is cleared, and the success screen is
   /// pushed with it rather than reading the cart back -- by the time that
   /// screen builds, the basket is empty.
-  void _placeOrder(BuildContext context, CartState cart) {
+  Future<void> _placeOrder(BuildContext context, CartState cart) async {
     // The backend rejects an empty order, and rightly so; say why rather
     // than letting the request fail silently.
     if (cart.isEmpty) {
@@ -169,7 +171,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
     final now = DateTime.now();
     // Shared by the order and its booking, so the two can be matched up.
-    final reference = '#FD-${now.millisecondsSinceEpoch.toString().substring(5)}';
+    final reference =
+        '#FD-${now.millisecondsSinceEpoch.toString().substring(5)}';
     final order = FoodOrder(
       // A local id so the optimistic copy can be found and replaced by the
       // stored row, which arrives with the server's own id and reference.
@@ -198,7 +201,18 @@ class _PaymentScreenState extends State<PaymentScreen> {
       placedAt: now,
     );
 
-    context.read<OrdersBloc>().add(OrderPlaced(order));
+    // Nothing is announced, booked or emptied until the server has the order.
+    final result = Completer<FoodOrder?>();
+    context.read<OrdersBloc>().add(OrderPlaced(order, result: result));
+    final stored = await result.future;
+    if (!context.mounted) return;
+    if (stored == null) {
+      showAppSnack(
+        context,
+        'Could not place your order. Your basket has been kept.',
+      );
+      return;
+    }
 
     // The order is also an itinerary entry, so it turns up on the bookings
     // screen next to stays and visits rather than only in order history.
@@ -222,7 +236,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     );
 
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => OrderSuccessScreen(order: order)),
+      MaterialPageRoute(builder: (_) => OrderSuccessScreen(order: stored)),
     );
     context.read<CartBloc>().add(const CartCleared());
   }
