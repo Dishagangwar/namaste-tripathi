@@ -13,8 +13,12 @@ final class OrdersRequested extends OrdersEvent {
 }
 
 final class OrderPlaced extends OrdersEvent {
-  const OrderPlaced(this.order);
+  const OrderPlaced(this.order, {this.result});
   final FoodOrder order;
+
+  /// Completed with the stored order, or null if it was not accepted, for a
+  /// sender that has to know before it carries on.
+  final Completer<FoodOrder?>? result;
 
   @override
   List<Object?> get props => [order.id];

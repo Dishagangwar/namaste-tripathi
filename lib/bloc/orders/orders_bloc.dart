@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
@@ -45,6 +47,7 @@ class OrdersBloc extends Bloc<OrdersEvent, OrdersState> {
     );
 
     final stored = await repository.place(event.order);
+    event.result?.complete(stored);
 
     final items = [...state.items];
     final index = items.indexWhere((o) => o.id == event.order.id);
