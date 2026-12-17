@@ -14,6 +14,7 @@ import '../../data/backend.dart';
 import '../../data/locate.dart';
 import '../../data/models.dart';
 import '../../data/places.dart';
+import '../shell/catalog_refresh.dart';
 import '../shell/nearby_places.dart';
 import '../shell/services_tab.dart';
 import 'hotel_detail_screen.dart';
@@ -125,13 +126,16 @@ class _HotelsListScreenState extends State<HotelsListScreen> {
             ),
             const SizedBox(height: 8),
             Expanded(
-              child: ListView.separated(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                itemCount: results.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 16),
-                itemBuilder: (_, i) => FadeSlideIn(
-                  index: i,
-                  child: HotelCard(hotel: results[i]),
+              child: CatalogRefresh(
+                child: ListView.separated(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                  itemCount: results.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 16),
+                  itemBuilder: (_, i) => FadeSlideIn(
+                    index: i,
+                    child: HotelCard(hotel: results[i]),
+                  ),
                 ),
               ),
             ),
