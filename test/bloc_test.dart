@@ -1,16 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/demo_sources.dart';
+
 import 'package:namaste_tripathi/bloc/cart/cart_bloc.dart';
+
 import 'support/api/api_client.dart';
 import 'support/api/demo_backend.dart';
+
 import 'package:namaste_tripathi/data/backend.dart';
 import 'package:namaste_tripathi/bloc/favourites/favourites_bloc.dart';
 import 'package:namaste_tripathi/bloc/session/session_bloc.dart';
 import 'package:namaste_tripathi/bloc/config/config_bloc.dart';
 import 'package:namaste_tripathi/bloc/orders/orders_bloc.dart';
 import 'package:namaste_tripathi/bloc/rides/rides_bloc.dart';
+
 import 'support/mock_data.dart';
+
 import 'package:namaste_tripathi/data/models.dart';
 import 'package:namaste_tripathi/data/repositories.dart';
 
@@ -31,17 +37,20 @@ void main() {
       expect(state.deliveryFee, 0);
     });
 
-    test('adding the same item twice raises its quantity, not its line', () async {
-      final bloc = CartBloc()
-        ..add(CartItemAdded(pasta, kRestaurants[0]))
-        ..add(CartItemAdded(pasta, kRestaurants[0]));
-      await bloc.stream.firstWhere((s) => s.itemCount == 2);
+    test(
+      'adding the same item twice raises its quantity, not its line',
+      () async {
+        final bloc = CartBloc()
+          ..add(CartItemAdded(pasta, kRestaurants[0]))
+          ..add(CartItemAdded(pasta, kRestaurants[0]));
+        await bloc.stream.firstWhere((s) => s.itemCount == 2);
 
-      expect(bloc.state.lines.length, 1);
-      expect(bloc.state.lines.single.quantity, 2);
-      expect(bloc.state.subtotal, pasta.price * 2);
-      await bloc.close();
-    });
+        expect(bloc.state.lines.length, 1);
+        expect(bloc.state.lines.single.quantity, 2);
+        expect(bloc.state.subtotal, pasta.price * 2);
+        await bloc.close();
+      },
+    );
 
     test('adding from another restaurant replaces the basket', () async {
       final bloc = CartBloc()..add(CartItemAdded(pasta, kRestaurants[0]));
@@ -157,40 +166,47 @@ void main() {
       final bloc = SessionBloc()
         ..add(const SessionPhoneChanged('9876543210'))
         ..add(const OtpRequested());
-      final state = await bloc.stream.firstWhere((s) =>
-          s.status == SessionStatus.otpSent ||
-          s.status == SessionStatus.failure);
+      final state = await bloc.stream.firstWhere(
+        (s) =>
+            s.status == SessionStatus.otpSent ||
+            s.status == SessionStatus.failure,
+      );
 
       expect(state.status, SessionStatus.otpSent);
       expect(state.errorMessage, isNull);
       await bloc.close();
     });
 
-    test("a number the backend rejects surfaces the server's wording",
-        () async {
-      // No number has been entered, so the demo backend 422s rather than
-      // pretending to send.
-      final bloc = SessionBloc()..add(const OtpRequested());
-      final state = await bloc.stream.firstWhere((s) => !s.isSendingOtp);
+    test(
+      "a number the backend rejects surfaces the server's wording",
+      () async {
+        // No number has been entered, so the demo backend 422s rather than
+        // pretending to send.
+        final bloc = SessionBloc()..add(const OtpRequested());
+        final state = await bloc.stream.firstWhere((s) => !s.isSendingOtp);
 
-      expect(state.status, SessionStatus.failure);
-      expect(state.errorMessage, 'Invalid phone number');
-      await bloc.close();
-    });
+        expect(state.status, SessionStatus.failure);
+        expect(state.errorMessage, 'Invalid phone number');
+        await bloc.close();
+      },
+    );
 
     test('the demo code signs in and anything else does not', () async {
       final bloc = SessionBloc()
         ..add(const SessionPhoneChanged('9876543210'))
         ..add(const OtpSubmitted('000000'));
-      final state = await bloc.stream.firstWhere((s) =>
-          s.status == SessionStatus.authenticated ||
-          s.status == SessionStatus.failure);
+      final state = await bloc.stream.firstWhere(
+        (s) =>
+            s.status == SessionStatus.authenticated ||
+            s.status == SessionStatus.failure,
+      );
       expect(state.status, SessionStatus.failure);
       expect(state.errorMessage, 'That code is not right');
 
       bloc.add(const OtpSubmitted(DemoBackend.demoOtp));
-      await bloc.stream
-          .firstWhere((s) => s.status == SessionStatus.authenticated);
+      await bloc.stream.firstWhere(
+        (s) => s.status == SessionStatus.authenticated,
+      );
       expect(bloc.isSignedIn, isTrue);
       await bloc.close();
     });
@@ -227,8 +243,9 @@ void main() {
       expect(busy.isSigningInWithGoogle, isTrue);
       expect(busy.isBusy, isTrue);
 
-      await bloc.stream
-          .firstWhere((s) => s.status == SessionStatus.authenticated);
+      await bloc.stream.firstWhere(
+        (s) => s.status == SessionStatus.authenticated,
+      );
       expect(bloc.state.errorMessage, isNull);
       await bloc.close();
     });
@@ -237,8 +254,7 @@ void main() {
       final bloc = SessionBloc(auth: _FakeAuth(SignInResult.cancelled))
         ..add(const GoogleSignInRequested());
 
-      await bloc.stream
-          .firstWhere((s) => s.status == SessionStatus.cancelled);
+      await bloc.stream.firstWhere((s) => s.status == SessionStatus.cancelled);
 
       // The distinction that matters: no error message, so the UI shows
       // nothing for a user who changed their mind.
@@ -265,14 +281,14 @@ void main() {
         SignInResult.signedIn,
         delay: const Duration(milliseconds: 50),
       );
-      final bloc = SessionBloc(auth: auth)
-        ..add(const GoogleSignInRequested());
+      final bloc = SessionBloc(auth: auth)..add(const GoogleSignInRequested());
 
       await bloc.stream.firstWhere((s) => s.isSigningInWithGoogle);
       bloc.add(const GoogleSignInRequested());
 
-      await bloc.stream
-          .firstWhere((s) => s.status == SessionStatus.authenticated);
+      await bloc.stream.firstWhere(
+        (s) => s.status == SessionStatus.authenticated,
+      );
       // The button is disabled while busy, but the guard is in the bloc too:
       // two account sheets would be a mess.
       expect(auth.googleCalls, 1);
@@ -316,7 +332,9 @@ void main() {
             pricePerKm: 9,
           ),
         ],
-        filters: {'cuisine': ['All', 'Thali']},
+        filters: {
+          'cuisine': ['All', 'Thali'],
+        },
         travelerTip: 'Carry water.',
       );
 
@@ -338,9 +356,7 @@ void main() {
       restaurantId: 'r1',
       restaurantName: 'The Obsidian Grill',
       image: '',
-      lines: [
-        OrderLine(itemId: 'm1', name: 'Pasta', quantity: 2, price: 100),
-      ],
+      lines: [OrderLine(itemId: 'm1', name: 'Pasta', quantity: 2, price: 100)],
       subtotal: 200,
       deliveryFee: 50,
       taxes: 18,
@@ -353,35 +369,36 @@ void main() {
       expect(OrdersBloc(repository: _FakeOrders()).state.items, isEmpty);
     });
 
-    test('an order appears at once, then picks up the server reference',
-        () async {
-      final stored = local.copyWith(id: 'server-1', reference: '#NT-100001');
-      final repo = _FakeOrders(stored: stored);
-      final bloc = OrdersBloc(repository: repo);
+    test(
+      'an order appears at once, then picks up the server reference',
+      () async {
+        final stored = local.copyWith(id: 'server-1', reference: '#NT-100001');
+        final repo = _FakeOrders(stored: stored);
+        final bloc = OrdersBloc(repository: repo);
 
-      bloc.add(const OrderPlaced(local));
+        bloc.add(const OrderPlaced(local));
 
-      // First emission is optimistic: the user has already left for the
-      // tracker, so the order has to be on the list before the write lands.
-      final optimistic = await bloc.stream.first;
-      expect(optimistic.items.single.id, 'local-1');
-      expect(optimistic.items.single.reference, isNull);
-      expect(optimistic.isPlacing, isTrue);
+        // First emission is optimistic: the user has already left for the
+        // tracker, so the order has to be on the list before the write lands.
+        final optimistic = await bloc.stream.first;
+        expect(optimistic.items.single.id, 'local-1');
+        expect(optimistic.items.single.reference, isNull);
+        expect(optimistic.isPlacing, isTrue);
 
-      await bloc.stream.firstWhere((s) => s.status == OrdersStatus.ready);
-      expect(bloc.state.items.single.id, 'server-1');
-      expect(bloc.state.latest?.reference, '#NT-100001');
-      expect(repo.placeCalls, 1);
-      await bloc.close();
-    });
+        await bloc.stream.firstWhere((s) => s.status == OrdersStatus.ready);
+        expect(bloc.state.items.single.id, 'server-1');
+        expect(bloc.state.latest?.reference, '#NT-100001');
+        expect(repo.placeCalls, 1);
+        await bloc.close();
+      },
+    );
 
-    test('a failed write keeps the order on screen and flags it', () async {
+    test('a failed write removes the order and flags it', () async {
       final bloc = OrdersBloc(repository: _FakeOrders(stored: null))
         ..add(const OrderPlaced(local));
       await bloc.stream.firstWhere((s) => s.status == OrdersStatus.failed);
 
-      // Losing the order from the list would be the greater surprise.
-      expect(bloc.state.items.single.id, 'local-1');
+      expect(bloc.state.items, isEmpty);
       await bloc.close();
     });
 
@@ -455,7 +472,8 @@ void main() {
 
       bloc.add(const RideCancelled('local-1'));
       await bloc.stream.firstWhere(
-          (s) => s.latest?.status == RideStatus.cancelled);
+        (s) => s.latest?.status == RideStatus.cancelled,
+      );
 
       expect(repo.bookCalls, 1);
       await bloc.close();
@@ -558,16 +576,14 @@ class _FakeAuth implements AuthSource {
   Future<String?> sendOtp({
     required String countryCode,
     required String phone,
-  }) async =>
-      null;
+  }) async => null;
 
   @override
   Future<String?> verifyOtp({
     required String countryCode,
     required String phone,
     required String token,
-  }) async =>
-      null;
+  }) async => null;
 
   @override
   Future<Map<String, dynamic>?> fetchProfile() async => null;

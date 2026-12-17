@@ -12,10 +12,9 @@ part 'orders_state.dart';
 
 /// Food orders the user has placed.
 ///
-/// Placing one is optimistic: the order is added to the list with its local
-/// id so the success screen has something to show immediately, then replaced
-/// by the stored row, which carries the id and the reference number the
-/// server assigned.
+/// Placing one adds it to the list with its local id at once, then replaces it
+/// with the stored row, which carries the id and the reference number the
+/// server assigned, or removes it if the server did not accept it.
 class OrdersBloc extends Bloc<OrdersEvent, OrdersState> {
   OrdersBloc({OrdersSource? repository})
     : repository = repository ?? Backend.orders(),
@@ -51,9 +50,11 @@ class OrdersBloc extends Bloc<OrdersEvent, OrdersState> {
 
     final items = [...state.items];
     final index = items.indexWhere((o) => o.id == event.order.id);
-    // A failed write leaves the optimistic copy in place: the user has seen
-    // the order, and losing it from the list would be the greater surprise.
-    if (stored != null && index != -1) items[index] = stored;
+    // A refused order is taken off the list: it does not exist, and the sender
+    // has kept the basket so it can be placed again.
+    if (index != -1) {
+      stored == null ? items.removeAt(index) : items[index] = stored;
+    }
 
     emit(
       state.copyWith(
