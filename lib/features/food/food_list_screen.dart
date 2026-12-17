@@ -9,6 +9,7 @@ import '../../bloc/nearby/nearby_cubit.dart';
 import '../../bloc/session/session_bloc.dart';
 import '../../data/backend.dart';
 import '../../data/locate.dart';
+import '../shell/catalog_refresh.dart';
 import '../shell/nearby_places.dart';
 import '../../core/theme.dart';
 import '../../core/motion.dart';
@@ -149,14 +150,17 @@ class _FoodListScreenState extends State<FoodListScreen> {
             const SizedBox(height: 8),
             Expanded(
               child: results.isEmpty
-                  ? const _EmptyResults()
-                  : ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                      itemCount: results.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 16),
-                      itemBuilder: (_, i) => FadeSlideIn(
-                        index: i,
-                        child: RestaurantCard(restaurant: results[i]),
+                  ? CatalogRefresh.empty(child: const _EmptyResults())
+                  : CatalogRefresh(
+                      child: ListView.separated(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                        itemCount: results.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: 16),
+                        itemBuilder: (_, i) => FadeSlideIn(
+                          index: i,
+                          child: RestaurantCard(restaurant: results[i]),
+                        ),
                       ),
                     ),
             ),
