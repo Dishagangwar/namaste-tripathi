@@ -9,6 +9,7 @@ import '../../bloc/config/config_bloc.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
+import '../shell/catalog_refresh.dart';
 import '../shell/main_shell.dart';
 import 'list_property_screen.dart';
 import 'property_detail_screen.dart';
@@ -146,26 +147,31 @@ class _ExploreTabState extends State<_ExploreTab> {
           const SizedBox(height: 8),
           Expanded(
             child: results.isEmpty
-                ? Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          'No properties to show.',
-                          style: TextStyle(color: AppColors.muted),
-                        ),
-                        TextButton(
-                          onPressed: () => _openListingForm(context),
-                          child: const Text('List your property'),
-                        ),
-                      ],
+                ? CatalogRefresh.empty(
+                    child: Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'No properties to show.',
+                            style: TextStyle(color: AppColors.muted),
+                          ),
+                          TextButton(
+                            onPressed: () => _openListingForm(context),
+                            child: const Text('List your property'),
+                          ),
+                        ],
+                      ),
                     ),
                   )
-                : ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                    itemCount: results.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 16),
-                    itemBuilder: (_, i) => PropertyCard(property: results[i]),
+                : CatalogRefresh(
+                    child: ListView.separated(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                      itemCount: results.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 16),
+                      itemBuilder: (_, i) => PropertyCard(property: results[i]),
+                    ),
                   ),
           ),
         ],
