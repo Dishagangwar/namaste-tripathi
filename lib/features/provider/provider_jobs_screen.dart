@@ -72,20 +72,28 @@ class _JobList extends StatelessWidget {
   final String emptyText;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RefreshIndicator(
+    onRefresh: context.read<ProviderCubit>().load,
+    child: _list(),
+  );
+
+  Widget _list() {
     if (jobs.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Text(
+      // Still scrollable, so an empty tab can be pulled too.
+      return ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(32, 120, 32, 32),
+        children: [
+          Text(
             emptyText,
             textAlign: TextAlign.center,
             style: TextStyle(color: AppColors.muted),
           ),
-        ),
+        ],
       );
     }
     return ListView.separated(
+      physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
       itemCount: jobs.length,
       separatorBuilder: (_, _) => const SizedBox(height: 12),
