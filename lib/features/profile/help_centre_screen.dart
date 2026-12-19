@@ -16,8 +16,7 @@ const _faqs = <(String, String)>[
   ),
   (
     'Can I cancel a booking?',
-    'Yes. Open Bookings, choose the booking and tap Cancel. Cancelling is '
-        'free until the booking starts.',
+    'Not from the app yet. Contact support with the booking reference.',
   ),
   (
     'How do I change my delivery address?',
