@@ -88,7 +88,7 @@ class ProviderDashboardScreen extends StatelessWidget {
                   index: 2,
                   child: _Stat(
                     label: 'Rating',
-                    value: p.averageRating.toStringAsFixed(1),
+                    value: p.ratingLabel,
                     icon: Icons.star_rounded,
                     backTitle: 'Reviews',
                     backValue: '${p.reviews.length}',

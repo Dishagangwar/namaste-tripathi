@@ -84,7 +84,7 @@ class ProviderProfileScreen extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            '${p.averageRating.toStringAsFixed(1)} '
+                            '${p.ratingLabel} '
                             '(${p.reviews.length} reviews)',
                             style: const TextStyle(
                               color: Colors.white,

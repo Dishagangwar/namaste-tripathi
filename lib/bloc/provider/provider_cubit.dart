@@ -67,6 +67,10 @@ class ProviderState extends Equatable {
       ? 0
       : reviews.fold<int>(0, (s, r) => s + r.rating) / reviews.length;
 
+  /// A dash until someone has left a review, rather than a rating of zero.
+  String get ratingLabel =>
+      reviews.isEmpty ? '—' : averageRating.toStringAsFixed(1);
+
   static bool _sameDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
 
@@ -141,10 +145,8 @@ class ProviderCubit extends Cubit<ProviderState> {
     );
   }
 
-  void _saveBusiness() => _source?.saveBusiness(
-    state.business,
-    available: state.available,
-  );
+  void _saveBusiness() =>
+      _source?.saveBusiness(state.business, available: state.available);
 
   void setAvailable(bool value) {
     emit(state.copyWith(available: value));
