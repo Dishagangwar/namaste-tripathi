@@ -27,7 +27,8 @@ class _BookingsScreenState extends State<BookingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final bookings = context.watch<BookingsBloc>().state.items;
+    final state = context.watch<BookingsBloc>().state;
+    final bookings = state.items;
 
     return SafeArea(
       bottom: false,
@@ -52,6 +53,15 @@ class _BookingsScreenState extends State<BookingsScreen> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
                 children: [
+                  if (bookings.isEmpty && !state.isLoading)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 80),
+                      child: Text(
+                        'No bookings yet.\nOrders, stays and visits show up here.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: AppColors.muted, height: 1.6),
+                      ),
+                    ),
                   for (final (i, b) in bookings.indexed) ...[
                     FadeSlideIn(
                       index: i,
