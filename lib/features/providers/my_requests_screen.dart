@@ -50,57 +50,62 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
               ),
             );
           }
-          if (items.isEmpty) {
-            return Center(
-              child: Text(
-                'No requests yet.',
-                style: TextStyle(color: AppColors.muted),
-              ),
-            );
-          }
           return RefreshIndicator(
             onRefresh: () async {
               final fresh = Backend.serviceRequests().mine();
               setState(() => _requests = fresh);
               await fresh;
             },
-            child: ListView.separated(
-              padding: const EdgeInsets.all(16),
-              itemCount: items.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 12),
-              itemBuilder: (_, i) {
-                final r = items[i];
-                final provider = catalog.providerById(r.providerId)?.name;
-                return AppCard(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            child: items.isEmpty
+                ? ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.only(top: 120),
                     children: [
                       Text(
-                        r.service,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '${provider ?? 'A provider'} • ${rupees(r.amount.round())}',
+                        'No requests yet.',
+                        textAlign: TextAlign.center,
                         style: TextStyle(color: AppColors.muted),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        MaterialLocalizations.of(context)
-                            .formatFullDate(r.scheduledFor),
-                        style: TextStyle(color: AppColors.muted),
-                      ),
-                      const SizedBox(height: 8),
-                      Pill(_status(r.status)),
                     ],
+                  )
+                : ListView.separated(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.all(16),
+                    itemCount: items.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 12),
+                    itemBuilder: (_, i) {
+                      final r = items[i];
+                      final provider = catalog.providerById(r.providerId)?.name;
+                      return AppCard(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              r.service,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              '${provider ?? 'A provider'} • ${rupees(r.amount.round())}',
+                              style: TextStyle(color: AppColors.muted),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              MaterialLocalizations.of(context)
+                                  .formatFullDate(r.scheduledFor),
+                              style: TextStyle(color: AppColors.muted),
+                            ),
+                            const SizedBox(height: 8),
+                            Pill(_status(r.status)),
+                          ],
+                        ),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
           );
         },
       ),
