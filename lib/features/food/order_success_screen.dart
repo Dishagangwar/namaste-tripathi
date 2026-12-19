@@ -127,38 +127,6 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
               padding: const EdgeInsets.all(20),
               child: Column(
                 children: [
-                  Text(
-                    'ESTIMATED ARRIVAL',
-                    style: TextStyle(
-                      fontSize: 10.5,
-                      letterSpacing: 0.8,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.muted,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  RichText(
-                    text: TextSpan(
-                      children: [
-                        TextSpan(
-                          text: '24-30',
-                          style: TextStyle(
-                            fontSize: 34,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.text,
-                          ),
-                        ),
-                        TextSpan(
-                          text: '  mins',
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: AppColors.muted,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 22),
                   _Tracker(stage: _stage),
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 20),
