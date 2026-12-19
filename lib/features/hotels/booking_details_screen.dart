@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -72,7 +74,10 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     return '${months[d.month - 1]} ${d.day}, ${d.year}';
   }
 
-  void _complete() {
+  bool _saving = false;
+
+  Future<void> _complete() async {
+    if (_saving) return;
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     final booking = Booking(
@@ -87,7 +92,16 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       reference:
           '#AB-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}',
     );
-    context.read<BookingsBloc>().add(BookingAdded(booking));
+    setState(() => _saving = true);
+    final saved = Completer<bool>();
+    context.read<BookingsBloc>().add(BookingAdded(booking, result: saved));
+    final ok = await saved.future;
+    if (!mounted) return;
+    setState(() => _saving = false);
+    if (!ok) {
+      showAppSnack(context, 'Could not save your booking. Try again.');
+      return;
+    }
 
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
