@@ -44,11 +44,11 @@ class BookingsBloc extends Bloc<BookingsEvent, BookingsState> {
 
     final stored = await repository.add(event.booking);
     event.result?.complete(stored != null);
-    if (stored == null) return;
     final items = [...state.items];
     final index = items.indexWhere((b) => b.id == event.booking.id);
     if (index == -1) return;
-    items[index] = stored;
+    // A booking the server did not accept does not exist.
+    stored == null ? items.removeAt(index) : items[index] = stored;
     emit(state.copyWith(items: items));
   }
 }

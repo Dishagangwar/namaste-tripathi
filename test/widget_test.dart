@@ -58,7 +58,7 @@ void main() {
     final cart = CartBloc();
     // The screen waits for the order to be accepted before moving on.
     final orders = OrdersBloc(repository: _AcceptingOrders());
-    final bookings = BookingsBloc();
+    final bookings = BookingsBloc(repository: _AcceptingBookings());
 
     final restaurant = kRestaurants.first;
     cart.add(CartItemAdded(restaurant.menu.first, restaurant));
@@ -289,6 +289,14 @@ class _AcceptingOrders implements OrdersSource {
 
   @override
   Future<FoodOrder?> place(FoodOrder order) async => order;
+}
+
+class _AcceptingBookings implements BookingsSource {
+  @override
+  Future<List<Booking>?> fetch() async => null;
+
+  @override
+  Future<Booking?> add(Booking booking) async => booking;
 }
 
 class _RefusingOrders implements OrdersSource {
