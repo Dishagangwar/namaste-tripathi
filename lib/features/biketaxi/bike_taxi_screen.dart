@@ -423,7 +423,9 @@ class _SearchingSheet extends StatelessWidget {
                 Text(
                   failed
                       ? 'Could not book that ride'
-                      : 'Looking for a ${option.title.toLowerCase()}',
+                      : booked?.reference == null
+                      ? 'Sending your request…'
+                      : 'Ride request saved',
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 19,
@@ -465,10 +467,16 @@ class _SearchingSheet extends StatelessWidget {
                   ),
                 ],
                 const SizedBox(height: 22),
-                if (!failed)
+                if (!failed && booked?.reference == null)
                   LinearProgressIndicator(
                     backgroundColor: AppColors.border,
                     color: AppColors.primary,
+                  )
+                else if (!failed)
+                  Text(
+                    'Drivers are not connected yet, so nobody will be sent.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 13, color: AppColors.muted),
                   ),
                 const SizedBox(height: 22),
                 OutlinedButton(
@@ -486,7 +494,7 @@ class _SearchingSheet extends StatelessWidget {
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),
-                  child: Text(failed ? 'Close' : 'Cancel search'),
+                  child: Text(failed ? 'Close' : 'Cancel request'),
                 ),
               ],
             ),
