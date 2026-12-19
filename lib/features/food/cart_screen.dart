@@ -106,29 +106,13 @@ class CartScreen extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 22),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Available Coupons',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
-                ),
-              ),
-              GestureDetector(
-                onTap: () => showAppSnack(context, 'Showing all coupons.'),
-                child: Text(
-                  'View All',
-                  style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.primaryLight,
-                  ),
-                ),
-              ),
-            ],
+          Text(
+            'Available Coupons',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: AppColors.primary,
+            ),
           ),
           const SizedBox(height: 12),
           SizedBox(
