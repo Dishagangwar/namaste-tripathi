@@ -26,10 +26,8 @@ void main() {
   providerSourceTests();
 
   group('ProviderCubit', () {
-    ProviderCubit make() => ProviderCubit(
-      clock: () => fixed,
-      initial: sampleProviderState(fixed),
-    );
+    ProviderCubit make() =>
+        ProviderCubit(clock: () => fixed, initial: sampleProviderState(fixed));
 
     test('accepting, starting and completing a job moves it through', () {
       final c = make();
@@ -95,9 +93,8 @@ void main() {
     providers: [
       BlocProvider(create: (_) => session ?? SessionBloc()),
       BlocProvider(
-        create: (_) => ProviderCubit(
-          initial: sampleProviderState(DateTime.now()),
-        ),
+        create: (_) =>
+            ProviderCubit(initial: sampleProviderState(DateTime.now())),
       ),
       // What the customer app reads once it is on screen.
       BlocProvider(create: (_) => CartBloc()),
@@ -105,12 +102,8 @@ void main() {
       BlocProvider(create: (_) => BookingsBloc()),
       BlocProvider(create: (_) => OrdersBloc()),
       BlocProvider(create: (_) => RidesBloc()),
-      BlocProvider(
-        create: (_) => CatalogBloc()..add(const CatalogRequested()),
-      ),
-      BlocProvider(
-        create: (_) => ConfigBloc()..add(const ConfigRequested()),
-      ),
+      BlocProvider(create: (_) => CatalogBloc()..add(const CatalogRequested())),
+      BlocProvider(create: (_) => ConfigBloc()..add(const ConfigRequested())),
       BlocProvider(create: (_) => PreferencesCubit()),
     ],
     child: MaterialApp(theme: buildAppTheme(), home: home),
@@ -243,27 +236,34 @@ class _FakeSource implements ProviderSource {
 }
 
 void providerSourceTests() {
+  test('there is no rating before the first review', () {
+    expect(ProviderState.empty.ratingLabel, '—');
+  });
+
   group('ProviderCubit with a source', () {
-    test('load replaces the sample with the provider\'s own workspace', () async {
-      final source = _FakeSource(
-        const ProviderWorkspace(
-          business: BusinessProfile(
-            businessName: 'Real Co',
-            category: 'Cleaning',
-            about: '',
-            area: '',
+    test(
+      'load replaces the sample with the provider\'s own workspace',
+      () async {
+        final source = _FakeSource(
+          const ProviderWorkspace(
+            business: BusinessProfile(
+              businessName: 'Real Co',
+              category: 'Cleaning',
+              about: '',
+              area: '',
+            ),
+            available: false,
+            services: [],
+            jobs: [],
           ),
-          available: false,
-          services: [],
-          jobs: [],
-        ),
-      );
-      final c = ProviderCubit(source: source);
-      await c.load();
-      expect(c.state.business.businessName, 'Real Co');
-      expect(c.state.available, isFalse);
-      expect(c.state.jobs, isEmpty);
-    });
+        );
+        final c = ProviderCubit(source: source);
+        await c.load();
+        expect(c.state.business.businessName, 'Real Co');
+        expect(c.state.available, isFalse);
+        expect(c.state.jobs, isEmpty);
+      },
+    );
 
     test('a failed read keeps what is there and says so', () async {
       final c = ProviderCubit(
@@ -276,25 +276,28 @@ void providerSourceTests() {
       expect(c.state.loadFailed, isTrue);
     });
 
-    test('actions are written through and a new service gets its db id', () async {
-      final source = _FakeSource();
-      final c = ProviderCubit(
-        source: source,
-        initial: sampleProviderState(DateTime(2026, 11, 28)),
-      );
-      c.accept('j1');
-      c.setAvailable(false);
-      await c.addService('Painting', 100, 30);
-      expect(c.state.services.last.id, 'db-1');
-      c.updateService(c.state.services.last.copyWith(price: 120));
-      c.removeService('db-1');
-      expect(source.calls, [
-        'job:j1:accepted',
-        'business:Tripathi Home Care:false',
-        'add:Painting',
-        'update:db-1',
-        'remove:db-1',
-      ]);
-    });
+    test(
+      'actions are written through and a new service gets its db id',
+      () async {
+        final source = _FakeSource();
+        final c = ProviderCubit(
+          source: source,
+          initial: sampleProviderState(DateTime(2026, 11, 28)),
+        );
+        c.accept('j1');
+        c.setAvailable(false);
+        await c.addService('Painting', 100, 30);
+        expect(c.state.services.last.id, 'db-1');
+        c.updateService(c.state.services.last.copyWith(price: 120));
+        c.removeService('db-1');
+        expect(source.calls, [
+          'job:j1:accepted',
+          'business:Tripathi Home Care:false',
+          'add:Painting',
+          'update:db-1',
+          'remove:db-1',
+        ]);
+      },
+    );
   });
 }
