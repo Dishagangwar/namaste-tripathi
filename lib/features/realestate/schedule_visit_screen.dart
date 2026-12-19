@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -295,12 +297,17 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
     return widget.embedded ? body : Scaffold(body: body);
   }
 
-  void _confirm() {
+  bool _saving = false;
+
+  Future<void> _confirm() async {
+    if (_saving) return;
     final when =
         '${_monthNames[_month.month - 1]} $_day, ${_month.year} • $_slot';
 
+    final saved = Completer<bool>();
     context.read<BookingsBloc>().add(
       BookingAdded(
+        result: saved,
         Booking(
           id: 'visit${DateTime.now().millisecondsSinceEpoch}',
           title: widget.property.name,
@@ -315,6 +322,15 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
         ),
       ),
     );
+
+    _saving = true;
+    final ok = await saved.future;
+    _saving = false;
+    if (!mounted) return;
+    if (!ok) {
+      showAppSnack(context, 'Could not save your visit. Try again.');
+      return;
+    }
 
     showDialog<void>(
       context: context,
