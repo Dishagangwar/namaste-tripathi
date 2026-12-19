@@ -11,8 +11,8 @@ const kSupportPhone = '+91 00000 00000';
 const _faqs = <(String, String)>[
   (
     'How do I track my order?',
-    'Open the Orders tab. Your latest order shows its progress from '
-        'Confirmed to Out for delivery.',
+    'Live tracking is not available yet. Your orders are listed under '
+        'Bookings.',
   ),
   (
     'Can I cancel a booking?',
