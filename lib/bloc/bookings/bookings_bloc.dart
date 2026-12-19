@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
@@ -41,6 +43,7 @@ class BookingsBloc extends Bloc<BookingsEvent, BookingsState> {
     emit(state.copyWith(items: [event.booking, ...state.items]));
 
     final stored = await repository.add(event.booking);
+    event.result?.complete(stored != null);
     if (stored == null) return;
     final items = [...state.items];
     final index = items.indexWhere((b) => b.id == event.booking.id);

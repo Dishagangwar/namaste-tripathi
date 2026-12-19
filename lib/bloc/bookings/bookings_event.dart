@@ -13,8 +13,12 @@ final class BookingsRequested extends BookingsEvent {
 }
 
 final class BookingAdded extends BookingsEvent {
-  const BookingAdded(this.booking);
+  const BookingAdded(this.booking, {this.result});
   final Booking booking;
+
+  /// Completed with whether it was stored, for a screen that has to know
+  /// before it says the booking is confirmed.
+  final Completer<bool>? result;
 
   @override
   List<Object?> get props => [booking.id];
