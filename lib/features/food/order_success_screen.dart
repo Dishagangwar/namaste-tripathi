@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -11,7 +9,7 @@ import '../../data/models.dart';
 
 const _stages = ['Confirmed', 'Preparing', 'Out for delivery'];
 
-class OrderSuccessScreen extends StatefulWidget {
+class OrderSuccessScreen extends StatelessWidget {
   const OrderSuccessScreen({super.key, required this.order});
 
   /// The order as it was placed. The stored copy is read back from
@@ -20,37 +18,14 @@ class OrderSuccessScreen extends StatefulWidget {
   final FoodOrder order;
 
   @override
-  State<OrderSuccessScreen> createState() => _OrderSuccessScreenState();
-}
-
-class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
-  int _stage = 1;
-  Timer? _timer;
-
-  @override
-  void initState() {
-    super.initState();
-    // Nudge the tracker forward so the screen feels alive, as in the demo.
-    _timer = Timer(const Duration(seconds: 6), () {
-      if (mounted) setState(() => _stage = 2);
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final session = context.watch<SessionBloc>().state;
 
     // The stored order, if the write has landed; otherwise the optimistic
     // copy this screen was pushed with.
     final orders = context.watch<OrdersBloc>().state.items;
-    final order = orders.where((o) => o.id == widget.order.id).followedBy([
-      widget.order,
+    final shown = orders.where((o) => o.id == order.id).followedBy([
+      order,
     ]).first;
 
     return Scaffold(
@@ -92,7 +67,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Your feast from ${order.restaurantName} is on its way.',
+              'Your order from ${shown.restaurantName} has been received.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
@@ -112,7 +87,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  'ORDER ID: ${order.reference ?? 'confirming…'}',
+                  'ORDER ID: ${shown.reference ?? 'confirming…'}',
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -127,7 +102,8 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
               padding: const EdgeInsets.all(20),
               child: Column(
                 children: [
-                  _Tracker(stage: _stage),
+                  // Nothing reports kitchen or courier progress yet.
+                  const _Tracker(stage: 0),
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 20),
                     child: Divider(),
@@ -179,7 +155,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                       SizedBox(
                         height: 96,
                         width: double.infinity,
-                        child: AppImage(order.image),
+                        child: AppImage(shown.image),
                       ),
                       Positioned.fill(
                         child: DecoratedBox(
@@ -199,7 +175,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                         left: 16,
                         bottom: 12,
                         child: Text(
-                          order.restaurantName,
+                          shown.restaurantName,
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 17,
@@ -213,7 +189,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       children: [
-                        for (final l in order.lines)
+                        for (final l in shown.lines)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 8),
                             child: Align(
@@ -228,21 +204,21 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                             ),
                           ),
                         const Divider(height: 24),
-                        _Row('Item Total', rupees(order.subtotal)),
+                        _Row('Item Total', rupees(shown.subtotal)),
                         const SizedBox(height: 8),
                         _Row(
                           'Delivery Fee',
-                          order.deliveryFee == 0
+                          shown.deliveryFee == 0
                               ? 'FREE'
-                              : rupees(order.deliveryFee),
+                              : rupees(shown.deliveryFee),
                         ),
                         const SizedBox(height: 8),
-                        _Row('Taxes & Charges', rupees(order.taxes)),
-                        if (order.discount > 0) ...[
+                        _Row('Taxes & Charges', rupees(shown.taxes)),
+                        if (shown.discount > 0) ...[
                           const SizedBox(height: 8),
                           _Row(
-                            'Coupon Discount (${order.couponCode})',
-                            '-${rupees(order.discount)}',
+                            'Coupon Discount (${shown.couponCode})',
+                            '-${rupees(shown.discount)}',
                             color: AppColors.success,
                           ),
                         ],
@@ -258,7 +234,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                               ),
                             ),
                             Text(
-                              rupees(order.total),
+                              rupees(shown.total),
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w800,

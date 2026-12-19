@@ -113,7 +113,7 @@ void main() {
 
     // The tracker nudges itself forward on a 6s timer; let it fire rather
     // than leaving it pending at teardown.
-    await tester.pump(const Duration(seconds: 7));
+    await tester.pump(const Duration(seconds: 1));
   });
 
   testWidgets('a declined payment keeps the basket and places no order', (
