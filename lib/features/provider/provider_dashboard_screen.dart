@@ -23,112 +23,117 @@ class ProviderDashboardScreen extends StatelessWidget {
 
     return SafeArea(
       bottom: false,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-        children: [
-          Text(
-            'Namaste, $name',
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            p.business.businessName,
-            style: TextStyle(fontSize: 14, color: AppColors.muted),
-          ),
-          const SizedBox(height: 18),
-          AppCard(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            child: SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(
-                p.available ? 'You are online' : 'You are offline',
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
-              subtitle: Text(
-                p.available
-                    ? 'Customers can send you new requests.'
-                    : 'You will not get new requests.',
-              ),
-              value: p.available,
-              onChanged: context.read<ProviderCubit>().setAvailable,
+      child: RefreshIndicator(
+        // New requests arrive while the app is open.
+        onRefresh: context.read<ProviderCubit>().load,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+          children: [
+            Text(
+              'Namaste, $name',
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
             ),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: FadeSlideIn(
-                  child: _Stat(
-                    label: "Today's earnings",
-                    value: rupees(p.earnedOn(today)),
-                    icon: Icons.currency_rupee_rounded,
-                    backTitle: 'All time',
-                    backValue: rupees(p.totalEarned),
-                    backNote: '${p.completed.length} jobs done',
+            const SizedBox(height: 4),
+            Text(
+              p.business.businessName,
+              style: TextStyle(fontSize: 14, color: AppColors.muted),
+            ),
+            const SizedBox(height: 18),
+            AppCard(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              child: SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  p.available ? 'You are online' : 'You are offline',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                subtitle: Text(
+                  p.available
+                      ? 'Customers can send you new requests.'
+                      : 'You will not get new requests.',
+                ),
+                value: p.available,
+                onChanged: context.read<ProviderCubit>().setAvailable,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: FadeSlideIn(
+                    child: _Stat(
+                      label: "Today's earnings",
+                      value: rupees(p.earnedOn(today)),
+                      icon: Icons.currency_rupee_rounded,
+                      backTitle: 'All time',
+                      backValue: rupees(p.totalEarned),
+                      backNote: '${p.completed.length} jobs done',
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: FadeSlideIn(
-                  index: 1,
-                  child: _Stat(
-                    label: 'New requests',
-                    value: '${requests.length}',
-                    icon: Icons.notifications_active_outlined,
-                    backTitle: 'Upcoming',
-                    backValue: '${upcoming.length}',
-                    backNote: 'accepted jobs',
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FadeSlideIn(
+                    index: 1,
+                    child: _Stat(
+                      label: 'New requests',
+                      value: '${requests.length}',
+                      icon: Icons.notifications_active_outlined,
+                      backTitle: 'Upcoming',
+                      backValue: '${upcoming.length}',
+                      backNote: 'accepted jobs',
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: FadeSlideIn(
-                  index: 2,
-                  child: _Stat(
-                    label: 'Rating',
-                    value: p.ratingLabel,
-                    icon: Icons.star_rounded,
-                    backTitle: 'Reviews',
-                    backValue: '${p.reviews.length}',
-                    backNote: 'from customers',
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FadeSlideIn(
+                    index: 2,
+                    child: _Stat(
+                      label: 'Rating',
+                      value: p.ratingLabel,
+                      icon: Icons.star_rounded,
+                      backTitle: 'Reviews',
+                      backValue: '${p.reviews.length}',
+                      backNote: 'from customers',
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 24),
-          SectionHeader(
-            'New requests',
-            actionLabel: requests.isEmpty ? null : 'See all',
-            onAction: () => ProviderShellState.of(context).goTo(1),
-          ),
-          const SizedBox(height: 12),
-          if (requests.isEmpty)
-            const _Empty('No new requests right now.')
-          else
-            for (final (i, job) in requests.take(2).indexed) ...[
-              FadeSlideIn(
-                index: i,
-                child: JobCard(job: job),
-              ),
-              const SizedBox(height: 12),
-            ],
-          const SizedBox(height: 12),
-          const SectionHeader('Upcoming jobs'),
-          const SizedBox(height: 12),
-          if (upcoming.isEmpty)
-            const _Empty('Accepted jobs will show up here.')
-          else
-            for (final (i, job) in upcoming.indexed) ...[
-              FadeSlideIn(
-                index: i,
-                child: JobCard(job: job),
-              ),
-              const SizedBox(height: 12),
-            ],
-        ],
+              ],
+            ),
+            const SizedBox(height: 24),
+            SectionHeader(
+              'New requests',
+              actionLabel: requests.isEmpty ? null : 'See all',
+              onAction: () => ProviderShellState.of(context).goTo(1),
+            ),
+            const SizedBox(height: 12),
+            if (requests.isEmpty)
+              const _Empty('No new requests right now.')
+            else
+              for (final (i, job) in requests.take(2).indexed) ...[
+                FadeSlideIn(
+                  index: i,
+                  child: JobCard(job: job),
+                ),
+                const SizedBox(height: 12),
+              ],
+            const SizedBox(height: 12),
+            const SectionHeader('Upcoming jobs'),
+            const SizedBox(height: 12),
+            if (upcoming.isEmpty)
+              const _Empty('Accepted jobs will show up here.')
+            else
+              for (final (i, job) in upcoming.indexed) ...[
+                FadeSlideIn(
+                  index: i,
+                  child: JobCard(job: job),
+                ),
+                const SizedBox(height: 12),
+              ],
+          ],
+        ),
       ),
     );
   }
