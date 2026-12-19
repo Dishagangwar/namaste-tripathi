@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../bloc/session/session_bloc.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import '../profile/help_centre_screen.dart';
 import 'account_bootstrap.dart';
 import 'role_screen.dart';
 
@@ -109,8 +110,11 @@ class _OtpScreenState extends State<OtpScreen> {
             Padding(
               padding: const EdgeInsets.only(right: 16),
               child: TextButton(
-                onPressed: () =>
-                    showAppSnack(context, 'Support is on the way.'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const HelpCentreScreen(),
+                  ),
+                ),
                 style: TextButton.styleFrom(
                   backgroundColor: AppColors.tintSurface,
                   foregroundColor: AppColors.primaryLight,
