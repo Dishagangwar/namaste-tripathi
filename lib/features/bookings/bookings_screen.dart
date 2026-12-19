@@ -47,8 +47,14 @@ class _BookingsScreenState extends State<BookingsScreen> {
           ),
           Expanded(
             child: RefreshIndicator(
-              onRefresh: () async =>
-                  context.read<BookingsBloc>().add(const BookingsRequested()),
+              onRefresh: () async {
+                final bloc = context.read<BookingsBloc>();
+                final done = bloc.stream.firstWhere(
+                  (s) => s.status == BookingsStatus.ready,
+                );
+                bloc.add(const BookingsRequested());
+                await done;
+              },
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
