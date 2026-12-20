@@ -54,8 +54,8 @@ class LegalScreen extends StatelessWidget {
       ),
       (
         'Cancellations and refunds',
-        'Cancellation rules depend on the service and are shown before you '
-            'confirm. Eligible refunds go back to the original payment method.',
+        'Hotel stays, property visits and food orders cannot be cancelled from '
+            'the app yet. Contact support with your reference.',
       ),
       (
         'Conduct',
