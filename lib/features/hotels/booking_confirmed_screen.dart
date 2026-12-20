@@ -57,7 +57,7 @@ class BookingConfirmedScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'We have sent the confirmation to $guestName.',
+              'Saved to your bookings under $guestName.',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 14, color: AppColors.muted),
             ),
