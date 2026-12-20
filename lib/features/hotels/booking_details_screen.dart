@@ -345,7 +345,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             Center(
               child: Text(
                 'By clicking the button above, you agree to our Terms of '
-                'Service and Cancellation Policy.',
+                'Service.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 11,
