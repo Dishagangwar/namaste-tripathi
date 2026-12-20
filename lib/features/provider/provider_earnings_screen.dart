@@ -57,7 +57,7 @@ class ProviderEarningsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${p.completed.length} completed jobs',
+                  plural(p.completed.length, 'completed job'),
                   style: const TextStyle(color: Colors.white70, fontSize: 13),
                 ),
               ],
