@@ -309,7 +309,7 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
         Booking(
           id: 'visit${DateTime.now().millisecondsSinceEpoch}',
           title: widget.property.name,
-          subtitle: 'Site visit with a concierge',
+          subtitle: 'Site visit',
           kind: 'Property Visit',
           when: when,
           status: BookingStatus.confirmed,
