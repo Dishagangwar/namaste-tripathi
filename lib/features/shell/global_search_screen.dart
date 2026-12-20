@@ -194,7 +194,7 @@ class _Suggestions extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
       children: [
         const Text(
-          'Trending searches',
+          'Try searching for',
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 14),
@@ -205,7 +205,7 @@ class _Suggestions extends StatelessWidget {
             for (final t in _terms)
               GestureDetector(
                 onTap: () => onPick(t),
-                child: Pill(t, icon: Icons.trending_up_rounded),
+                child: Pill(t, icon: Icons.search_rounded),
               ),
           ],
         ),
