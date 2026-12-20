@@ -292,6 +292,10 @@ ThemeData buildAppTheme() {
   );
 }
 
+/// "1 night", "2 nights". Pass [many] when adding an s is not enough.
+String plural(num count, String one, [String? many]) =>
+    '$count ${count == 1 ? one : many ?? '${one}s'}';
+
 /// Indian rupee formatting used all over the reference app.
 String rupees(num value, {bool decimals = false}) {
   final s = decimals ? value.toStringAsFixed(2) : value.round().toString();
