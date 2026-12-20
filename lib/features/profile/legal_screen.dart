@@ -23,8 +23,9 @@ class LegalScreen extends StatelessWidget {
       ),
       (
         'Location',
-        'We use your location only when you ask to use your current location '
-            'to set a delivery address. It is not tracked in the background.',
+        'We use your location to set a delivery address when you ask, to show '
+            'places near you and to work out a bike fare. It is not tracked in '
+            'the background.',
       ),
       (
         'Payments',
