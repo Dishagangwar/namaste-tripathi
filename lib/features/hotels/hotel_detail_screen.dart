@@ -149,7 +149,7 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            '${h.rating} (${h.reviews} reviews)',
+                            '${h.rating} (${plural(h.reviews, 'review')})',
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 13,
@@ -337,7 +337,7 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                 ),
                 const SizedBox(height: 20),
                 _Line(
-                  '${rupees(h.pricePerNight)} × $_nights nights',
+                  '${rupees(h.pricePerNight)} × ${plural(_nights, 'night')}',
                   rupees(_roomTotal),
                 ),
                 const SizedBox(height: 10),
