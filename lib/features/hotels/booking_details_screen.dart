@@ -167,9 +167,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                     label: 'Phone',
                     controller: _phone,
                     keyboardType: TextInputType.phone,
-                    validator: (v) => (v == null || v.trim().length < 10)
-                        ? 'Enter a valid phone number'
-                        : null,
+                    validator: validatePhone,
                   ),
                 ],
               ),
