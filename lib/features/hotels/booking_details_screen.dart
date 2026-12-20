@@ -83,7 +83,9 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     final booking = Booking(
       id: 'hb${DateTime.now().millisecondsSinceEpoch}',
       title: widget.hotel.name,
-      subtitle: '$_room • $_adults Adults, $_children Child',
+      subtitle:
+          '$_room • ${plural(_adults, 'Adult')}, '
+          '${plural(_children, 'Child', 'Children')}',
       kind: 'Luxury Stay',
       when: '${_fmt(widget.stay.start)} - ${_fmt(widget.stay.end)}',
       status: BookingStatus.confirmed,
