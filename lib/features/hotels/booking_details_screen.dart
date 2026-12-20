@@ -286,7 +286,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                     child: Divider(),
                   ),
                   _Line(
-                    '$nights Nights Stay',
+                    '${plural(nights, 'Night')} Stay',
                     rupees(widget.roomTotal, decimals: true),
                   ),
                   const SizedBox(height: 10),
