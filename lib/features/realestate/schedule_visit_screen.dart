@@ -260,9 +260,7 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                       SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          'Site visits are approximately 45 minutes long. A '
-                          'dedicated concierge will meet you at the main lobby '
-                          'entrance.',
+                          'The visit is saved to your bookings.',
                           style: TextStyle(
                             fontSize: 12.5,
                             color: AppColors.muted,
