@@ -113,7 +113,7 @@ class _ServicesHub extends StatelessWidget {
     'hotel': 'Stays from heritage havelis to beach resorts',
     'realestate': 'Buy, rent and book site visits',
     'bike': 'Bike taxi, e-rickshaw, parcels and cabs',
-    'providers': 'Verified electricians, plumbers and more',
+    'providers': 'Electricians, plumbers and more',
   };
 }
 
