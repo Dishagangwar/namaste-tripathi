@@ -186,7 +186,7 @@ class ProviderCard extends StatelessWidget {
                 ] else ...[
                   IconLabel(
                     Icons.work_outline_rounded,
-                    '${pro.years} Years Experience',
+                    '${plural(pro.years, 'Year')} Experience',
                   ),
                   const SizedBox(height: 5),
                   IconLabel(
