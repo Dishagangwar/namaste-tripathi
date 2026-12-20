@@ -240,7 +240,10 @@ class ProviderDetailScreen extends StatelessWidget {
             : Icons.phone_in_talk_rounded,
         onAction: () => pro.isListed
             ? _request(context)
-            : showAppSnack(context, '${pro.name} will call you back shortly.'),
+            : showAppSnack(
+                context,
+                'Callbacks are not available for this listing yet.',
+              ),
       ),
     );
   }
