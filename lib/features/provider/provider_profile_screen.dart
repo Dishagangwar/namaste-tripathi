@@ -85,7 +85,7 @@ class ProviderProfileScreen extends StatelessWidget {
                           const SizedBox(width: 4),
                           Text(
                             '${p.ratingLabel} '
-                            '(${p.reviews.length} reviews)',
+                            '(${plural(p.reviews.length, 'review')})',
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 13,
