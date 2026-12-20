@@ -550,7 +550,7 @@ class _RideHistoryTile extends StatelessWidget {
   }
 
   static String _statusLabel(RideStatus status) => switch (status) {
-    RideStatus.searching => 'Finding a driver',
+    RideStatus.searching => 'Requested',
     RideStatus.assigned => 'Driver on the way',
     RideStatus.completed => 'Completed',
     RideStatus.cancelled => 'Cancelled',
