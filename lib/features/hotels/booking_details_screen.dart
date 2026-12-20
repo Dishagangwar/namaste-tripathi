@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../bloc/bookings/bookings_bloc.dart';
 import '../../bloc/session/session_bloc.dart';
 import '../../core/theme.dart';
+import '../../core/validators.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 import 'booking_confirmed_screen.dart';
@@ -159,9 +160,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                     label: 'Email',
                     controller: _email,
                     keyboardType: TextInputType.emailAddress,
-                    validator: (v) => (v == null || !v.contains('@'))
-                        ? 'Enter a valid email'
-                        : null,
+                    validator: validateEmail,
                   ),
                   const SizedBox(height: 14),
                   _Field(
