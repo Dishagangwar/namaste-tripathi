@@ -68,7 +68,7 @@ class ProviderDashboardScreen extends StatelessWidget {
                       icon: Icons.currency_rupee_rounded,
                       backTitle: 'All time',
                       backValue: rupees(p.totalEarned),
-                      backNote: '${p.completed.length} jobs done',
+                      backNote: '${plural(p.completed.length, 'job')} done',
                     ),
                   ),
                 ),
