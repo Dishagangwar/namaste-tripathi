@@ -271,18 +271,6 @@ class _TopBar extends StatelessWidget {
                         size: 21,
                         color: AppColors.primary,
                       ),
-                      Positioned(
-                        top: 10,
-                        right: 11,
-                        child: Container(
-                          width: 7,
-                          height: 7,
-                          decoration: const BoxDecoration(
-                            color: AppColors.danger,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                      ),
                     ],
                   ),
                 ),
