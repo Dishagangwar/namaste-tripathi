@@ -19,7 +19,8 @@ class LegalScreen extends StatelessWidget {
       (
         'What we collect',
         'Your name, phone number or Google account, the addresses you save, '
-            'and your orders and bookings, so we can provide the service.',
+            'your orders and bookings, any service requests you send and any '
+            'property you list with its photos, so we can provide the service.',
       ),
       (
         'Location',
