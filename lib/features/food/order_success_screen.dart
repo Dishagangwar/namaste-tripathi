@@ -226,9 +226,11 @@ class OrderSuccessScreen extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text(
-                              'Total Paid',
-                              style: TextStyle(
+                            Text(
+                              shown.paymentMethod == 'cod'
+                                  ? 'To pay on delivery'
+                                  : 'Total Paid',
+                              style: const TextStyle(
                                 fontSize: 15.5,
                                 fontWeight: FontWeight.w700,
                               ),
