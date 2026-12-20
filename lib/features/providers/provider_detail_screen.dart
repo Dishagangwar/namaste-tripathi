@@ -162,7 +162,7 @@ class ProviderDetailScreen extends StatelessWidget {
                                   ),
                                   const SizedBox(width: 4),
                                   Text(
-                                    '${pro.rating} (${pro.reviews} reviews)',
+                                    '${pro.rating} (${plural(pro.reviews, 'review')})',
                                     style: const TextStyle(
                                       fontSize: 13.5,
                                       fontWeight: FontWeight.w600,
