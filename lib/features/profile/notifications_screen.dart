@@ -15,6 +15,11 @@ class NotificationsScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Notifications')),
       body: ListView(
         children: [
+          const ListTile(
+            leading: Icon(Icons.info_outline_rounded),
+            title: Text('The app does not send notifications yet.'),
+            subtitle: Text('Your choices are saved for when it does.'),
+          ),
           SwitchListTile(
             title: const Text('Order updates'),
             subtitle: const Text('Confirmed, out for delivery, delivered'),
