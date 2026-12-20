@@ -38,7 +38,9 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
   late final _first = TextEditingController(text: _knownName());
   final _last = TextEditingController();
   final _email = TextEditingController();
-  final _phone = TextEditingController();
+  late final _phone = TextEditingController(
+    text: context.read<SessionBloc>().state.phone,
+  );
   int _adults = 2;
   int _children = 1;
   String _room = 'Ocean Suite';
