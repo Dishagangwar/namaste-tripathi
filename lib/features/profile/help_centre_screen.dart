@@ -25,8 +25,7 @@ const _faqs = <(String, String)>[
   ),
   (
     'How do I use a coupon?',
-    'Tap a code on the Offers tab to copy it, then paste it in your basket '
-        'at checkout.',
+    'In your basket, tap Apply on a coupon under Available Coupons.',
   ),
   (
     'Which payment methods are accepted?',
