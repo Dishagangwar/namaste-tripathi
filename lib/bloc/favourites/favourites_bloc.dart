@@ -16,6 +16,7 @@ class FavouritesBloc extends Bloc<FavouritesEvent, FavouritesState> {
   FavouritesBloc({FavouritesSource? repository})
     : repository = repository ?? Backend.favourites(),
       super(const FavouritesState()) {
+    on<FavouritesCleared>((_, emit) => emit(const FavouritesState()));
     on<FavouritesRequested>(_onRequested);
     on<FavouritePropertyToggled>(_onPropertyToggled);
     on<FavouriteRestaurantToggled>(_onRestaurantToggled);

@@ -27,3 +27,8 @@ final class FavouriteRestaurantToggled extends FavouritesEvent {
   @override
   List<Object?> get props => [restaurantId];
 }
+
+/// Forget everything loaded for the account that is signing out.
+final class FavouritesCleared extends FavouritesEvent {
+  const FavouritesCleared();
+}
