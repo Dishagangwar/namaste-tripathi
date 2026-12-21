@@ -489,12 +489,12 @@ void main() {
       await bloc.close();
     });
 
-    test('a failed booking is flagged but the ride stays listed', () async {
+    test('a failed booking is flagged and the ride is not listed', () async {
       final bloc = RidesBloc(repository: _FakeRides(stored: null))
         ..add(const RideBooked(local));
       await bloc.stream.firstWhere((s) => s.status == RidesStatus.failed);
 
-      expect(bloc.state.items.single.id, 'local-1');
+      expect(bloc.state.items, isEmpty);
       await bloc.close();
     });
   });

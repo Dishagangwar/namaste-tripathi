@@ -195,7 +195,7 @@ void main() {
   testWidgets('the bike taxi screen reads its ride classes from config', (
     tester,
   ) async {
-    final rides = RidesBloc();
+    final rides = RidesBloc(repository: _AcceptingRides());
 
     // The screen asks for its route estimate through the backend.
     Backend.sources = DemoSources();
@@ -293,6 +293,14 @@ class _AcceptingBookings implements BookingsSource {
 
   @override
   Future<Booking?> add(Booking booking) async => booking;
+}
+
+class _AcceptingRides implements RidesSource {
+  @override
+  Future<List<Ride>?> fetch() async => null;
+
+  @override
+  Future<Ride?> book(Ride ride) async => ride;
 }
 
 class _RefusingOrders implements OrdersSource {
