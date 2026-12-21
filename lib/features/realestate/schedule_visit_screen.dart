@@ -19,9 +19,13 @@ class ScheduleVisitScreen extends StatefulWidget {
     super.key,
     required this.property,
     this.embedded = false,
+    this.clock = DateTime.now,
   });
 
   final Property property;
+
+  /// The current time, replaceable in tests.
+  final DateTime Function() clock;
 
   /// When true the screen lives inside the real-estate tab bar and does not
   /// draw its own back button.
@@ -32,7 +36,7 @@ class ScheduleVisitScreen extends StatefulWidget {
 }
 
 class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
-  DateTime _month = DateTime(2023, 10);
+  late DateTime _month = DateTime(widget.clock().year, widget.clock().month);
   int? _day = 6;
   String? _slot = '02:00 PM';
 
