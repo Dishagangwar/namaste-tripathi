@@ -60,6 +60,12 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
   /// Monday-first offset for the first cell of the grid.
   int get _leadingBlanks => DateTime(_month.year, _month.month, 1).weekday - 1;
 
+  /// The first day of the shown month that can still be visited.
+  int get _firstOpenDay {
+    final now = widget.clock();
+    return _month.year == now.year && _month.month == now.month ? now.day : 1;
+  }
+
   void _shiftMonth(int delta) {
     setState(() {
       _month = DateTime(_month.year, _month.month + delta);
@@ -193,6 +199,7 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                   daysInMonth: _daysInMonth,
                   leadingBlanks: _leadingBlanks,
                   selected: _day,
+                  firstDay: _firstOpenDay,
                   onSelect: (d) => setState(() => _day = d),
                 ),
                 const SizedBox(height: 28),
@@ -379,12 +386,14 @@ class _Calendar extends StatelessWidget {
     required this.daysInMonth,
     required this.leadingBlanks,
     required this.selected,
+    required this.firstDay,
     required this.onSelect,
   });
 
   final int daysInMonth;
   final int leadingBlanks;
   final int? selected;
+  final int firstDay;
   final ValueChanged<int> onSelect;
 
   static const _labels = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
@@ -399,7 +408,7 @@ class _Calendar extends StatelessWidget {
       final isSelected = d == selected;
       cells.add(
         GestureDetector(
-          onTap: () => onSelect(d),
+          onTap: d < firstDay ? null : () => onSelect(d),
           child: Center(
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 160),
@@ -415,7 +424,11 @@ class _Calendar extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 14.5,
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  color: isSelected ? Colors.white : AppColors.text,
+                  color: isSelected
+                      ? Colors.white
+                      : d < firstDay
+                      ? AppColors.faint
+                      : AppColors.text,
                 ),
               ),
             ),
