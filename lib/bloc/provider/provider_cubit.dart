@@ -145,6 +145,9 @@ class ProviderCubit extends Cubit<ProviderState> {
     );
   }
 
+  /// Forgets the workspace of the account that is signing out.
+  void reset() => emit(ProviderState.empty);
+
   void _saveBusiness() =>
       _source?.saveBusiness(state.business, available: state.available);
 

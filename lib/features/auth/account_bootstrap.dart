@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../bloc/provider/provider_cubit.dart';
 import '../../bloc/cart/cart_bloc.dart';
 import '../../bloc/bookings/bookings_bloc.dart';
 import '../../bloc/favourites/favourites_bloc.dart';
@@ -32,4 +33,5 @@ void clearAccountData(BuildContext context) {
   context.read<RidesBloc>().add(const RidesCleared());
   context.read<OrdersBloc>().add(const OrdersCleared());
   context.read<BookingsBloc>().add(const BookingsCleared());
+  context.read<ProviderCubit>().reset();
 }
