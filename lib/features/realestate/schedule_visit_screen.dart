@@ -60,10 +60,14 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
   /// Monday-first offset for the first cell of the grid.
   int get _leadingBlanks => DateTime(_month.year, _month.month, 1).weekday - 1;
 
+  bool get _isCurrentMonth {
+    final now = widget.clock();
+    return _month.year == now.year && _month.month == now.month;
+  }
+
   /// The first day of the shown month that can still be visited.
   int get _firstOpenDay {
-    final now = widget.clock();
-    return _month.year == now.year && _month.month == now.month ? now.day : 1;
+    return _isCurrentMonth ? widget.clock().day : 1;
   }
 
   void _shiftMonth(int delta) {
@@ -175,7 +179,7 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                     ),
                     const Spacer(),
                     IconButton(
-                      onPressed: () => _shiftMonth(-1),
+                      onPressed: _isCurrentMonth ? null : () => _shiftMonth(-1),
                       icon: const Icon(Icons.chevron_left_rounded),
                       color: AppColors.primary,
                     ),
