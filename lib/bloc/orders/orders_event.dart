@@ -23,3 +23,8 @@ final class OrderPlaced extends OrdersEvent {
   @override
   List<Object?> get props => [order.id];
 }
+
+/// Forget everything loaded for the account that is signing out.
+final class OrdersCleared extends OrdersEvent {
+  const OrdersCleared();
+}

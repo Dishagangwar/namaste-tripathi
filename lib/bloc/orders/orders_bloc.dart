@@ -19,6 +19,7 @@ class OrdersBloc extends Bloc<OrdersEvent, OrdersState> {
   OrdersBloc({OrdersSource? repository})
     : repository = repository ?? Backend.orders(),
       super(const OrdersState()) {
+    on<OrdersCleared>((_, emit) => emit(const OrdersState()));
     on<OrdersRequested>(_onRequested);
     on<OrderPlaced>(_onPlaced);
   }
