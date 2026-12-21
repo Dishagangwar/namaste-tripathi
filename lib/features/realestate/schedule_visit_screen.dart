@@ -37,8 +37,8 @@ class ScheduleVisitScreen extends StatefulWidget {
 
 class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
   late DateTime _month = DateTime(widget.clock().year, widget.clock().month);
-  int? _day = 6;
-  String? _slot = '02:00 PM';
+  int? _day;
+  String? _slot;
 
   static const _monthNames = [
     'January',
