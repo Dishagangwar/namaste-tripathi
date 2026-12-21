@@ -27,3 +27,8 @@ final class RideCancelled extends RidesEvent {
   @override
   List<Object?> get props => [rideId];
 }
+
+/// Forget everything loaded for the account that is signing out.
+final class RidesCleared extends RidesEvent {
+  const RidesCleared();
+}

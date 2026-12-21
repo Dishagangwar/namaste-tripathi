@@ -17,6 +17,7 @@ class RidesBloc extends Bloc<RidesEvent, RidesState> {
   RidesBloc({RidesSource? repository})
     : repository = repository ?? Backend.rides(),
       super(const RidesState()) {
+    on<RidesCleared>((_, emit) => emit(const RidesState()));
     on<RidesRequested>(_onRequested);
     on<RideBooked>(_onBooked);
     on<RideCancelled>(_onCancelled);
