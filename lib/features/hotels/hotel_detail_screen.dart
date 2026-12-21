@@ -32,11 +32,12 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
   int get _total => _roomTotal + _resortFee + _tax - _discount;
 
   Future<void> _pickDates() async {
+    final today = DateUtils.dateOnly(DateTime.now());
     final picked = await showDateRangePicker(
       context: context,
       initialDateRange: _stay,
-      firstDate: DateTime(2024),
-      lastDate: DateTime(2027),
+      firstDate: today,
+      lastDate: today.add(const Duration(days: 365)),
       builder: (context, child) => Theme(
         data: Theme.of(
           context,
