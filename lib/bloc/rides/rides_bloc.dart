@@ -48,7 +48,11 @@ class RidesBloc extends Bloc<RidesEvent, RidesState> {
 
     final items = [...state.items];
     final index = items.indexWhere((r) => r.id == event.ride.id);
-    if (stored != null && index != -1) items[index] = stored;
+    // Keeps the id the confirm sheet is watching; the row's own id arrives
+    // with the next fetch.
+    if (stored != null && index != -1) {
+      items[index] = stored.copyWith(id: event.ride.id);
+    }
 
     emit(
       state.copyWith(
