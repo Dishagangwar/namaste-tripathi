@@ -479,6 +479,21 @@ void main() {
       await bloc.close();
     });
 
+    test('a ride cancelled while saving stays cancelled', () async {
+      final bloc =
+          RidesBloc(
+              repository: _FakeRides(stored: local.copyWith(id: 'server-1')),
+            )
+            ..add(const RideBooked(local))
+            ..add(const RideCancelled('local-1'));
+      await bloc.stream.firstWhere((s) => s.status == RidesStatus.ready);
+      await pumpEventQueue();
+
+      expect(bloc.state.items.single.id, 'local-1');
+      expect(bloc.state.items.single.status, RideStatus.cancelled);
+      await bloc.close();
+    });
+
     test('history loads into the list', () async {
       final bloc = RidesBloc(
         repository: _FakeRides(history: [local.copyWith(id: 'r-past')]),
