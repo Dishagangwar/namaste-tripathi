@@ -9,6 +9,7 @@ import '../../core/widgets.dart';
 import '../../bloc/catalog/catalog_bloc.dart';
 import '../auth/onboarding_screen.dart';
 import '../provider/provider_shell.dart';
+import '../auth/account_bootstrap.dart';
 import 'appearance_screen.dart';
 import 'edit_profile_screen.dart';
 import 'help_centre_screen.dart';
@@ -186,6 +187,7 @@ class ProfileScreen extends StatelessWidget {
             // the next person on this device starts clean.
             onPressed: () async {
               final navigator = Navigator.of(context);
+              clearAccountData(context);
               context.read<SessionBloc>().add(const SessionSignedOut());
               navigator.pushAndRemoveUntil(
                 MaterialPageRoute(builder: (_) => const OnboardingScreen()),

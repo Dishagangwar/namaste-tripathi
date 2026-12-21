@@ -12,6 +12,7 @@ import '../auth/onboarding_screen.dart';
 import '../profile/help_centre_screen.dart';
 import '../profile/legal_screen.dart';
 import '../shell/main_shell.dart';
+import '../auth/account_bootstrap.dart';
 
 class ProviderProfileScreen extends StatelessWidget {
   const ProviderProfileScreen({super.key});
@@ -221,6 +222,7 @@ class ProviderProfileScreen extends StatelessWidget {
           OutlinedButton(
             onPressed: () {
               final navigator = Navigator.of(context);
+              clearAccountData(context);
               context.read<SessionBloc>().add(const SessionSignedOut());
               navigator.pushAndRemoveUntil(
                 MaterialPageRoute(builder: (_) => const OnboardingScreen()),

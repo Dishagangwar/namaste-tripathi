@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../bloc/cart/cart_bloc.dart';
 import '../../bloc/bookings/bookings_bloc.dart';
 import '../../bloc/favourites/favourites_bloc.dart';
 import '../../bloc/orders/orders_bloc.dart';
@@ -21,4 +22,10 @@ void loadAccountData(BuildContext context) {
   context.read<FavouritesBloc>().add(const FavouritesRequested());
   context.read<OrdersBloc>().add(const OrdersRequested());
   context.read<RidesBloc>().add(const RidesRequested());
+}
+
+/// Forgets what was loaded for the account that is signing out, so the next
+/// person on this device does not see it.
+void clearAccountData(BuildContext context) {
+  context.read<CartBloc>().add(const CartCleared());
 }
