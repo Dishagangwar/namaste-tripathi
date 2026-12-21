@@ -70,6 +70,21 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
     return _isCurrentMonth ? widget.clock().day : 1;
   }
 
+  /// Whether [slot], such as '02:00 PM', is already over on the chosen day.
+  bool _hasPassed(String slot) {
+    final day = _day;
+    if (day == null) return false;
+    final hour = int.parse(slot.substring(0, 2)) % 12;
+    final at = DateTime(
+      _month.year,
+      _month.month,
+      day,
+      slot.endsWith('PM') ? hour + 12 : hour,
+      int.parse(slot.substring(3, 5)),
+    );
+    return !at.isAfter(widget.clock());
+  }
+
   void _shiftMonth(int delta) {
     setState(() {
       _month = DateTime(_month.year, _month.month + delta);
@@ -204,7 +219,10 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                   leadingBlanks: _leadingBlanks,
                   selected: _day,
                   firstDay: _firstOpenDay,
-                  onSelect: (d) => setState(() => _day = d),
+                  onSelect: (d) => setState(() {
+                    _day = d;
+                    if (_slot != null && _hasPassed(_slot!)) _slot = null;
+                  }),
                 ),
                 const SizedBox(height: 28),
                 const Text(
@@ -229,7 +247,9 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                     children: [
                       for (final s in entry.value)
                         GestureDetector(
-                          onTap: () => setState(() => _slot = s),
+                          onTap: _hasPassed(s)
+                              ? null
+                              : () => setState(() => _slot = s),
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 160),
                             padding: const EdgeInsets.symmetric(
@@ -249,6 +269,8 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                                 fontWeight: FontWeight.w600,
                                 color: _slot == s
                                     ? Colors.white
+                                    : _hasPassed(s)
+                                    ? AppColors.faint
                                     : AppColors.muted,
                               ),
                             ),
