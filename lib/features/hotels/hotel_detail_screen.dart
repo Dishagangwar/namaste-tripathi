@@ -45,7 +45,16 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
         child: child!,
       ),
     );
-    if (picked != null) setState(() => _stay = picked);
+    if (picked == null) return;
+    // The picker allows arriving and leaving on the same day.
+    setState(
+      () => _stay = picked.duration.inDays > 0
+          ? picked
+          : DateTimeRange(
+              start: picked.start,
+              end: DateUtils.addDaysToDate(picked.start, 1),
+            ),
+    );
   }
 
   String _fmt(DateTime d) {
