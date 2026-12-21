@@ -177,7 +177,9 @@ class FoodProfileScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        '${session.countryCode} ${session.phone}',
+                        session.phone.isEmpty
+                            ? 'Signed in with Google'
+                            : '${session.countryCode} ${session.phone}',
                         style: TextStyle(fontSize: 13, color: AppColors.muted),
                       ),
                     ],
