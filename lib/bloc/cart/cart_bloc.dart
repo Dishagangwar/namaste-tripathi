@@ -57,7 +57,13 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       emit(const CartState());
       return;
     }
-    emit(state.copyWith(lines: lines));
+    final next = state.copyWith(lines: lines);
+    final coupon = next.coupon;
+    emit(
+      next.copyWith(
+        clearCoupon: coupon != null && next.subtotal < coupon.minOrder,
+      ),
+    );
   }
 
   void _onCouponToggled(CartCouponToggled event, Emitter<CartState> emit) {
