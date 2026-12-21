@@ -54,7 +54,13 @@ class RidesBloc extends Bloc<RidesEvent, RidesState> {
     if (index != -1) {
       stored == null
           ? items.removeAt(index)
-          : items[index] = stored.copyWith(id: event.ride.id);
+          : items[index] = stored.copyWith(
+              id: event.ride.id,
+              // Cancelled while the request was still on its way.
+              status: items[index].status == RideStatus.cancelled
+                  ? RideStatus.cancelled
+                  : null,
+            );
     }
 
     emit(
