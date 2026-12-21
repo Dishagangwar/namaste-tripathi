@@ -28,4 +28,5 @@ void loadAccountData(BuildContext context) {
 /// person on this device does not see it.
 void clearAccountData(BuildContext context) {
   context.read<CartBloc>().add(const CartCleared());
+  context.read<BookingsBloc>().add(const BookingsCleared());
 }

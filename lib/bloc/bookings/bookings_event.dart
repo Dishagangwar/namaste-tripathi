@@ -23,3 +23,8 @@ final class BookingAdded extends BookingsEvent {
   @override
   List<Object?> get props => [booking.id];
 }
+
+/// Forget everything loaded for the account that is signing out.
+final class BookingsCleared extends BookingsEvent {
+  const BookingsCleared();
+}

@@ -15,6 +15,7 @@ class BookingsBloc extends Bloc<BookingsEvent, BookingsState> {
   BookingsBloc({BookingsSource? repository})
     : repository = repository ?? Backend.bookings(),
       super(BookingsState()) {
+    on<BookingsCleared>((_, emit) => emit(const BookingsState()));
     on<BookingsRequested>(_onRequested);
     on<BookingAdded>(_onAdded);
   }
