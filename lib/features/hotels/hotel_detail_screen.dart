@@ -14,10 +14,14 @@ class HotelDetailScreen extends StatefulWidget {
 }
 
 class _HotelDetailScreenState extends State<HotelDetailScreen> {
-  DateTimeRange _stay = DateTimeRange(
-    start: DateTime(2024, 10, 24),
-    end: DateTime(2024, 10, 30),
-  );
+  /// Tomorrow for two nights, until the guest picks their own dates.
+  late DateTimeRange _stay = () {
+    final now = DateTime.now();
+    return DateTimeRange(
+      start: DateTime(now.year, now.month, now.day + 1),
+      end: DateTime(now.year, now.month, now.day + 3),
+    );
+  }();
 
   int get _nights => _stay.duration.inDays;
   int get _roomTotal => widget.hotel.pricePerNight * _nights;
