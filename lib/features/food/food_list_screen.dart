@@ -12,6 +12,7 @@ import '../../data/locate.dart';
 import '../shell/catalog_refresh.dart';
 import '../shell/nearby_places.dart';
 import '../../core/theme.dart';
+import '../../core/search.dart';
 import '../../core/motion.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
@@ -68,12 +69,7 @@ class _FoodListScreenState extends State<FoodListScreen> {
   List<Restaurant> _resultsFrom(List<Restaurant> restaurants) {
     var list = restaurants
         .where((r) => _filter == 'All' || r.tags.contains(_filter))
-        .where(
-          (r) =>
-              _query.isEmpty ||
-              r.name.toLowerCase().contains(_query.toLowerCase()) ||
-              r.cuisine.toLowerCase().contains(_query.toLowerCase()),
-        )
+        .where((r) => matchesQuery(_query, [r.name, r.cuisine]))
         .toList();
     if (_sortByRating) {
       list.sort((a, b) => b.rating.compareTo(a.rating));
