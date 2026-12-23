@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../bloc/catalog/catalog_bloc.dart';
 import '../../bloc/config/config_bloc.dart';
 import '../../core/theme.dart';
+import '../../core/search.dart';
 import '../../core/motion.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
@@ -26,12 +27,7 @@ class _ProvidersListScreenState extends State<ProvidersListScreen> {
 
   List<ServicePro> _resultsFrom(List<ServicePro> providers) => providers
       .where((p) => _filter == 'All Services' || p.category == _filter)
-      .where(
-        (p) =>
-            _query.isEmpty ||
-            p.name.toLowerCase().contains(_query.toLowerCase()) ||
-            p.profession.toLowerCase().contains(_query.toLowerCase()),
-      )
+      .where((p) => matchesQuery(_query, [p.name, p.profession]))
       .toList();
 
   @override
