@@ -338,7 +338,18 @@ class PreferencesCubit extends Cubit<PreferencesState> {
     ),
   );
 
-  void addUpi(String upiId) => _set(
+  void addUpi(String upiId) {
+    final id = upiId.trim();
+    // Saving the same one twice would only list it twice.
+    if (state.payments.any(
+      (p) => p.kind == PaymentKind.upi && p.detail == id,
+    )) {
+      return;
+    }
+    _addUpi(id);
+  }
+
+  void _addUpi(String upiId) => _set(
     state.copyWith(
       payments: [
         ...state.payments,
