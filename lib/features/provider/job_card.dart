@@ -68,7 +68,14 @@ class JobCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: () {
+                    onPressed: () async {
+                      final sure = await confirmAction(
+                        context,
+                        title: 'Decline this request?',
+                        body: 'The customer will see it as declined.',
+                        action: 'Decline',
+                      );
+                      if (!sure || !context.mounted) return;
                       cubit.decline(job.id);
                       showAppSnack(context, 'Request declined.');
                     },
