@@ -232,7 +232,8 @@ class _ServiceSheetState extends State<_ServiceSheet> {
                         controller: _minutes,
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(labelText: 'Minutes'),
-                        validator: (v) => _positive(v, 'Enter minutes'),
+                        validator: (v) =>
+                            _positive(v, 'Enter minutes', max: 1440),
                       ),
                     ),
                   ],
