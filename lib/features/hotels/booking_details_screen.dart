@@ -193,7 +193,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              'PREMIUM SELECTION',
+                              widget.hotel.category.toUpperCase(),
                               style: TextStyle(
                                 fontSize: 9.5,
                                 letterSpacing: 0.8,
