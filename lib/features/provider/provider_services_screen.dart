@@ -205,8 +205,11 @@ class _ServiceSheetState extends State<_ServiceSheet> {
                   controller: _name,
                   textCapitalization: TextCapitalization.sentences,
                   decoration: const InputDecoration(labelText: 'Service name'),
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Enter a name' : null,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? 'Enter a name'
+                      : v.trim().length > 80
+                      ? 'Keep it under 80 characters'
+                      : null,
                 ),
                 const SizedBox(height: 12),
                 Row(
