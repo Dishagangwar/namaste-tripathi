@@ -36,6 +36,20 @@ class ProviderServicesScreen extends StatelessWidget {
     }
   }
 
+  Future<void> _confirmRemove(
+    BuildContext context,
+    OfferedService service,
+  ) async {
+    final cubit = context.read<ProviderCubit>();
+    final sure = await confirmAction(
+      context,
+      title: 'Delete "${service.name}"?',
+      body: 'Customers will no longer be able to request it.',
+      action: 'Delete',
+    );
+    if (sure) cubit.removeService(service.id);
+  }
+
   @override
   Widget build(BuildContext context) {
     final services = context.watch<ProviderCubit>().state.services;
@@ -107,9 +121,7 @@ class ProviderServicesScreen extends StatelessWidget {
                     PopupMenuButton<String>(
                       onSelected: (v) {
                         if (v == 'edit') _edit(context, s);
-                        if (v == 'delete') {
-                          context.read<ProviderCubit>().removeService(s.id);
-                        }
+                        if (v == 'delete') _confirmRemove(context, s);
                       },
                       itemBuilder: (_) => const [
                         PopupMenuItem(value: 'edit', child: Text('Edit')),
