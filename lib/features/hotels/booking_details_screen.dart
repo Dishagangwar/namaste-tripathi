@@ -42,7 +42,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     text: context.read<SessionBloc>().state.phone,
   );
   int _adults = 2;
-  int _children = 1;
+  int _children = 0;
   String _room = 'Ocean Suite';
 
   @override
