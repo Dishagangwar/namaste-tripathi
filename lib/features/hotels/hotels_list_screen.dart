@@ -8,6 +8,7 @@ import '../../bloc/config/config_bloc.dart';
 import '../../bloc/nearby/nearby_cubit.dart';
 import '../../bloc/session/session_bloc.dart';
 import '../../core/theme.dart';
+import '../../core/search.dart';
 import '../../core/motion.dart';
 import '../../core/widgets.dart';
 import '../../data/backend.dart';
@@ -68,12 +69,7 @@ class _HotelsListScreenState extends State<HotelsListScreen> {
 
   List<Hotel> _resultsFrom(List<Hotel> hotels) => hotels
       .where((h) => _filter == 'All' || h.category == _filter)
-      .where(
-        (h) =>
-            _query.isEmpty ||
-            h.name.toLowerCase().contains(_query.toLowerCase()) ||
-            h.location.toLowerCase().contains(_query.toLowerCase()),
-      )
+      .where((h) => matchesQuery(_query, [h.name, h.location]))
       .toList();
 
   @override
