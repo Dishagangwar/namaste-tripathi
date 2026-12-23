@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/catalog/catalog_bloc.dart';
 import '../../core/theme.dart';
+import '../../core/search.dart';
 import '../../core/widgets.dart';
 import '../food/restaurant_detail_screen.dart';
 import '../hotels/hotel_detail_screen.dart';
@@ -79,14 +80,8 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
 
   List<_Hit> _resultsFrom(CatalogState catalog) {
     if (_query.trim().isEmpty) return const [];
-    final q = _query.toLowerCase();
     return _allFrom(catalog)
-        .where(
-          (h) =>
-              h.title.toLowerCase().contains(q) ||
-              h.subtitle.toLowerCase().contains(q) ||
-              h.kind.toLowerCase().contains(q),
-        )
+        .where((h) => matchesQuery(_query, [h.title, h.subtitle, h.kind]))
         .toList();
   }
 
