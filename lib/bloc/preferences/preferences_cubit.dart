@@ -367,6 +367,12 @@ class PreferencesCubit extends Cubit<PreferencesState> {
   void addCard(String cardNumber) {
     final digits = cardNumber.replaceAll(RegExp(r'\D'), '');
     final last4 = digits.substring(digits.length - 4);
+    final detail = '•••• $last4';
+    if (state.payments.any(
+      (p) => p.kind == PaymentKind.card && p.detail == detail,
+    )) {
+      return;
+    }
     _set(
       state.copyWith(
         payments: [
@@ -375,7 +381,7 @@ class PreferencesCubit extends Cubit<PreferencesState> {
             id: _newId(),
             kind: PaymentKind.card,
             title: 'Card',
-            detail: '•••• $last4',
+            detail: detail,
           ),
         ],
       ),
