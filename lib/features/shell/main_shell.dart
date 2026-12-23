@@ -50,25 +50,33 @@ class MainShellState extends State<MainShell> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: LoadGate(
-        child: IndexedStack(
-          index: _index,
-          children: [
-            const HomeScreen(),
-            ServicesTab(module: _module, onClose: closeModule),
-            const BookingsScreen(),
-            const OffersScreen(),
-            const ProfileScreen(),
-          ],
+    // Back leaves a module first, then a tab for Home, and only then the app.
+    return PopScope(
+      canPop: _index == 0 && _module == null,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        _module != null ? closeModule() : goTo(0);
+      },
+      child: Scaffold(
+        body: LoadGate(
+          child: IndexedStack(
+            index: _index,
+            children: [
+              const HomeScreen(),
+              ServicesTab(module: _module, onClose: closeModule),
+              const BookingsScreen(),
+              const OffersScreen(),
+              const ProfileScreen(),
+            ],
+          ),
         ),
-      ),
-      bottomNavigationBar: AppBottomNav(
-        index: _index,
-        onTap: (i) => setState(() {
-          _index = i;
-          if (i != 1) _module = null;
-        }),
+        bottomNavigationBar: AppBottomNav(
+          index: _index,
+          onTap: (i) => setState(() {
+            _index = i;
+            if (i != 1) _module = null;
+          }),
+        ),
       ),
     );
   }
