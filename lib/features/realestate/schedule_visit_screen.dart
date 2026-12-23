@@ -171,7 +171,11 @@ class _ScheduleVisitScreenState extends State<ScheduleVisitScreen> {
                             Wrap(
                               spacing: 6,
                               children: [
-                                const Pill('RESIDENTIAL'),
+                                Pill(
+                                  widget.property.forRent
+                                      ? 'FOR RENT'
+                                      : 'FOR SALE',
+                                ),
                                 if (widget.property.tags.contains('Premium'))
                                   const Pill('PREMIUM'),
                               ],
