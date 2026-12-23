@@ -238,6 +238,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                           value: _adults,
                           onChanged: (v) => setState(() => _adults = v),
                           min: 1,
+                          max: 8,
                         ),
                       ),
                       Expanded(
@@ -245,6 +246,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                           label: 'CHILDREN',
                           value: _children,
                           onChanged: (v) => setState(() => _children = v),
+                          max: 6,
                         ),
                       ),
                     ],
@@ -437,12 +439,14 @@ class _Stepper extends StatelessWidget {
     required this.value,
     required this.onChanged,
     this.min = 0,
+    this.max = 10,
   });
 
   final String label;
   final int value;
   final ValueChanged<int> onChanged;
   final int min;
+  final int max;
 
   @override
   Widget build(BuildContext context) {
@@ -476,7 +480,10 @@ class _Stepper extends StatelessWidget {
                 ),
               ),
             ),
-            _Round(icon: Icons.add_rounded, onTap: () => onChanged(value + 1)),
+            _Round(
+              icon: Icons.add_rounded,
+              onTap: value < max ? () => onChanged(value + 1) : null,
+            ),
           ],
         ),
       ],
