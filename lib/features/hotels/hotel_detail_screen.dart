@@ -129,13 +129,10 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                     ),
                   ),
                 ),
-                const Positioned(
+                Positioned(
                   top: 16,
                   left: 16,
-                  child: OverlayTag(
-                    'Premier Collection',
-                    color: Color(0xE6FFFFFF),
-                  ),
+                  child: OverlayTag(h.category, color: Color(0xE6FFFFFF)),
                 ),
                 Positioned(
                   left: 18,
