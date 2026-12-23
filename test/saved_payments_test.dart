@@ -13,4 +13,15 @@ void main() {
     expect(cubit.state.payments, hasLength(2));
     cubit.close();
   });
+
+  test('the same address under the same label is kept once', () {
+    final cubit = PreferencesCubit();
+    cubit
+      ..addAddress('Home', '12 Raj Nagar')
+      ..addAddress(' home ', '12 raj nagar')
+      ..addAddress('Work', '12 Raj Nagar');
+
+    expect(cubit.state.addresses, hasLength(2));
+    cubit.close();
+  });
 }
