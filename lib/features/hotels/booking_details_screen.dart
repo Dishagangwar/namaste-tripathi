@@ -43,7 +43,6 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
   );
   int _adults = 2;
   int _children = 0;
-  String _room = 'Ocean Suite';
 
   @override
   void dispose() {
@@ -87,7 +86,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       id: 'hb${DateTime.now().millisecondsSinceEpoch}',
       title: widget.hotel.name,
       subtitle:
-          '$_room • ${plural(_adults, 'Adult')}, '
+          '${plural(_adults, 'Adult')}, '
           '${plural(_children, 'Child', 'Children')}',
       kind: 'Luxury Stay',
       when: '${_fmt(widget.stay.start)} - ${_fmt(widget.stay.end)}',
@@ -249,37 +248,6 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                           max: 6,
                         ),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    'ROOM TYPE',
-                    style: TextStyle(
-                      fontSize: 9.5,
-                      letterSpacing: 0.8,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.muted,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      for (final r in const [
-                        'Ocean Suite',
-                        'Deluxe King',
-                        'Garden Twin',
-                      ])
-                        GestureDetector(
-                          onTap: () => setState(() => _room = r),
-                          child: Pill(
-                            r,
-                            bg: _room == r
-                                ? AppColors.primary
-                                : AppColors.tintSoft,
-                            fg: _room == r ? Colors.white : AppColors.muted,
-                          ),
-                        ),
                     ],
                   ),
                   const Padding(
