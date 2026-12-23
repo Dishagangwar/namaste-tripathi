@@ -173,9 +173,10 @@ class _ServiceSheetState extends State<_ServiceSheet> {
     super.dispose();
   }
 
-  String? _positive(String? v, String message) {
+  String? _positive(String? v, String message, {num? max}) {
     final n = num.tryParse((v ?? '').trim());
-    return n == null || n <= 0 ? message : null;
+    if (n == null || n <= 0) return message;
+    return max != null && n > max ? 'That is too large' : null;
   }
 
   @override
@@ -221,7 +222,8 @@ class _ServiceSheetState extends State<_ServiceSheet> {
                         decoration: const InputDecoration(
                           labelText: 'Price (₹)',
                         ),
-                        validator: (v) => _positive(v, 'Enter a price'),
+                        validator: (v) =>
+                            _positive(v, 'Enter a price', max: 1000000),
                       ),
                     ),
                     const SizedBox(width: 12),
