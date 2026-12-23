@@ -311,7 +311,16 @@ class PreferencesCubit extends Cubit<PreferencesState> {
 
   String _newId() => DateTime.now().microsecondsSinceEpoch.toString();
 
-  void addAddress(String label, String address) => _set(
+  void addAddress(String label, String address) {
+    final same = state.addresses.any(
+      (a) =>
+          a.label.toLowerCase() == label.trim().toLowerCase() &&
+          a.address.toLowerCase() == address.trim().toLowerCase(),
+    );
+    if (!same) _addAddress(label, address);
+  }
+
+  void _addAddress(String label, String address) => _set(
     state.copyWith(
       addresses: [
         ...state.addresses,
