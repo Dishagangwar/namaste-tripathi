@@ -557,3 +557,30 @@ void showAppSnack(BuildContext context, String message) {
       ),
     );
 }
+
+/// Asks before something that cannot be taken back. True only if confirmed.
+Future<bool> confirmAction(
+  BuildContext context, {
+  required String title,
+  required String body,
+  required String action,
+}) async {
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (dialog) => AlertDialog(
+      title: Text(title),
+      content: Text(body),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(dialog, false),
+          child: const Text('Cancel'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(dialog, true),
+          child: Text(action),
+        ),
+      ],
+    ),
+  );
+  return confirmed == true;
+}
