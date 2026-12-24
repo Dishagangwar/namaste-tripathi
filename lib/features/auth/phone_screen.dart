@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/session/session_bloc.dart';
 import '../../core/theme.dart';
+import '../../core/validators.dart';
 import '../../core/widgets.dart';
 import 'otp_screen.dart';
 
@@ -18,7 +19,7 @@ class _PhoneScreenState extends State<PhoneScreen> {
   final _controller = TextEditingController();
   String _code = '+91';
 
-  bool get _valid => _controller.text.trim().length >= 10;
+  bool get _valid => validateMobile(_code, _controller.text) == null;
 
   @override
   void dispose() {
