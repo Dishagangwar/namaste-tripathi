@@ -229,7 +229,9 @@ class _TopBar extends StatelessWidget {
                   const SizedBox(width: 4),
                   Flexible(
                     child: Text(
-                      session.location,
+                      session.addressChosen
+                          ? session.location
+                          : 'Choose your location',
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 14.5,
