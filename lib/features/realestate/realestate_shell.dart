@@ -528,7 +528,9 @@ class _ReProfileTab extends StatelessWidget {
                   radius: 28,
                   backgroundColor: AppColors.tintSurface,
                   child: Text(
-                    session.name.characters.first,
+                    session.name.trim().isEmpty
+                        ? '?'
+                        : session.name.trim().characters.first,
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
