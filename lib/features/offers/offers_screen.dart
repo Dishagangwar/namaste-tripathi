@@ -7,6 +7,7 @@ import '../../core/theme.dart';
 import '../../core/motion.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
+import '../shell/catalog_refresh.dart';
 
 class OffersScreen extends StatelessWidget {
   const OffersScreen({super.key});
@@ -17,27 +18,30 @@ class OffersScreen extends StatelessWidget {
 
     return SafeArea(
       bottom: false,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-        children: [
-          const Text(
-            'Offers for you',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            'Apply these from your basket before you check out.',
-            style: TextStyle(fontSize: 14, color: AppColors.muted),
-          ),
-          const SizedBox(height: 22),
-          for (final (i, offer) in offers.indexed) ...[
-            FadeSlideIn(
-              index: i,
-              child: _OfferCard(offer: offer),
+      child: CatalogRefresh(
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+          children: [
+            const Text(
+              'Offers for you',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 6),
+            Text(
+              'Apply these from your basket before you check out.',
+              style: TextStyle(fontSize: 14, color: AppColors.muted),
+            ),
+            const SizedBox(height: 22),
+            for (final (i, offer) in offers.indexed) ...[
+              FadeSlideIn(
+                index: i,
+                child: _OfferCard(offer: offer),
+              ),
+              const SizedBox(height: 16),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
