@@ -366,7 +366,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          session.location,
+                          session.addressChosen
+                              ? session.location
+                              : 'No address chosen',
                           style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
@@ -374,7 +376,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          session.address,
+                          session.addressChosen
+                              ? session.address
+                              : 'Choose where to deliver.',
                           style: TextStyle(
                             fontSize: 12.5,
                             color: AppColors.muted,
