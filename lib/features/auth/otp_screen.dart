@@ -63,6 +63,7 @@ class _OtpScreenState extends State<OtpScreen> {
   }
 
   void _resend() {
+    if (context.read<SessionBloc>().state.isBusy) return;
     setState(() => _seconds = 90);
     context.read<SessionBloc>().add(const OtpRequested());
   }
