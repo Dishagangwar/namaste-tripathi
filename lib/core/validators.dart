@@ -13,3 +13,15 @@ String? validatePhone(String? value) {
       ? null
       : 'Enter a valid phone number';
 }
+
+/// Null when [value] could be a mobile number in [countryCode]. A leading
+/// zero, the trunk prefix people dial within a country, is ignored.
+String? validateMobile(String countryCode, String? value) {
+  final digits = (value ?? '')
+      .replaceAll(RegExp(r'\D'), '')
+      .replaceFirst(RegExp(r'^0+'), '');
+  final valid = countryCode == '+91'
+      ? RegExp(r'^[6-9]\d{9}$').hasMatch(digits)
+      : digits.length >= 7 && digits.length <= 12;
+  return valid ? null : 'Enter a valid mobile number';
+}

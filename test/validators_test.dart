@@ -9,6 +9,19 @@ void main() {
     }
   });
 
+  test('an Indian mobile number has ten digits and starts 6 to 9', () {
+    expect(validateMobile('+91', '9876543210'), isNull);
+    expect(validateMobile('+91', '09876543210'), isNull);
+    for (final bad in ['', '12345', '5876543210', '98765432101']) {
+      expect(validateMobile('+91', bad), isNotNull, reason: bad);
+    }
+  });
+
+  test('other countries accept seven to twelve digits', () {
+    expect(validateMobile('+44', '7911123456'), isNull);
+    expect(validateMobile('+44', '12345'), isNotNull);
+  });
+
   test('a phone number needs ten digits', () {
     expect(validatePhone('98765 43210'), isNull);
     expect(validatePhone('+91 98765-43210'), isNull);
