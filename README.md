@@ -130,7 +130,7 @@ unknown name degrades to a neutral icon instead of crashing a detail screen.
 - Hotel list with category filters and amenity chips
 - Hotel detail: gallery header, description, a real date-range picker that
   recalculates nights, fees and the total
-- Guest information form with validation, guest steppers and room type
+- Guest information form with validation and guest steppers
 - Confirmation screen; the booking lands in My Bookings
 
 **Real estate**
