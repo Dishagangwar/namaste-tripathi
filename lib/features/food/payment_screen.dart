@@ -127,6 +127,15 @@ class _PaymentScreenState extends State<PaymentScreen> {
       showAppSnack(context, 'Your basket is empty.');
       return;
     }
+    // Until one is chosen the address is a placeholder, not somewhere to
+    // deliver to.
+    if (!context.read<SessionBloc>().state.addressChosen) {
+      showAppSnack(
+        context,
+        'Choose a delivery address first. Tap the location at the top of Home.',
+      );
+      return;
+    }
     final method = _methods.firstWhere((m) => m.id == _selected);
 
     // Cash on delivery has nothing to collect up front.

@@ -70,7 +70,12 @@ void main() {
           BlocProvider.value(value: cart),
           BlocProvider.value(value: orders),
           BlocProvider.value(value: bookings),
-          BlocProvider(create: (_) => SessionBloc()),
+          BlocProvider(
+            lazy: false,
+            create: (_) =>
+                SessionBloc()
+                  ..add(const SessionLocationChanged('Home', '12 Raj Nagar')),
+          ),
         ],
         child: MaterialApp(
           theme: buildAppTheme(),
@@ -128,7 +133,12 @@ void main() {
           BlocProvider.value(value: cart),
           BlocProvider.value(value: orders),
           BlocProvider.value(value: bookings),
-          BlocProvider(create: (_) => SessionBloc()),
+          BlocProvider(
+            lazy: false,
+            create: (_) =>
+                SessionBloc()
+                  ..add(const SessionLocationChanged('Home', '12 Raj Nagar')),
+          ),
         ],
         child: MaterialApp(
           theme: buildAppTheme(),
@@ -169,7 +179,12 @@ void main() {
           BlocProvider.value(value: cart),
           BlocProvider.value(value: orders),
           BlocProvider.value(value: bookings),
-          BlocProvider(create: (_) => SessionBloc()),
+          BlocProvider(
+            lazy: false,
+            create: (_) =>
+                SessionBloc()
+                  ..add(const SessionLocationChanged('Home', '12 Raj Nagar')),
+          ),
         ],
         child: MaterialApp(
           theme: buildAppTheme(),
