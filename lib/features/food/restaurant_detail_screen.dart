@@ -527,9 +527,11 @@ class MenuRow extends StatelessWidget {
                             ),
                             _StepButton(
                               icon: Icons.add_rounded,
-                              onTap: () => context.read<CartBloc>().add(
-                                CartItemAdded(item, restaurant),
-                              ),
+                              onTap: qty >= kMaxPerItem
+                                  ? null
+                                  : () => context.read<CartBloc>().add(
+                                      CartItemAdded(item, restaurant),
+                                    ),
                             ),
                           ],
                         ),
@@ -548,7 +550,7 @@ class MenuRow extends StatelessWidget {
 class _StepButton extends StatelessWidget {
   const _StepButton({required this.icon, required this.onTap});
   final IconData icon;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -557,7 +559,11 @@ class _StepButton extends StatelessWidget {
       child: SizedBox(
         width: 32,
         height: 38,
-        child: Icon(icon, color: Colors.white, size: 18),
+        child: Icon(
+          icon,
+          color: onTap == null ? Colors.white54 : Colors.white,
+          size: 18,
+        ),
       ),
     );
   }
