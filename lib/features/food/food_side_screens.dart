@@ -26,19 +26,35 @@ class FoodOrdersScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Your Orders')),
-      body: orders.isEmpty
-          ? Center(
-              child: Text(
-                'No orders yet.',
-                style: TextStyle(color: AppColors.muted),
+      body: RefreshIndicator(
+        onRefresh: () async {
+          final bloc = context.read<OrdersBloc>();
+          final done = bloc.stream.firstWhere(
+            (s) => s.status != OrdersStatus.loading,
+          );
+          bloc.add(const OrdersRequested());
+          await done;
+        },
+        child: orders.isEmpty
+            ? ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.only(top: 120),
+                children: [
+                  Text(
+                    'No orders yet.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: AppColors.muted),
+                  ),
+                ],
+              )
+            : ListView.separated(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+                itemCount: orders.length,
+                separatorBuilder: (_, _) => const SizedBox(height: 14),
+                itemBuilder: (_, i) => _OrderCard(order: orders[i]),
               ),
-            )
-          : ListView.separated(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-              itemCount: orders.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 14),
-              itemBuilder: (_, i) => _OrderCard(order: orders[i]),
-            ),
+      ),
     );
   }
 }
