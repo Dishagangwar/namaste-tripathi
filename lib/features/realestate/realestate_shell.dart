@@ -7,6 +7,7 @@ import '../../bloc/session/session_bloc.dart';
 
 import '../../bloc/config/config_bloc.dart';
 import '../../core/theme.dart';
+import '../../core/search.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../shell/catalog_refresh.dart';
@@ -89,12 +90,7 @@ class _ExploreTabState extends State<_ExploreTab> {
 
   List<Property> _resultsFrom(List<Property> properties) => properties
       .where((p) => _filter == 'All' || p.tags.contains(_filter))
-      .where(
-        (p) =>
-            _query.isEmpty ||
-            p.name.toLowerCase().contains(_query.toLowerCase()) ||
-            p.location.toLowerCase().contains(_query.toLowerCase()),
-      )
+      .where((p) => matchesQuery(_query, [p.name, p.location]))
       .toList();
 
   @override
