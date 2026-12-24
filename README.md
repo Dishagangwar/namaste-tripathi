@@ -122,8 +122,8 @@ unknown name degrades to a neutral icon instead of crashing a detail screen.
 - Add-to-cart steppers and the sticky cart bar
 - Cart: line items, suggestions, coupon apply/remove, live bill breakdown,
   partner instructions
-- Payment method picker, then an order-confirmation screen with a tracker that
-  advances on its own
+- Payment method picker, then an order-confirmation screen. Orders need a
+  chosen delivery address, and nothing reports kitchen or courier progress yet
 - Its own Explore / Orders / Saved / Profile bar, as in the video
 
 **Hotels**
