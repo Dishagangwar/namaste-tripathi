@@ -6,6 +6,9 @@ import '../../data/models.dart';
 part 'cart_event.dart';
 part 'cart_state.dart';
 
+/// The most of one dish a basket will take.
+const kMaxPerItem = 20;
+
 /// The food basket. Purely local -- an order only reaches Supabase when it
 /// is placed, as a booking.
 class CartBloc extends Bloc<CartEvent, CartState> {
@@ -24,6 +27,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     final lines = switching ? <CartLine>[] : [...state.lines];
 
     final index = lines.indexWhere((l) => l.item.id == event.item.id);
+    if (index != -1 && lines[index].quantity >= kMaxPerItem) return;
     if (index == -1) {
       lines.add(CartLine(event.item, 1));
     } else {
