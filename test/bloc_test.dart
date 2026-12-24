@@ -64,6 +64,17 @@ void main() {
       await bloc.close();
     });
 
+    test('one dish stops at the most a basket will take', () async {
+      final bloc = CartBloc();
+      for (var i = 0; i < kMaxPerItem + 5; i++) {
+        bloc.add(CartItemAdded(burger, kRestaurants[0]));
+      }
+      await pumpEventQueue();
+
+      expect(bloc.state.quantityOf(burger), kMaxPerItem);
+      await bloc.close();
+    });
+
     test('removing the last item resets the basket completely', () async {
       final bloc = CartBloc()
         ..add(CartItemAdded(burger, kRestaurants[0]))
