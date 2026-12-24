@@ -39,7 +39,10 @@ class AuthRepository implements AuthSource {
   /// E.164, which is the only format Supabase accepts: `+919876543210`.
   @override
   String formatPhone(String countryCode, String number) {
-    final digits = number.replaceAll(RegExp(r'\D'), '');
+    // A leading zero is how the number is dialled at home, not part of it.
+    final digits = number
+        .replaceAll(RegExp(r'\D'), '')
+        .replaceFirst(RegExp(r'^0+'), '');
     final code = countryCode.replaceAll(RegExp(r'[^\d+]'), '');
     return code.startsWith('+') ? '$code$digits' : '+$code$digits';
   }
