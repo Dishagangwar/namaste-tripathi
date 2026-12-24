@@ -291,9 +291,11 @@ class _CartLineRow extends StatelessWidget {
                   ),
                 ),
                 InkWell(
-                  onTap: () => context.read<CartBloc>().add(
-                    CartItemAdded(line.item, cart.state.restaurant!),
-                  ),
+                  onTap: line.quantity >= kMaxPerItem
+                      ? null
+                      : () => context.read<CartBloc>().add(
+                          CartItemAdded(line.item, cart.state.restaurant!),
+                        ),
                   child: SizedBox(
                     width: 30,
                     height: 34,
