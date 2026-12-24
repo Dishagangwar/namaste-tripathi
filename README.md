@@ -138,8 +138,9 @@ unknown name degrades to a neutral icon instead of crashing a detail screen.
 - Owners list a property with photos; buyers call them from the listing
 - Property cards with beds, baths, area and a working favourite toggle
 - Property detail with a swipeable gallery and stat row
-- Schedule Visit: month-navigable calendar, morning/afternoon/evening slots,
-  confirmation dialog, and the visit is added to My Bookings
+- Schedule Visit: month-navigable calendar that blocks past days and times,
+  morning/afternoon/evening slots, confirmation dialog, and the visit is added
+  to My Bookings
 
 **Service providers**
 - Directory of providers who signed up in the app, with trade filters and search
