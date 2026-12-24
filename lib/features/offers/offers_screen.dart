@@ -33,6 +33,15 @@ class OffersScreen extends StatelessWidget {
               style: TextStyle(fontSize: 14, color: AppColors.muted),
             ),
             const SizedBox(height: 22),
+            if (offers.isEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 60),
+                child: Text(
+                  'No offers right now. Pull down to check again.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: AppColors.muted),
+                ),
+              ),
             for (final (i, offer) in offers.indexed) ...[
               FadeSlideIn(
                 index: i,
