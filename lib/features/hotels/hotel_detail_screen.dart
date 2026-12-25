@@ -57,24 +57,6 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
     );
   }
 
-  String _fmt(DateTime d) {
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    return '${months[d.month - 1]} ${d.day}, ${d.year}';
-  }
-
   String _short(DateTime d) {
     const months = [
       'JAN',
@@ -334,14 +316,16 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                     child: Row(
                       children: [
                         Expanded(
-                          child: _DateBox('CHECK-IN', _fmt(_stay.start)),
+                          child: _DateBox('CHECK-IN', formatDate(_stay.start)),
                         ),
                         Container(
                           width: 1,
                           height: 56,
                           color: AppColors.border,
                         ),
-                        Expanded(child: _DateBox('CHECK-OUT', _fmt(_stay.end))),
+                        Expanded(
+                          child: _DateBox('CHECK-OUT', formatDate(_stay.end)),
+                        ),
                       ],
                     ),
                   ),
