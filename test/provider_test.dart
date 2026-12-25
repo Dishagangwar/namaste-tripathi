@@ -332,5 +332,21 @@ void providerSourceTests() {
       c.clearNotice();
       expect(c.state.notice, isNull);
     });
+
+    test('a refused service edit or delete is taken back', () async {
+      final source = _FakeSource()..stores = false;
+      final c = ProviderCubit(
+        source: source,
+        initial: sampleProviderState(DateTime(2026, 11, 28)),
+      );
+      final first = c.state.services.first;
+      final count = c.state.services.length;
+      c.updateService(first.copyWith(price: first.price + 50));
+      c.removeService(c.state.services.last.id);
+      await Future<void>.delayed(Duration.zero);
+      expect(c.state.services.length, count);
+      expect(c.state.services.first, first);
+      expect(c.state.notice, isNotNull);
+    });
   });
 }
