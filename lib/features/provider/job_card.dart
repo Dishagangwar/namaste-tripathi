@@ -44,7 +44,7 @@ class JobCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            job.customer,
+            job.customer.trim().isEmpty ? 'Customer' : job.customer,
             style: TextStyle(fontSize: 13.5, color: AppColors.muted),
           ),
           const SizedBox(height: 10),
