@@ -146,6 +146,8 @@ unknown name degrades to a neutral icon instead of crashing a detail screen.
 - Directory of providers who signed up in the app, with trade filters and search
 - Partner page with their services and prices, a request form, and
   *My requests* to follow each one
+- Provider side: jobs, services and profile are shown at once and then saved;
+  if a save is refused the change is undone and a message says so
 
 **Bike taxi**
 - Pickup row, destination entry with recent destinations
