@@ -73,9 +73,8 @@ class RoleScreen extends StatelessWidget {
                 icon: Icons.storefront_rounded,
                 title: 'I am a Service Provider',
                 body:
-                    'List your business and reach a wider audience. Manage '
-                    'bookings, client reviews, and grow your revenue '
-                    'effortlessly.',
+                    'List your business and the services you offer. Receive '
+                    'requests from people nearby and manage your jobs.',
                 onTap: () => _choose(context, JoinRole.provider),
               ),
             ],
