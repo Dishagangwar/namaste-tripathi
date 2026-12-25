@@ -153,7 +153,7 @@ unknown name degrades to a neutral icon instead of crashing a detail screen.
   searching-for-a-ride sheet (there is no driver side yet)
 
 **Bookings, Offers, Profile**
-- Bookings with status badges and the Traveler Tip card
+- Bookings with status badges, an empty state and pull to refresh
 - Offer cards with copy-to-clipboard codes
 - Profile with stats, grouped settings and log out
 
