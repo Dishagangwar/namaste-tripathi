@@ -341,6 +341,10 @@ const kMonthNames = <String>[
 String formatDate(DateTime d) =>
     '${kMonthNames[d.month - 1]} ${d.day}, ${d.year}';
 
+/// `NOV 21`, for tight labels.
+String shortDate(DateTime d) =>
+    '${kMonthNames[d.month - 1].toUpperCase()} ${d.day}';
+
 /// `Nov 21, 2026 • 8:35 PM` — the shape the booking rows use for their
 /// `when` label.
 String formatWhen(DateTime at) {
