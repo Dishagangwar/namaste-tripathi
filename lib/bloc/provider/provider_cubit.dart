@@ -162,15 +162,35 @@ class ProviderCubit extends Cubit<ProviderState> {
     if (state.notice != null) emit(state.copyWith(clearNotice: true));
   }
 
-  void _saveBusiness() =>
-      _source?.saveBusiness(state.business, available: state.available);
+  static const _notSaved = 'Could not save that change. It has been undone.';
+
+  /// Waits for a write and, if it was refused, applies [undo] to the current
+  /// state and tells the screen. Without a source there is nothing to wait for.
+  void _write(
+    Future<bool>? write,
+    ProviderState Function(ProviderState current) undo,
+  ) {
+    write?.then((stored) {
+      if (stored || isClosed) return;
+      emit(undo(state).copyWith(notice: _notSaved));
+    });
+  }
+
+  void _saveBusiness(ProviderState Function(ProviderState) undo) => _write(
+    _source?.saveBusiness(state.business, available: state.available),
+    undo,
+  );
 
   void setAvailable(bool value) {
+    final before = state.available;
     emit(state.copyWith(available: value));
-    _saveBusiness();
+    _saveBusiness((s) => s.copyWith(available: before));
   }
 
   void _setStatus(String id, JobStatus status, {DateTime? completedAt}) {
+    final matching = state.jobs.where((j) => j.id == id);
+    if (matching.isEmpty) return;
+    final previous = matching.first;
     emit(
       state.copyWith(
         jobs: [
@@ -181,7 +201,11 @@ class ProviderCubit extends Cubit<ProviderState> {
         ],
       ),
     );
-    _source?.setJobStatus(id, status, completedAt: completedAt);
+    _write(
+      _source?.setJobStatus(id, status, completedAt: completedAt),
+      (s) =>
+          s.copyWith(jobs: [for (final j in s.jobs) j.id == id ? previous : j]),
+    );
   }
 
   void accept(String id) => _setStatus(id, JobStatus.accepted);
@@ -233,7 +257,8 @@ class ProviderCubit extends Cubit<ProviderState> {
   }
 
   void updateBusiness(BusinessProfile business) {
+    final before = state.business;
     emit(state.copyWith(business: business));
-    _saveBusiness();
+    _saveBusiness((s) => s.copyWith(business: before));
   }
 }
