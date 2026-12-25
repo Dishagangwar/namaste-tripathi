@@ -237,6 +237,8 @@ class ProviderCubit extends Cubit<ProviderState> {
   }
 
   void updateService(OfferedService service) {
+    final matching = state.services.where((s) => s.id == service.id);
+    final previous = matching.isEmpty ? null : matching.first;
     emit(
       state.copyWith(
         services: [
@@ -244,7 +246,16 @@ class ProviderCubit extends Cubit<ProviderState> {
         ],
       ),
     );
-    if (!_isLocal(service.id)) _source?.updateService(service);
+    if (_isLocal(service.id) || previous == null) return;
+    _write(
+      _source?.updateService(service),
+      (s) => s.copyWith(
+        services: [
+          for (final item in s.services)
+            item.id == service.id ? previous : item,
+        ],
+      ),
+    );
   }
 
   void removeService(String id) {
