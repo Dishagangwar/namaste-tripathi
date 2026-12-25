@@ -12,6 +12,7 @@ class ProviderState extends Equatable {
     required this.reviews,
     required this.business,
     this.loadFailed = false,
+    this.notice,
   });
 
   /// Before anything has loaded.
@@ -30,6 +31,10 @@ class ProviderState extends Equatable {
 
   /// The last read failed.
   final bool loadFailed;
+
+  /// A one-off message for the screen to show, such as a change that could
+  /// not be saved. The screen clears it once shown.
+  final String? notice;
 
   /// Whether the provider is taking new requests.
   final bool available;
@@ -81,6 +86,8 @@ class ProviderState extends Equatable {
     List<ProviderReview>? reviews,
     BusinessProfile? business,
     bool? loadFailed,
+    String? notice,
+    bool clearNotice = false,
   }) => ProviderState(
     available: available ?? this.available,
     jobs: jobs ?? this.jobs,
@@ -88,6 +95,7 @@ class ProviderState extends Equatable {
     reviews: reviews ?? this.reviews,
     business: business ?? this.business,
     loadFailed: loadFailed ?? this.loadFailed,
+    notice: clearNotice ? null : notice ?? this.notice,
   );
 
   @override
@@ -98,6 +106,7 @@ class ProviderState extends Equatable {
     reviews,
     business,
     loadFailed,
+    notice,
   ];
 }
 
@@ -147,6 +156,11 @@ class ProviderCubit extends Cubit<ProviderState> {
 
   /// Forgets the workspace of the account that is signing out.
   void reset() => emit(ProviderState.empty);
+
+  /// Called by the screen once it has shown [ProviderState.notice].
+  void clearNotice() {
+    if (state.notice != null) emit(state.copyWith(clearNotice: true));
+  }
 
   void _saveBusiness() =>
       _source?.saveBusiness(state.business, available: state.available);
