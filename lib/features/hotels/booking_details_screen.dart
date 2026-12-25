@@ -58,24 +58,6 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     return name == SessionState.guestName ? '' : name;
   }
 
-  String _fmt(DateTime d) {
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    return '${months[d.month - 1]} ${d.day}, ${d.year}';
-  }
-
   bool _saving = false;
 
   Future<void> _complete() async {
@@ -89,7 +71,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           '${plural(_adults, 'Adult')}, '
           '${plural(_children, 'Child', 'Children')}',
       kind: 'Luxury Stay',
-      when: '${_fmt(widget.stay.start)} - ${_fmt(widget.stay.end)}',
+      when: '${formatDate(widget.stay.start)} - ${formatDate(widget.stay.end)}',
       status: BookingStatus.confirmed,
       image: widget.hotel.image,
       location: widget.hotel.location,
@@ -221,10 +203,10 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                   Row(
                     children: [
                       Expanded(
-                        child: _Fact('CHECK-IN', _fmt(widget.stay.start)),
+                        child: _Fact('CHECK-IN', formatDate(widget.stay.start)),
                       ),
                       Expanded(
-                        child: _Fact('CHECK-OUT', _fmt(widget.stay.end)),
+                        child: _Fact('CHECK-OUT', formatDate(widget.stay.end)),
                       ),
                     ],
                   ),
