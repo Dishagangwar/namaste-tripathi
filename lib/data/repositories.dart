@@ -121,24 +121,24 @@ class ProviderWorkspace {
 
 /// The signed-in provider's business, services and jobs.
 ///
-/// Writes are fire-and-forget from the cubit's point of view: it has already
-/// shown the change, so a failure is logged by the implementation rather than
-/// thrown into the UI.
+/// The cubit shows a change straight away and then writes it. Each write
+/// answers whether it was stored, so a refused one can be taken back; a
+/// failure is logged by the implementation rather than thrown into the UI.
 abstract interface class ProviderSource {
   /// Null means there was nothing to read from -- keep what is on screen.
   Future<ProviderWorkspace?> fetch();
 
-  Future<void> saveBusiness(
+  Future<bool> saveBusiness(
     BusinessProfile business, {
     required bool available,
   });
 
   /// Returns the stored service, carrying its database id, or null.
   Future<OfferedService?> addService(OfferedService service);
-  Future<void> updateService(OfferedService service);
-  Future<void> removeService(String id);
+  Future<bool> updateService(OfferedService service);
+  Future<bool> removeService(String id);
 
-  Future<void> setJobStatus(
+  Future<bool> setJobStatus(
     String id,
     JobStatus status, {
     DateTime? completedAt,

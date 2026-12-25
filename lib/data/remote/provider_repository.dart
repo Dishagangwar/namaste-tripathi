@@ -32,7 +32,9 @@ class ProviderRepository implements ProviderSource {
                 area: '',
               )
             : businessFromRow(business),
-        available: business == null ? true : boolean(business, 'available', true),
+        available: business == null
+            ? true
+            : boolean(business, 'available', true),
         services: [
           for (final r in results[1] as List)
             offeredServiceFromRow(Map<String, dynamic>.from(r as Map)),
@@ -49,7 +51,7 @@ class ProviderRepository implements ProviderSource {
   }
 
   @override
-  Future<void> saveBusiness(
+  Future<bool> saveBusiness(
     BusinessProfile business, {
     required bool available,
   }) => _run('business save', () async {
@@ -75,7 +77,7 @@ class ProviderRepository implements ProviderSource {
   }
 
   @override
-  Future<void> updateService(OfferedService service) =>
+  Future<bool> updateService(OfferedService service) =>
       _run('service update', () async {
         await SupabaseService.client
             .from('provider_services')
@@ -84,7 +86,7 @@ class ProviderRepository implements ProviderSource {
       });
 
   @override
-  Future<void> removeService(String id) => _run('service delete', () async {
+  Future<bool> removeService(String id) => _run('service delete', () async {
     await SupabaseService.client
         .from('provider_services')
         .delete()
@@ -92,7 +94,7 @@ class ProviderRepository implements ProviderSource {
   });
 
   @override
-  Future<void> setJobStatus(
+  Future<bool> setJobStatus(
     String id,
     JobStatus status, {
     DateTime? completedAt,
@@ -107,12 +109,16 @@ class ProviderRepository implements ProviderSource {
         .eq('id', id);
   });
 
-  Future<void> _run(String what, Future<void> Function() body) async {
-    if (!isLive) return;
+  /// True when the write went through. Without a live backend there is
+  /// nothing to write, which is not a failure.
+  Future<bool> _run(String what, Future<void> Function() body) async {
+    if (!isLive) return true;
     try {
       await body();
+      return true;
     } catch (error) {
       debugPrint('Supabase: provider $what failed — $error');
+      return false;
     }
   }
 }

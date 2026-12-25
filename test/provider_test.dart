@@ -205,14 +205,20 @@ class _FakeSource implements ProviderSource {
   final ProviderWorkspace? workspace;
   final calls = <String>[];
 
+  /// What every write answers; false makes the cubit take the change back.
+  bool stores = true;
+
   @override
   Future<ProviderWorkspace?> fetch() async => workspace;
 
   @override
-  Future<void> saveBusiness(
+  Future<bool> saveBusiness(
     BusinessProfile business, {
     required bool available,
-  }) async => calls.add('business:${business.businessName}:$available');
+  }) async {
+    calls.add('business:${business.businessName}:$available');
+    return stores;
+  }
 
   @override
   Future<OfferedService?> addService(OfferedService service) async {
@@ -221,18 +227,26 @@ class _FakeSource implements ProviderSource {
   }
 
   @override
-  Future<void> updateService(OfferedService service) async =>
-      calls.add('update:${service.id}');
+  Future<bool> updateService(OfferedService service) async {
+    calls.add('update:${service.id}');
+    return stores;
+  }
 
   @override
-  Future<void> removeService(String id) async => calls.add('remove:$id');
+  Future<bool> removeService(String id) async {
+    calls.add('remove:$id');
+    return stores;
+  }
 
   @override
-  Future<void> setJobStatus(
+  Future<bool> setJobStatus(
     String id,
     JobStatus status, {
     DateTime? completedAt,
-  }) async => calls.add('job:$id:${status.name}');
+  }) async {
+    calls.add('job:$id:${status.name}');
+    return stores;
+  }
 }
 
 void providerSourceTests() {
