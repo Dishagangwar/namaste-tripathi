@@ -337,6 +337,10 @@ const kMonthNames = <String>[
   'Dec',
 ];
 
+/// `Nov 21, 2026`.
+String formatDate(DateTime d) =>
+    '${kMonthNames[d.month - 1]} ${d.day}, ${d.year}';
+
 /// `Nov 21, 2026 • 8:35 PM` — the shape the booking rows use for their
 /// `when` label.
 String formatWhen(DateTime at) {
