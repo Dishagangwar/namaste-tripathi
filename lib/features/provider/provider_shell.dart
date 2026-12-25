@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/provider/provider_cubit.dart';
+import '../../core/widgets.dart';
 import '../shell/load_gate.dart';
 import '../shell/main_shell.dart';
 import 'provider_dashboard_screen.dart';
@@ -53,19 +54,30 @@ class ProviderShellState extends State<ProviderShell> {
 
   @override
   Widget build(BuildContext context) {
+    return BlocListener<ProviderCubit, ProviderState>(
+      listenWhen: (a, b) => b.notice != null && a.notice != b.notice,
+      listener: (context, state) {
+        showAppSnack(context, state.notice!);
+        context.read<ProviderCubit>().clearNotice();
+      },
+      child: _scaffold(context),
+    );
+  }
+
+  Widget _scaffold(BuildContext context) {
     return Scaffold(
       body: context.select((ProviderCubit c) => c.state.loadFailed)
           ? LoadError(onRetry: context.read<ProviderCubit>().load)
           : IndexedStack(
-        index: _index,
-        children: const [
-          ProviderDashboardScreen(),
-          ProviderJobsScreen(),
-          ProviderEarningsScreen(),
-          ProviderServicesScreen(),
-          ProviderProfileScreen(),
-        ],
-      ),
+              index: _index,
+              children: const [
+                ProviderDashboardScreen(),
+                ProviderJobsScreen(),
+                ProviderEarningsScreen(),
+                ProviderServicesScreen(),
+                ProviderProfileScreen(),
+              ],
+            ),
       bottomNavigationBar: AppBottomNav(
         index: _index,
         onTap: goTo,
