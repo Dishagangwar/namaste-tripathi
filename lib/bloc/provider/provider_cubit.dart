@@ -259,12 +259,22 @@ class ProviderCubit extends Cubit<ProviderState> {
   }
 
   void removeService(String id) {
+    final index = state.services.indexWhere((s) => s.id == id);
+    if (index < 0) return;
+    final removed = state.services[index];
     emit(
       state.copyWith(
         services: state.services.where((s) => s.id != id).toList(),
       ),
     );
-    if (!_isLocal(id)) _source?.removeService(id);
+    if (_isLocal(id)) return;
+    _write(
+      _source?.removeService(id),
+      (s) => s.copyWith(
+        services: [...s.services]
+          ..insert(index.clamp(0, s.services.length), removed),
+      ),
+    );
   }
 
   void updateBusiness(BusinessProfile business) {
