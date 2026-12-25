@@ -348,5 +348,31 @@ void providerSourceTests() {
       expect(c.state.services.first, first);
       expect(c.state.notice, isNotNull);
     });
+
+    test('a refused availability or profile change is undone', () async {
+      final source = _FakeSource()..stores = false;
+      final c = ProviderCubit(
+        source: source,
+        initial: sampleProviderState(DateTime(2026, 11, 28)),
+      );
+      final available = c.state.available;
+      final business = c.state.business;
+      c.setAvailable(!available);
+      await Future<void>.delayed(Duration.zero);
+      expect(c.state.available, available);
+      c.updateBusiness(business.copyWith(businessName: 'Other'));
+      await Future<void>.delayed(Duration.zero);
+      expect(c.state.business, business);
+    });
+
+    test('a stored change keeps no notice', () async {
+      final c = ProviderCubit(
+        source: _FakeSource(),
+        initial: sampleProviderState(DateTime(2026, 11, 28)),
+      );
+      c.accept('j1');
+      await Future<void>.delayed(Duration.zero);
+      expect(c.state.notice, isNull);
+    });
   });
 }
