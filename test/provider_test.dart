@@ -313,5 +313,24 @@ void providerSourceTests() {
         ]);
       },
     );
+
+    test('a job the database refused goes back to what it was', () async {
+      final source = _FakeSource()..stores = false;
+      final c = ProviderCubit(
+        source: source,
+        initial: sampleProviderState(DateTime(2026, 11, 28)),
+      );
+      final before = c.state.jobs.firstWhere((j) => j.id == 'j1').status;
+      c.accept('j1');
+      expect(
+        c.state.jobs.firstWhere((j) => j.id == 'j1').status,
+        isNot(before),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(c.state.jobs.firstWhere((j) => j.id == 'j1').status, before);
+      expect(c.state.notice, isNotNull);
+      c.clearNotice();
+      expect(c.state.notice, isNull);
+    });
   });
 }
