@@ -57,24 +57,6 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
     );
   }
 
-  String _short(DateTime d) {
-    const months = [
-      'JAN',
-      'FEB',
-      'MAR',
-      'APR',
-      'MAY',
-      'JUN',
-      'JUL',
-      'AUG',
-      'SEP',
-      'OCT',
-      'NOV',
-      'DEC',
-    ];
-    return '${months[d.month - 1]} ${d.day}';
-  }
-
   @override
   Widget build(BuildContext context) {
     final h = widget.hotel;
@@ -420,7 +402,7 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${_short(_stay.start)} - ${_short(_stay.end)}',
+                      '${shortDate(_stay.start)} - ${shortDate(_stay.end)}',
                       style: TextStyle(
                         fontSize: 11,
                         letterSpacing: 0.5,
