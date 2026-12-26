@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/bookings/bookings_bloc.dart';
@@ -344,6 +345,7 @@ class _Field extends StatelessWidget {
         TextFormField(
           controller: controller,
           keyboardType: keyboardType,
+          inputFormatters: [LengthLimitingTextInputFormatter(100)],
           validator:
               validator ??
               (v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
