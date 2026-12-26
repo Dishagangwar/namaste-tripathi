@@ -177,7 +177,7 @@ class _ServiceSheetState extends State<_ServiceSheet> {
   String? _positive(String? v, String message, {num? max, bool whole = false}) {
     final n = whole
         ? int.tryParse((v ?? '').trim())
-        : num.tryParse((v ?? '').trim());
+        : double.tryParse((v ?? '').trim());
     if (n == null || n <= 0) return message;
     return max != null && n > max ? 'That is too large' : null;
   }
