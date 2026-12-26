@@ -25,3 +25,17 @@ String? validateMobile(String countryCode, String? value) {
       : digits.length >= 7 && digits.length <= 12;
   return valid ? null : 'Enter a valid mobile number';
 }
+
+/// Null when [value] is a number above zero, a whole one if [whole], and not
+/// above [max]. Anything else gets [message] or 'That is too large'.
+String? validatePositive(
+  String? value,
+  String message, {
+  num? max,
+  bool whole = false,
+}) {
+  final text = (value ?? '').trim();
+  final n = whole ? int.tryParse(text) : double.tryParse(text);
+  if (n == null || n.isNaN || n <= 0) return message;
+  return max != null && n > max ? 'That is too large' : null;
+}
