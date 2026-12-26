@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/preferences/preferences_cubit.dart';
@@ -177,6 +178,7 @@ class _AddressSheetState extends State<_AddressSheet> {
                 const SizedBox(height: 16),
                 TextFormField(
                   controller: _label,
+                  inputFormatters: [LengthLimitingTextInputFormatter(30)],
                   textCapitalization: TextCapitalization.words,
                   decoration: const InputDecoration(
                     labelText: 'Label',
