@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../bloc/preferences/preferences_cubit.dart';
 import '../../bloc/session/session_bloc.dart';
 import '../../core/theme.dart';
+import '../../core/validators.dart';
 import '../../core/widgets.dart';
 import '../location/location_picker_screen.dart';
 import 'profile_photo.dart';
@@ -327,13 +328,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               inputFormatters: [LengthLimitingTextInputFormatter(254)],
               keyboardType: TextInputType.emailAddress,
               decoration: const InputDecoration(labelText: 'Email'),
-              validator: (v) {
-                final value = (v ?? '').trim();
-                if (value.isEmpty) return null;
-                return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value)
-                    ? null
-                    : 'Enter a valid email';
-              },
+              validator: (v) =>
+                  (v ?? '').trim().isEmpty ? null : validateEmail(v),
             ),
             const SizedBox(height: 14),
             TextFormField(
