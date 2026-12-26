@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:namaste_tripathi/core/validators.dart';
 
 void main() {
+  positiveTests();
+
   test('an email needs a name, a domain and an ending', () {
     expect(validateEmail('asha@example.com'), isNull);
     for (final bad in ['', '@', 'asha@', 'asha@example', 'a b@example.com']) {
@@ -28,5 +30,33 @@ void main() {
     for (final bad in ['', 'abcdefghij', '12345', '98765abc43210']) {
       expect(validatePhone(bad), isNotNull, reason: bad);
     }
+  });
+}
+
+void positiveTests() {
+  group('validatePositive', () {
+    test('accepts numbers above zero', () {
+      expect(validatePositive('250', 'x'), isNull);
+      expect(validatePositive(' 99.5 ', 'x'), isNull);
+    });
+
+    test('refuses blanks, zero, negatives, NaN and hex', () {
+      for (final v in [null, '', ' ', '0', '-3', 'NaN', '0x10', 'abc']) {
+        expect(validatePositive(v, 'bad'), 'bad', reason: '$v');
+      }
+    });
+
+    test('refuses anything above the maximum', () {
+      expect(
+        validatePositive('1000001', 'x', max: 1000000),
+        'That is too large',
+      );
+      expect(validatePositive('Infinity', 'x', max: 10), 'That is too large');
+    });
+
+    test('whole numbers only when asked', () {
+      expect(validatePositive('30', 'bad', whole: true), isNull);
+      expect(validatePositive('30.5', 'bad', whole: true), 'bad');
+    });
   });
 }
