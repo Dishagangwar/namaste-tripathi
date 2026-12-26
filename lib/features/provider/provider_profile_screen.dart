@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/config/config_bloc.dart';
@@ -312,6 +313,7 @@ class _BusinessDetailsScreenState extends State<_BusinessDetailsScreen> {
           children: [
             TextFormField(
               controller: _name,
+              inputFormatters: [LengthLimitingTextInputFormatter(80)],
               decoration: const InputDecoration(labelText: 'Business name'),
               validator: _required,
             ),
