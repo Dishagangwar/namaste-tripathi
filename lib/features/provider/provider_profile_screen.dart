@@ -346,6 +346,7 @@ class _BusinessDetailsScreenState extends State<_BusinessDetailsScreen> {
             const SizedBox(height: 14),
             TextFormField(
               controller: _about,
+              inputFormatters: [LengthLimitingTextInputFormatter(500)],
               maxLines: 4,
               decoration: const InputDecoration(labelText: 'About'),
             ),
