@@ -338,6 +338,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             const SizedBox(height: 14),
             TextFormField(
               controller: _altPhone,
+              inputFormatters: [LengthLimitingTextInputFormatter(20)],
               keyboardType: TextInputType.phone,
               decoration: const InputDecoration(
                 labelText: 'Alternate phone (optional)',
