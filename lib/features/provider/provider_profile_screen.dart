@@ -339,6 +339,7 @@ class _BusinessDetailsScreenState extends State<_BusinessDetailsScreen> {
             const SizedBox(height: 14),
             TextFormField(
               controller: _area,
+              inputFormatters: [LengthLimitingTextInputFormatter(80)],
               decoration: const InputDecoration(labelText: 'Service area'),
               validator: _required,
             ),
