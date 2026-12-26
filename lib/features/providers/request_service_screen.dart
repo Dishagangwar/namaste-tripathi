@@ -58,7 +58,7 @@ class _RequestServiceScreenState extends State<RequestServiceScreen> {
       firstDate: now,
       lastDate: now.add(const Duration(days: 60)),
     );
-    if (picked != null) setState(() => _day = picked);
+    if (picked != null && mounted) setState(() => _day = picked);
   }
 
   Future<void> _pickTime() async {
