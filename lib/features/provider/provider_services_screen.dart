@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/provider/provider_cubit.dart';
 import '../../core/theme.dart';
+import '../../core/validators.dart';
 import '../../core/widgets.dart';
 import '../../data/provider_models.dart';
 
@@ -174,14 +175,6 @@ class _ServiceSheetState extends State<_ServiceSheet> {
     super.dispose();
   }
 
-  String? _positive(String? v, String message, {num? max, bool whole = false}) {
-    final n = whole
-        ? int.tryParse((v ?? '').trim())
-        : double.tryParse((v ?? '').trim());
-    if (n == null || n <= 0) return message;
-    return max != null && n > max ? 'That is too large' : null;
-  }
-
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -226,7 +219,7 @@ class _ServiceSheetState extends State<_ServiceSheet> {
                           labelText: 'Price (₹)',
                         ),
                         validator: (v) =>
-                            _positive(v, 'Enter a price', max: 1000000),
+                            validatePositive(v, 'Enter a price', max: 1000000),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -238,7 +231,7 @@ class _ServiceSheetState extends State<_ServiceSheet> {
                         ],
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(labelText: 'Minutes'),
-                        validator: (v) => _positive(
+                        validator: (v) => validatePositive(
                           v,
                           'Enter minutes',
                           max: 1440,
