@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/session/session_bloc.dart';
@@ -158,6 +159,7 @@ class _RequestServiceScreenState extends State<RequestServiceScreen> {
         const SizedBox(height: 16),
         TextField(
           controller: _address,
+          inputFormatters: [LengthLimitingTextInputFormatter(200)],
           decoration: const InputDecoration(labelText: 'Address'),
         ),
         const SizedBox(height: 12),
