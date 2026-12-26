@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/provider/provider_cubit.dart';
@@ -230,6 +231,9 @@ class _ServiceSheetState extends State<_ServiceSheet> {
                     Expanded(
                       child: TextFormField(
                         controller: _minutes,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(labelText: 'Minutes'),
                         validator: (v) =>
