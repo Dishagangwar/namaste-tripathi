@@ -66,7 +66,7 @@ class _RequestServiceScreenState extends State<RequestServiceScreen> {
       context: context,
       initialTime: _time ?? TimeOfDay.now(),
     );
-    if (picked != null) setState(() => _time = picked);
+    if (picked != null && mounted) setState(() => _time = picked);
   }
 
   Future<void> _send() async {
