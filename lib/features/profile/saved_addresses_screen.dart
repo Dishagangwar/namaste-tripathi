@@ -191,6 +191,7 @@ class _AddressSheetState extends State<_AddressSheet> {
                 const SizedBox(height: 12),
                 TextFormField(
                   controller: _address,
+                  inputFormatters: [LengthLimitingTextInputFormatter(200)],
                   maxLines: 2,
                   textCapitalization: TextCapitalization.words,
                   decoration: const InputDecoration(labelText: 'Address'),
