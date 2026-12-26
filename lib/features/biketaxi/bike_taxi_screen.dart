@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/config/config_bloc.dart';
@@ -130,6 +131,7 @@ class _BikeTaxiScreenState extends State<BikeTaxiScreen> {
                 const SizedBox(height: 14),
                 TextField(
                   controller: _destination,
+                  inputFormatters: [LengthLimitingTextInputFormatter(120)],
                   textInputAction: TextInputAction.search,
                   onChanged: (_) {
                     _route.reset();
