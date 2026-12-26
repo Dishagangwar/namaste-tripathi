@@ -64,8 +64,8 @@ class RoleScreen extends StatelessWidget {
                 title: 'I am a User',
                 body:
                     'Discover and book premium services near you. From home '
-                    'maintenance to personal care, find local experts '
-                    'instantly.',
+                    'maintenance to personal care, find local '
+                    'providers and send them a request.',
                 onTap: () => _choose(context, JoinRole.user),
               ),
               const SizedBox(height: 18),
